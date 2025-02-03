@@ -1,0 +1,9 @@
+package_rename_config:
+  android:
+    app_name: "VHelp"
+    package_name: "com.v.help"
+
+  ios:
+    app_name: "VHelp"
+    bundle_name: "com.vhelp.user"
+    package_name: "com.vhelp.user"
