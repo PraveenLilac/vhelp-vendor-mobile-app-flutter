@@ -1,0 +1,1 @@
+export '../../domain/core/di/injection.dart';

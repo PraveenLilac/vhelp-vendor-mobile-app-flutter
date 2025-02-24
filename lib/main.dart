@@ -1,70 +1,75 @@
-import 'package:flutter/foundation.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:vhelp_vendor_mobile_app_flutter/routes.dart';
+import '../../presentation/splash/splash_screen.dart';
 import 'package:flutter/material.dart';
-import 'core/colors.dart';
-import 'localization/localization.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_dropdown_alert/dropdown_alert.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'application/bloc/authentication/authentication_bloc.dart';
+import 'application/core/app_details.dart';
+import 'application/core/theme/app_theme.dart';
+import 'domain/core/di/app_injection_module.dart';
+import 'domain/core/di/injection.dart';
 
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  // await configureDependency(env: AppDetails.env);
+  // SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+  await PermissionHandler.request();
+  SystemChrome.setPreferredOrientations([
+    DeviceOrientation.portraitUp,
+    DeviceOrientation.portraitDown,
+  ]).then((_) {
+    runApp(const MyApp());
+  });
+}
 
 class MyApp extends StatelessWidget {
-  MyApp({super.key});
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
+    var designSize = const Size(430, 932);
     return ScreenUtilInit(
-      designSize: const Size(430, 932),
-      builder: (context, child) {
-            return MaterialApp.router(
-              routeInformationParser: router.routeInformationParser,
-              routeInformationProvider: router.routeInformationProvider,
-              routerDelegate:router.routerDelegate,
-              debugShowCheckedModeBanner: kDebugMode,
-              localizationsDelegates: localizationDelegates,
-              supportedLocales: supportedLocales,
-              theme: ThemeData(
-                fontFamily: 'Poppins',
-                textTheme: Theme.of(context).textTheme.apply(fontFamily: 'Poppins'),
-                appBarTheme: const AppBarTheme(
-                  scrolledUnderElevation: 0,
-                  surfaceTintColor: Colors.white,
-                ),
-                scaffoldBackgroundColor: Colors.white,
-                splashColor: Colors.transparent,
-                highlightColor: Colors.transparent,
-                dialogBackgroundColor: Colors.white,
-                bottomSheetTheme: const BottomSheetThemeData(
-                  backgroundColor: Colors.transparent,
-                  surfaceTintColor: Colors.transparent,
-                ),
-                textSelectionTheme: TextSelectionThemeData(
-                  selectionColor: AppColors.anotherGreen.withOpacity(0.25),
-                  cursorColor: AppColors.anotherGreen,
-                  selectionHandleColor: AppColors.anotherGreen,
-                ),
-                dividerTheme: const DividerThemeData(color: AppColors.barelyGrey),
+        designSize: designSize,
+        fontSizeResolver: (fontSize, instance) {
+          final display = View.of(context).display;
+          final screenSize = display.size / display.devicePixelRatio;
+          final scaleWidth = screenSize.width / designSize.width;
+          return fontSize * scaleWidth;
+        },
+        minTextAdapt: true,
+        splitScreenMode: true,
+        builder: (context, child) {
+          return MultiBlocProvider(
+            providers: [
+              BlocProvider(
+                lazy: false,
+                create: (context) => AuthenticationBloc(),
               ),
-              scrollBehavior: const ScrollBehavior().copyWith(overscroll: false),
-
-              builder: (context, child) {
-                ScreenUtil.init(context);
-                return MediaQuery(
-                  data: MediaQuery.of(context)
-                      .copyWith(textScaler: const TextScaler.linear(0.775)),
-                  child: Stack(
-                    children: [
-                      child!,
-                      // DropdownAlert(errorImage: 'assets/icons/errors.png',successImage: 'assets/icons/veri.png',errorBackground: Colors.red,successBackground: AppColors.anotherGreen,contentStyle: TStyle.h5.copyWith(
-                      //   color: Colors.white,
-                      // ),titleStyle: TStyle.h5.copyWith(
-                      //   color: Colors.white,
-                      // ),)
-                    ],
-                  ),
-                );
-
-          },
-        );
-      },
-    );
+            ],
+          child:  MaterialApp(
+            navigatorKey: AppDetails.globalNavigatorKey,
+            title: 'Base App',
+            theme: AppTheme.themeData.copyWith(
+              visualDensity: VisualDensity.adaptivePlatformDensity,
+            ),
+            debugShowCheckedModeBanner: false,
+            home: const SplashScreen(),
+            builder: (context, child) {
+              const ScreenUtilInit();
+              return MediaQuery(
+                data: MediaQuery.of(context).copyWith(textScaler: const TextScaler.linear(1.0)),
+                child: Stack(
+                  children: [
+                    child!,
+                    const DropdownAlert(),
+                  ],
+                ),
+              );
+            },
+          )
+         );
+        }
+     );
   }
 }
