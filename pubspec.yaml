@@ -1,12 +1,11 @@
 name: vhelp_vendor_mobile_app_flutter
-description: "A new Flutter project."
+description: 'A new Flutter project.'
 
 publish_to: 'none'
 version: 1.0.0+1
 
 environment:
   sdk: ^3.5.4
-
 
 dependencies:
   flutter:
@@ -68,7 +67,8 @@ dependencies:
   flutter_screenutil: ^5.9.3
   workmanager: ^0.5.2
   intl_phone_field: ^3.2.0
-
+  page_transition: ^2.2.1
+  google_fonts: ^6.3.0
 
 dev_dependencies:
   flutter_test:
@@ -80,7 +80,6 @@ dev_dependencies:
   injectable_generator: ^2.6.2
   freezed: ^2.5.7
   json_serializable: ^6.8.0
-
 
 flutter:
   fonts:
@@ -99,12 +98,12 @@ flutter:
   generate: true
   uses-material-design: true
 
-
   assets:
     - keys.env
     - assets/
     - assets/icons/
     - assets/images/
+    - assets/svg/
 
   #   - images/a_dot_ham.jpeg
 

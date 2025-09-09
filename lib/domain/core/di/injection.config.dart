@@ -50,15 +50,15 @@ Future<_i174.GetIt> init(
     () => appInjectionModule.initLocalNotification(),
     preResolve: true,
   );
-  gh.lazySingleton<_i220.GetUserCurrentUserPosition>(
-      () => _i220.GetUserCurrentUserPosition());
-  gh.lazySingleton<_i1028.ScreenshotService>(() => _i1028.ScreenshotService());
   gh.lazySingleton<_i530.RunSafely>(() => _i530.RunSafely());
   gh.lazySingleton<_i361.Dio>(() => appInjectionModule.dio);
   gh.lazySingleton<_i431.DeeplinkServeice>(
     () => appInjectionModule.deeplink,
     dispose: (i) => i.dispose(),
   );
+  gh.lazySingleton<_i1028.ScreenshotService>(() => _i1028.ScreenshotService());
+  gh.lazySingleton<_i220.GetUserCurrentUserPosition>(
+      () => _i220.GetUserCurrentUserPosition());
   gh.lazySingleton<_i90.DioClient>(() => _i90.DioClient(gh<_i361.Dio>()));
   gh.lazySingleton<_i79.CloudMessageingService>(
       () => _i79.CloudMessageingService(gh<_i892.FirebaseMessaging>()));

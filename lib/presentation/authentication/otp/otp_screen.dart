@@ -6,6 +6,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:pinput/pinput.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/application/core/theme/text_styles.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/application/core/utils/extentions.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/colors.dart';
 import '../../../application/bloc/authentication/authentication_bloc.dart';
 import '../../../application/core/route/app_route.dart';
 import '../../../application/core/theme/colors.dart';
@@ -56,13 +57,11 @@ class _OtpScreenState extends State<OtpScreen> {
                   child: Container(
                     height: height / 1.65,
                     width: width,
-                    padding:
-                        EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT),
+                    padding: EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT),
                     decoration: BoxDecoration(
                         color: ColorResources.white,
                         borderRadius: BorderRadius.only(
-                            topLeft:
-                                Radius.circular(Dimensions.RADIUS_LARGE),
+                            topLeft: Radius.circular(Dimensions.RADIUS_LARGE),
                             topRight:
                                 Radius.circular(Dimensions.RADIUS_LARGE))),
                     child: Column(
@@ -102,16 +101,15 @@ class _OtpScreenState extends State<OtpScreen> {
                           inputFormatters: <TextInputFormatter>[
                             FilteringTextInputFormatter.digitsOnly
                           ],
-                          validator: context
-                              .read<AuthenticationBloc>()
-                              .pinValidation,
+                          validator:
+                              context.read<AuthenticationBloc>().pinValidation,
                           defaultPinTheme: PinTheme(
                               width: 100,
                               height: 80,
                               decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(16),
-                                  border: Border.all(
-                                      color: ColorResources.grey))),
+                                  border:
+                                      Border.all(color: ColorResources.grey))),
                           focusedPinTheme: PinTheme(
                               width: 100,
                               height: 80,
@@ -138,33 +136,29 @@ class _OtpScreenState extends State<OtpScreen> {
                                         text: 'Resend in ',
                                         style: caption.copyWith(
                                             color: ColorResources.black,
-                                            fontSize:
-                                                Dimensions.fontSizeSmall),
+                                            fontSize: Dimensions.fontSizeSmall),
                                         children: <TextSpan>[
                                           TextSpan(
-                                            text:
-                                                ' ${state.countdownSeconds}s',
+                                            text: ' ${state.countdownSeconds}s',
                                             style: caption.copyWith(
-                                                color: ColorResources.anotherGreen,
-                                                fontSize: Dimensions
-                                                    .fontSizeSmall),
+                                                color:
+                                                    ColorResources.anotherGreen,
+                                                fontSize:
+                                                    Dimensions.fontSizeSmall),
                                           ),
                                         ],
                                       ),
                                     )
                                   : GestureDetector(
                                       onTap: () {
-                                        context
-                                            .read<AuthenticationBloc>()
-                                            .add(AuthenticationEvent
-                                                .resendOtp());
+                                        context.read<AuthenticationBloc>().add(
+                                            AuthenticationEvent.resendOtp());
                                       },
                                       child: Text(
                                         "Resend OTP",
                                         style: caption.copyWith(
                                           color: ColorResources.black,
-                                          fontSize:
-                                              Dimensions.fontSizeSmall,
+                                          fontSize: Dimensions.fontSizeSmall,
                                         ),
                                       ),
                                     );
@@ -178,7 +172,8 @@ class _OtpScreenState extends State<OtpScreen> {
               ],
             ))),
             bottomNavigationBar: Padding(
-              padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+              padding: EdgeInsets.only(
+                  bottom: MediaQuery.of(context).viewInsets.bottom),
               child: Container(
                 height: 78,
                 padding: const EdgeInsets.only(
@@ -193,7 +188,7 @@ class _OtpScreenState extends State<OtpScreen> {
                     onPress: () {
                       context.read<AuthenticationBloc>().add(const Circle());
                     },
-                    color: ColorResources.teal,
+                    color: AppColors.teal,
                     widget: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [

@@ -9,7 +9,8 @@ part 'authentication_event.dart';
 part 'authentication_state.dart';
 part 'authentication_bloc.freezed.dart';
 
-class AuthenticationBloc extends Bloc<AuthenticationEvent, AuthenticationState> {
+class AuthenticationBloc
+    extends Bloc<AuthenticationEvent, AuthenticationState> {
   Timer? _resendOtpTimer;
 
   AuthenticationBloc() : super(AuthenticationState.initial()) {
@@ -19,9 +20,9 @@ class AuthenticationBloc extends Bloc<AuthenticationEvent, AuthenticationState> 
     on<_UpdateCountdown>(_onUpdateCountdown);
   }
   void _loader(
-      AuthenticationEvent event,
-      Emitter<AuthenticationState> emit,
-      ) async {
+    AuthenticationEvent event,
+    Emitter<AuthenticationState> emit,
+  ) async {
     emit(state.copyWith(loading: true));
     await Future.delayed(Duration(seconds: 2));
     emit(state.copyWith(loading: false));
@@ -31,8 +32,8 @@ class AuthenticationBloc extends Bloc<AuthenticationEvent, AuthenticationState> 
     emit(state.copyWith(otpValue: event.value));
   }
 
-
-  Future<void> _onResendOtp(ResendOtp event, Emitter<AuthenticationState> emit) async {
+  Future<void> _onResendOtp(
+      ResendOtp event, Emitter<AuthenticationState> emit) async {
     _resendOtpTimer?.cancel();
     emit(state.copyWith(countdownSeconds: 30));
 
@@ -45,7 +46,8 @@ class AuthenticationBloc extends Bloc<AuthenticationEvent, AuthenticationState> 
     });
   }
 
-  void _onUpdateCountdown(_UpdateCountdown event, Emitter<AuthenticationState> emit) {
+  void _onUpdateCountdown(
+      _UpdateCountdown event, Emitter<AuthenticationState> emit) {
     emit(state.copyWith(countdownSeconds: event.value));
   }
 
@@ -58,8 +60,8 @@ class AuthenticationBloc extends Bloc<AuthenticationEvent, AuthenticationState> 
   String? pinValidation(String? value) {
     return value!.isEmpty
         ? "OTP is required"
-        : value.length < 6
-        ? "Please enter a valid otp"
-        : null;
+        : value.length < 4
+            ? "Please enter a valid otp"
+            : null;
   }
 }

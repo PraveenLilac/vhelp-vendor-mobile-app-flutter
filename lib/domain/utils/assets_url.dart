@@ -1,0 +1,1 @@
+final assets_icons_url = "assets/svg/";

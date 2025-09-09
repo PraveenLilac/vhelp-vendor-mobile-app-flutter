@@ -4,6 +4,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/application/core/theme/text_styles.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/application/core/utils/extentions.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/colors.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/bottom_navbar/bottom_nav_bar.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/rest_homepage.dart';
 import '../../../application/bloc/authentication/authentication_bloc.dart';
 import '../../../application/core/route/app_route.dart';
 import '../../../application/core/theme/colors.dart';
@@ -44,7 +47,6 @@ class _LoginScreenState extends State<LoginScreen> {
                 }
               },
               child: Scaffold(
-
                 backgroundColor: ColorResources.bgGrey,
                 body: SafeArea(
                     child: Form(
@@ -84,14 +86,12 @@ class _LoginScreenState extends State<LoginScreen> {
                                   color: Theme.of(context).shadowColor,
                                   fontSize: Dimensions.fontSizeOverLarge),
                             ),
-
                             Text(
                               "Your Account",
                               style: heading1.copyWith(
                                   color: Theme.of(context).shadowColor,
                                   fontSize: Dimensions.fontSizeOverLarge),
                             ),
-
                             SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
                             Text(
                               "Join us to explore a range of features designed to enhance your experience.",
@@ -124,8 +124,8 @@ class _LoginScreenState extends State<LoginScreen> {
                               autovalidateMode: state.autovalidateMode,
                               onChanged: (value) {
                                 context.read<AuthenticationBloc>().add(
-                                  PasswordChanged(value),
-                                );
+                                      PasswordChanged(value),
+                                    );
                               },
                               trailing: CustomMaterialButton(
                                 onPressed: () {
@@ -134,7 +134,9 @@ class _LoginScreenState extends State<LoginScreen> {
                                   });
                                 },
                                 child: Icon(
-                                  !obscureText ? Icons.remove_red_eye : CupertinoIcons.eye_slash_fill,
+                                  !obscureText
+                                      ? Icons.remove_red_eye
+                                      : CupertinoIcons.eye_slash_fill,
                                   color: ColorResources.grey,
                                 ),
                               ),
@@ -158,19 +160,16 @@ class _LoginScreenState extends State<LoginScreen> {
                             Spacer(),
                             Center(
                               child: GestureDetector(
-                                onTap: () async {
-
-                                },
+                                onTap: () async {},
                                 child: Text(
                                   "Register Account",
                                   style: caption.copyWith(
                                       fontWeight: FontWeight.bold,
-                                      color: ColorResources.teal,
+                                      color: AppColors.teal,
                                       fontSize: Dimensions.fontSizeDefault),
                                 ),
                               ),
                             ),
-
                           ],
                         ),
                       ),
@@ -178,7 +177,8 @@ class _LoginScreenState extends State<LoginScreen> {
                   ],
                 ))),
                 bottomNavigationBar: Padding(
-                  padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+                  padding: EdgeInsets.only(
+                      bottom: MediaQuery.of(context).viewInsets.bottom),
                   child: Container(
                     height: 78,
                     padding: const EdgeInsets.only(
@@ -191,10 +191,12 @@ class _LoginScreenState extends State<LoginScreen> {
                       width: double.infinity,
                       child: CustomButton(
                         onPress: () {
-                          context.read<AuthenticationBloc>().add(const Circle());
-
+                          // context
+                          //     .read<AuthenticationBloc>()
+                          //     .add(const Circle());
+                          CustomNavigator.navigate(MaidDashboardScreen());
                         },
-                        color: ColorResources.teal,
+                        color: AppColors.teal,
                         widget: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [

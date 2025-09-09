@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/application/core/theme/text_styles.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/application/core/utils/extentions.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/colors.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/authentication/login/login_screen.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/authentication/otp/otp_screen.dart';
 import '../../../application/bloc/authentication/authentication_bloc.dart';
@@ -117,7 +118,6 @@ class _PhoneScreenState extends State<PhoneScreen> {
                                 ),
                               ),
                             ),
-
                           ],
                         ),
                       ),
@@ -125,7 +125,8 @@ class _PhoneScreenState extends State<PhoneScreen> {
                   ],
                 ))),
                 bottomNavigationBar: Padding(
-                  padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+                  padding: EdgeInsets.only(
+                      bottom: MediaQuery.of(context).viewInsets.bottom),
                   child: Container(
                     height: 78,
                     padding: const EdgeInsets.only(
@@ -138,11 +139,12 @@ class _PhoneScreenState extends State<PhoneScreen> {
                       width: double.infinity,
                       child: CustomButton(
                         onPress: () {
-                          context.read<AuthenticationBloc>().add(const Circle());
+                          context
+                              .read<AuthenticationBloc>()
+                              .add(const Circle());
                           CustomNavigator.navigate(const OtpScreen());
-
                         },
-                        color: ColorResources.teal,
+                        color: AppColors.teal,
                         widget: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [

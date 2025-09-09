@@ -1,3 +1,5 @@
+import 'package:vhelp_vendor_mobile_app_flutter/application/bloc/home_bloc/home_bloc_bloc.dart';
+
 import '../../presentation/splash/splash_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -41,35 +43,39 @@ class MyApp extends StatelessWidget {
         splitScreenMode: true,
         builder: (context, child) {
           return MultiBlocProvider(
-            providers: [
-              BlocProvider(
-                lazy: false,
-                create: (context) => AuthenticationBloc(),
-              ),
-            ],
-          child:  MaterialApp(
-            navigatorKey: AppDetails.globalNavigatorKey,
-            title: 'Base App',
-            theme: AppTheme.themeData.copyWith(
-              visualDensity: VisualDensity.adaptivePlatformDensity,
-            ),
-            debugShowCheckedModeBanner: false,
-            home: const SplashScreen(),
-            builder: (context, child) {
-              const ScreenUtilInit();
-              return MediaQuery(
-                data: MediaQuery.of(context).copyWith(textScaler: const TextScaler.linear(1.0)),
-                child: Stack(
-                  children: [
-                    child!,
-                    const DropdownAlert(),
-                  ],
+              providers: [
+                BlocProvider(
+                  lazy: false,
+                  create: (context) => AuthenticationBloc(),
                 ),
-              );
-            },
-          )
-         );
-        }
-     );
+                BlocProvider(
+                  lazy: false,
+                  create: (context) =>
+                      HomeBlocBloc(), // <-- Register HomeBlocBloc here
+                ),
+              ],
+              child: MaterialApp(
+                navigatorKey: AppDetails.globalNavigatorKey,
+                title: 'Base App',
+                theme: AppTheme.themeData.copyWith(
+                  visualDensity: VisualDensity.adaptivePlatformDensity,
+                ),
+                debugShowCheckedModeBanner: false,
+                home: const SplashScreen(),
+                builder: (context, child) {
+                  const ScreenUtilInit();
+                  return MediaQuery(
+                    data: MediaQuery.of(context)
+                        .copyWith(textScaler: const TextScaler.linear(1.0)),
+                    child: Stack(
+                      children: [
+                        child!,
+                        const DropdownAlert(),
+                      ],
+                    ),
+                  );
+                },
+              ));
+        });
   }
 }

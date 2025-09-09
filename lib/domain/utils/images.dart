@@ -1,0 +1,27 @@
+import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/assets_url.dart';
+
+class Images {
+  static String menu = '${assets_icons_url}menu.svg';
+  static String notification = '${assets_icons_url}notification.svg';
+  static String homefill = '${assets_icons_url}homnavfill.svg';
+  static String homeout = '${assets_icons_url}homnavout.svg';
+  static String catfill = '${assets_icons_url}catnavfill.svg';
+  static String catout = '${assets_icons_url}catnavout.svg';
+  static String notfill = '${assets_icons_url}notnavfill.svg';
+  static String notout = '${assets_icons_url}notnavout.svg';
+  static String profill = '${assets_icons_url}pronavfill.svg';
+  static String proout = '${assets_icons_url}pronavout.svg';
+  static String clock = '${assets_icons_url}clock.svg';
+  static String left = '${assets_icons_url}left.svg';
+  static String arrowangle = '${assets_icons_url}angle-right.svg';
+
+  // Additional icons used in profile screen
+  static String profile = '${assets_icons_url}user.svg';
+  static String history = '${assets_icons_url}history.svg';
+  static String transaction = '${assets_icons_url}transaction.svg';
+  static String stats = '${assets_icons_url}stati.svg';
+  static String restaurantLogo = '${assets_icons_url}restlogo.svg';
+  static String logout = '${assets_icons_url}logout.svg';
+  static String kyc = '${assets_icons_url}verify.svg';
+  static String faq = '${assets_icons_url}documenttext.svg';
+}
