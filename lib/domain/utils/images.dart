@@ -13,9 +13,11 @@ class Images {
   static String proout = '${assets_icons_url}pronavout.svg';
   static String clock = '${assets_icons_url}clock.svg';
   static String left = '${assets_icons_url}left.svg';
+  static  String arrow = '${assets_icons_url}arrow-down.svg';
+  static  String calendar = '${assets_icons_url}calendar.svg';
   static String arrowangle = '${assets_icons_url}angle-right.svg';
-
-  // Additional icons used in profile screen
+ static  String noData = '${assets_icons_url}no_data.svg';
+  static String search = '${assets_icons_url}searchline.svg';
   static String profile = '${assets_icons_url}user.svg';
   static String history = '${assets_icons_url}history.svg';
   static String transaction = '${assets_icons_url}transaction.svg';

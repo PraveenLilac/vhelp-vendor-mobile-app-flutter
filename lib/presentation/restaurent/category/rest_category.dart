@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/application/core/route/app_route.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/application/core/utils/dimensions.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/images.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/styles.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/app_bar/app_bar.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/category/widgets/category_details_page.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/category/widgets/category_inner_page.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/home_widgets/card/card_container.dart';
 
 class RestCategoryScreen extends StatefulWidget {
@@ -52,6 +55,8 @@ class _RestCategoryScreenState extends State<RestCategoryScreen> {
           children: dummyCategories.map((category) {
             return GestureDetector(
               onTap: () {
+                CustomNavigator.navigate(RestaurantItemListScreen(
+                    catId: category['id'], catName: category['title']));
                 // Navigate to next screen or perform action
                 print('Selected category: ${category['title']}');
               },

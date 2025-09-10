@@ -1,4 +1,5 @@
 import 'package:vhelp_vendor_mobile_app_flutter/application/bloc/home_bloc/home_bloc_bloc.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/application/bloc/rest_history/rest_history_bloc.dart';
 
 import '../../presentation/splash/splash_screen.dart';
 import 'package:flutter/material.dart';
@@ -52,6 +53,11 @@ class MyApp extends StatelessWidget {
                   lazy: false,
                   create: (context) =>
                       HomeBlocBloc(), // <-- Register HomeBlocBloc here
+                ),
+                BlocProvider(
+                  lazy: false,
+                  create: (context) =>
+                      RestHistoryBloc(), // <-- Register HomeBlocBloc here
                 ),
               ],
               child: MaterialApp(

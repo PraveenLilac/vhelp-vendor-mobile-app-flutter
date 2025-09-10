@@ -5,7 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/application/bloc/home_bloc/home_bloc_bloc.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/colors.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/images.dart';
-import 'package:vhelp_vendor_mobile_app_flutter/presentation/category/rest_category.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/category/rest_category.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/Profile/rest_profile.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/bottom_navbar/Widgets/rest_bottom_active.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/bottom_navbar/Widgets/rest_bottom_active_bottom_center.dart';
