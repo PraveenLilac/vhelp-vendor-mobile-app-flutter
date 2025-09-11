@@ -2,9 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/application/core/route/app_route.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/application/core/utils/dimensions.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/colors.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/images.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/styles.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/presentation/common/button/color_custom_button.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/app_bar/app_bar.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/category/widgets/bottom_sheet.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/category/widgets/category_details_page.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/category/widgets/category_inner_page.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/home_widgets/card/card_container.dart';
@@ -87,6 +90,27 @@ class _RestCategoryScreenState extends State<RestCategoryScreen> {
           }).toList(),
         ),
       ),
+      bottomNavigationBar: CustomButtonColor(
+        buttonColor: AppColors.lightGreen,
+        transparent: true,
+        buttonText: "+ Add New Category",
+        height: 60,
+        margin: const EdgeInsets.all(16),
+        onPressed: () => showCategoryBottomSheet(context, height: 300),
+        width: double.infinity,
+        radius: 16,
+        fontSize: 16,
+      ),
+    );
+  }
+
+// Usage function
+  void showCategoryBottomSheet(BuildContext context, {double? height}) {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.transparent,
+      isScrollControlled: true,
+      builder: (context) => CategoryBottomSheet(heights: height),
     );
   }
 }

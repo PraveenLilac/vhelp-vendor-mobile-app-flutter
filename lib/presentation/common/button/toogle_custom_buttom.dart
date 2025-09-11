@@ -49,7 +49,7 @@ class _CustomToggleButtonState extends State<CustomToggleButton> {
         padding: const EdgeInsets.all(4),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(20),
-          color: isOn ? AppColors.tealvhelp : Colors.grey.shade300,
+          color: isOn ? AppColors.lightGreen : Colors.grey.shade300,
         ),
         child: Align(
           alignment: isOn ? Alignment.centerRight : Alignment.centerLeft,

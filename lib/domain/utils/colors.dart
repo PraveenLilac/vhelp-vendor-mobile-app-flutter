@@ -7,11 +7,12 @@ class AppColors {
   static const Color lightGreen = Color(0xff20D29B);
   static const Color priceColor = Color(0xff393048);
   static const Color green = Color(0xff14862D);
+  static const Color LightGreen = Color(0xff14862D);
   static const Color red = Color(0xffFF6060);
   static const Color yellow = Color(0xffFFF6C9);
   static const Color black = Color(0xff393048);
   static const Color lightTeal = Color(0xff4CA1A3);
-  static const Color lightGrey = Color(0xffE0E0E0);
+  static const Color lightGrey = Color(0xff00CB8D);
   static const Color bgGrey = Color(0xffF8F8FA);
   static const Color barelyGrey = Color(0xffEDEDED);
   static const Color intro = Color(0xff007C8C);

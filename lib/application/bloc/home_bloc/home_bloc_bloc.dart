@@ -10,6 +10,7 @@ class HomeBlocBloc extends Bloc<HomeBlocEvent, HomeBlocState> {
   HomeBlocBloc() : super(HomeBlocState.initial()) {
     on<LoadHomeData>(_onLoadData);
     on<ChangeTabIndex>(_onChangeTabIndex);
+    on<UpdateReasonIndex>(_updateReasonIndex);
   }
 
   Future<void> _onLoadData(
@@ -35,5 +36,8 @@ class HomeBlocBloc extends Bloc<HomeBlocEvent, HomeBlocState> {
 
   void _onChangeTabIndex(ChangeTabIndex event, Emitter<HomeBlocState> emit) {
     emit(state.copyWith(tabIndex: event.index));
+  }
+    void _updateReasonIndex(UpdateReasonIndex event, Emitter<HomeBlocState> emit) {
+    emit(state.copyWith(reason: event.index));
   }
 }

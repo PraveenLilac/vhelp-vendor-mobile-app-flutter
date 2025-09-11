@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/application/core/route/app_route.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/colors.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/home_widgets/delivery_partner.dart';
 
 class ReadyCard extends StatefulWidget {
   final Map<String, String> booking;
@@ -186,7 +188,7 @@ class _ReadyCardState extends State<ReadyCard> {
                     width: double.infinity,
                     child: ElevatedButton(
                       onPressed: () {
-                        // Logic to assign delivery partner
+                        CustomNavigator.navigate(AssignDeliveryPartnerPage());
                       },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppColors.anotherGreen,

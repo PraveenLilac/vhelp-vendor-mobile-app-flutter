@@ -5,6 +5,7 @@ class HomeBlocState with _$HomeBlocState {
   const factory HomeBlocState({
     required bool loading,
     required int tabIndex,
+    required int reason,
     required List<String> notifications,
     required List<MyOrdersModel> pendingOrders,
     required List<MyOrdersModel> progressOrders,
@@ -18,5 +19,6 @@ class HomeBlocState with _$HomeBlocState {
         pendingOrders: [],
         progressOrders: [],
         completedOrders: [],
+        reason: 0,
       );
 }

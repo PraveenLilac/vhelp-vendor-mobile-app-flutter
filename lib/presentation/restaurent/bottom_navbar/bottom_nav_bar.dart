@@ -29,7 +29,7 @@ class _MaidDashboardScreenState extends State<MaidDashboardScreen> {
     pages = [
       RestHomePage(key: scaffoldKey),
       const RestCategoryScreen(),
-      RestHomePage(key: scaffoldKey),
+      // RestHomePage(key: scaffoldKey),
       const NotificationScreen(),
       RestProfileScreen(),
       // MaidCategoryScreen(onHomeScreenToggle: () {
@@ -107,33 +107,33 @@ class _MaidDashboardScreenState extends State<MaidDashboardScreen> {
                             .add(const HomeBlocEvent.changeTabIndex(1)),
                       ),
                       // Center Item (Clock/Check)
-                      RestBottomCenter(
-                        index: 2,
-                        onTap: () => context
-                            .read<HomeBlocBloc>()
-                            .add(const HomeBlocEvent.changeTabIndex(2)),
-                      ),
+                      // RestBottomCenter(
+                      //   index: 2,
+                      //   onTap: () => context
+                      //       .read<HomeBlocBloc>()
+                      //       .add(const HomeBlocEvent.changeTabIndex(2)),
+                      // ),
                       // Notification
                       RestBottomActive(
-                        index: 3,
+                        index: 2,
                         dashname: "Notification",
                         filledIcon: Images.notfill,
                         unfilledIcon:
                             Images.notout, // Replace with your Images.notout
                         onTap: () => context
                             .read<HomeBlocBloc>()
-                            .add(const HomeBlocEvent.changeTabIndex(3)),
+                            .add(const HomeBlocEvent.changeTabIndex(2)),
                       ),
                       // Account
                       RestBottomActive(
-                        index: 4,
+                        index: 3,
                         dashname: "Account",
                         filledIcon: Images.profill,
                         unfilledIcon:
                             Images.proout, // Replace with your Images.proout
                         onTap: () => context
                             .read<HomeBlocBloc>()
-                            .add(const HomeBlocEvent.changeTabIndex(4)),
+                            .add(const HomeBlocEvent.changeTabIndex(3)),
                       ),
                     ],
                   );

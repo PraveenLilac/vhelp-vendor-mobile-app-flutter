@@ -84,7 +84,7 @@ class RestProfileScreen extends StatelessWidget {
                         ],
                       ),
                       Image.asset(
-                        Images.restaurantLogo,
+                        Images.emptyVendor,
                         height: 60,
                         width: 60,
                       ),

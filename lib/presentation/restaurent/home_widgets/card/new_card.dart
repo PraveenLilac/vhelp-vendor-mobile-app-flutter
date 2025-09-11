@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/colors.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/images.dart';
 
 class NewCard extends StatefulWidget {
   const NewCard({
@@ -107,10 +108,8 @@ class _NewCardState extends State<NewCard> {
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Icon(
-                    Icons.location_on,
-                    color: Colors.green,
-                    size: 16,
+                  Image.asset(
+                    Images.locationpng,
                   ),
                   const SizedBox(width: 8),
                   Expanded(
@@ -213,21 +212,60 @@ class _NewCardState extends State<NewCard> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  IconButton(
-                    onPressed: decrementTimer,
-                    icon: Icon(Icons.remove, color: Colors.red),
-                  ),
-                  Text(
-                    '$timerMinutes Min',
-                    style: TextStyle(
-                      color: Colors.red,
-                      fontWeight: FontWeight.w600,
-                      fontSize: 16,
+                  Container(
+                    width: 50,
+                    height: 50,
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      shape: BoxShape.circle,
+                      border: Border.all(color: Colors.grey[300]!, width: 1),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.grey.withOpacity(0.1),
+                          blurRadius: 4,
+                          offset: Offset(0, 2),
+                        ),
+                      ],
+                    ),
+                    child: IconButton(
+                      onPressed: decrementTimer,
+                      padding: EdgeInsets.zero,
+                      iconSize: 20,
+                      icon: Icon(Icons.remove, color: Colors.red),
                     ),
                   ),
-                  IconButton(
-                    onPressed: incrementTimer,
-                    icon: Icon(Icons.add, color: Colors.red),
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 24),
+                    child: Text(
+                      '${timerMinutes}Min',
+                      style: TextStyle(
+                        color: Colors.red,
+                        fontWeight: FontWeight.w600,
+                        fontSize: 24,
+                      ),
+                    ),
+                  ),
+                  Container(
+                    width: 50,
+                    height: 50,
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      shape: BoxShape.circle,
+                      border: Border.all(color: Colors.grey[300]!, width: 1),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.grey.withOpacity(0.1),
+                          blurRadius: 4,
+                          offset: Offset(0, 2),
+                        ),
+                      ],
+                    ),
+                    child: IconButton(
+                      onPressed: incrementTimer,
+                      padding: EdgeInsets.zero,
+                      iconSize: 20,
+                      icon: Icon(Icons.add, color: Colors.red),
+                    ),
                   ),
                 ],
               ),
@@ -239,7 +277,7 @@ class _NewCardState extends State<NewCard> {
                 children: [
                   Expanded(
                     child: SizedBox(
-                      height: 48, // Set a fixed height for both buttons
+                      height: 48,
                       child: OutlinedButton(
                         onPressed: onOutOfStock,
                         style: OutlinedButton.styleFrom(
@@ -247,6 +285,8 @@ class _NewCardState extends State<NewCard> {
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(8),
                           ),
+                          foregroundColor:
+                              Colors.red, // Ensures text/icon color
                           padding: const EdgeInsets.symmetric(vertical: 12),
                         ),
                         child: const Text(
@@ -262,22 +302,29 @@ class _NewCardState extends State<NewCard> {
                   const SizedBox(width: 12),
                   Expanded(
                     child: SizedBox(
-                      height:
-                          48, // Set the same fixed height for the Accept button
+                      height: 48,
                       child: ElevatedButton(
                         onPressed: onAccept,
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.green,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(8),
+                        style: ButtonStyle(
+                          backgroundColor:
+                              MaterialStateProperty.all(AppColors.tealvhelp),
+                          foregroundColor:
+                              MaterialStateProperty.all(Colors.white),
+                          shape: MaterialStateProperty.all(
+                            RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(8),
+                            ),
                           ),
-                          padding: const EdgeInsets.symmetric(vertical: 12),
+                          padding: MaterialStateProperty.all(
+                            const EdgeInsets.symmetric(vertical: 12),
+                          ),
                         ),
                         child: const Text(
                           'Accept',
                           style: TextStyle(
-                            color: Colors.white,
                             fontSize: 14,
+                            color:
+                                Colors.white, // Ensures text color stays white
                           ),
                         ),
                       ),

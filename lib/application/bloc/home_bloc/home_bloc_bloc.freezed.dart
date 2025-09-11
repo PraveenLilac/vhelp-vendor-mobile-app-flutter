@@ -19,6 +19,7 @@ mixin _$HomeBlocEvent {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() loadHomeData,
+    required TResult Function(int index) updateReasonIndex,
     required TResult Function(int index) changeTabIndex,
     required TResult Function() started,
   }) =>
@@ -26,6 +27,7 @@ mixin _$HomeBlocEvent {
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? loadHomeData,
+    TResult? Function(int index)? updateReasonIndex,
     TResult? Function(int index)? changeTabIndex,
     TResult? Function()? started,
   }) =>
@@ -33,6 +35,7 @@ mixin _$HomeBlocEvent {
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? loadHomeData,
+    TResult Function(int index)? updateReasonIndex,
     TResult Function(int index)? changeTabIndex,
     TResult Function()? started,
     required TResult orElse(),
@@ -41,6 +44,7 @@ mixin _$HomeBlocEvent {
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(LoadHomeData value) loadHomeData,
+    required TResult Function(UpdateReasonIndex value) updateReasonIndex,
     required TResult Function(ChangeTabIndex value) changeTabIndex,
     required TResult Function(_Started value) started,
   }) =>
@@ -48,6 +52,7 @@ mixin _$HomeBlocEvent {
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(LoadHomeData value)? loadHomeData,
+    TResult? Function(UpdateReasonIndex value)? updateReasonIndex,
     TResult? Function(ChangeTabIndex value)? changeTabIndex,
     TResult? Function(_Started value)? started,
   }) =>
@@ -55,6 +60,7 @@ mixin _$HomeBlocEvent {
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(LoadHomeData value)? loadHomeData,
+    TResult Function(UpdateReasonIndex value)? updateReasonIndex,
     TResult Function(ChangeTabIndex value)? changeTabIndex,
     TResult Function(_Started value)? started,
     required TResult orElse(),
@@ -125,6 +131,7 @@ class _$LoadHomeDataImpl implements LoadHomeData {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() loadHomeData,
+    required TResult Function(int index) updateReasonIndex,
     required TResult Function(int index) changeTabIndex,
     required TResult Function() started,
   }) {
@@ -135,6 +142,7 @@ class _$LoadHomeDataImpl implements LoadHomeData {
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? loadHomeData,
+    TResult? Function(int index)? updateReasonIndex,
     TResult? Function(int index)? changeTabIndex,
     TResult? Function()? started,
   }) {
@@ -145,6 +153,7 @@ class _$LoadHomeDataImpl implements LoadHomeData {
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? loadHomeData,
+    TResult Function(int index)? updateReasonIndex,
     TResult Function(int index)? changeTabIndex,
     TResult Function()? started,
     required TResult orElse(),
@@ -159,6 +168,7 @@ class _$LoadHomeDataImpl implements LoadHomeData {
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(LoadHomeData value) loadHomeData,
+    required TResult Function(UpdateReasonIndex value) updateReasonIndex,
     required TResult Function(ChangeTabIndex value) changeTabIndex,
     required TResult Function(_Started value) started,
   }) {
@@ -169,6 +179,7 @@ class _$LoadHomeDataImpl implements LoadHomeData {
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(LoadHomeData value)? loadHomeData,
+    TResult? Function(UpdateReasonIndex value)? updateReasonIndex,
     TResult? Function(ChangeTabIndex value)? changeTabIndex,
     TResult? Function(_Started value)? started,
   }) {
@@ -179,6 +190,7 @@ class _$LoadHomeDataImpl implements LoadHomeData {
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(LoadHomeData value)? loadHomeData,
+    TResult Function(UpdateReasonIndex value)? updateReasonIndex,
     TResult Function(ChangeTabIndex value)? changeTabIndex,
     TResult Function(_Started value)? started,
     required TResult orElse(),
@@ -192,6 +204,159 @@ class _$LoadHomeDataImpl implements LoadHomeData {
 
 abstract class LoadHomeData implements HomeBlocEvent {
   const factory LoadHomeData() = _$LoadHomeDataImpl;
+}
+
+/// @nodoc
+abstract class _$$UpdateReasonIndexImplCopyWith<$Res> {
+  factory _$$UpdateReasonIndexImplCopyWith(_$UpdateReasonIndexImpl value,
+          $Res Function(_$UpdateReasonIndexImpl) then) =
+      __$$UpdateReasonIndexImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({int index});
+}
+
+/// @nodoc
+class __$$UpdateReasonIndexImplCopyWithImpl<$Res>
+    extends _$HomeBlocEventCopyWithImpl<$Res, _$UpdateReasonIndexImpl>
+    implements _$$UpdateReasonIndexImplCopyWith<$Res> {
+  __$$UpdateReasonIndexImplCopyWithImpl(_$UpdateReasonIndexImpl _value,
+      $Res Function(_$UpdateReasonIndexImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of HomeBlocEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? index = null,
+  }) {
+    return _then(_$UpdateReasonIndexImpl(
+      null == index
+          ? _value.index
+          : index // ignore: cast_nullable_to_non_nullable
+              as int,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$UpdateReasonIndexImpl implements UpdateReasonIndex {
+  const _$UpdateReasonIndexImpl(this.index);
+
+  @override
+  final int index;
+
+  @override
+  String toString() {
+    return 'HomeBlocEvent.updateReasonIndex(index: $index)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$UpdateReasonIndexImpl &&
+            (identical(other.index, index) || other.index == index));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, index);
+
+  /// Create a copy of HomeBlocEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$UpdateReasonIndexImplCopyWith<_$UpdateReasonIndexImpl> get copyWith =>
+      __$$UpdateReasonIndexImplCopyWithImpl<_$UpdateReasonIndexImpl>(
+          this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() loadHomeData,
+    required TResult Function(int index) updateReasonIndex,
+    required TResult Function(int index) changeTabIndex,
+    required TResult Function() started,
+  }) {
+    return updateReasonIndex(index);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? loadHomeData,
+    TResult? Function(int index)? updateReasonIndex,
+    TResult? Function(int index)? changeTabIndex,
+    TResult? Function()? started,
+  }) {
+    return updateReasonIndex?.call(index);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? loadHomeData,
+    TResult Function(int index)? updateReasonIndex,
+    TResult Function(int index)? changeTabIndex,
+    TResult Function()? started,
+    required TResult orElse(),
+  }) {
+    if (updateReasonIndex != null) {
+      return updateReasonIndex(index);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(LoadHomeData value) loadHomeData,
+    required TResult Function(UpdateReasonIndex value) updateReasonIndex,
+    required TResult Function(ChangeTabIndex value) changeTabIndex,
+    required TResult Function(_Started value) started,
+  }) {
+    return updateReasonIndex(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(LoadHomeData value)? loadHomeData,
+    TResult? Function(UpdateReasonIndex value)? updateReasonIndex,
+    TResult? Function(ChangeTabIndex value)? changeTabIndex,
+    TResult? Function(_Started value)? started,
+  }) {
+    return updateReasonIndex?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(LoadHomeData value)? loadHomeData,
+    TResult Function(UpdateReasonIndex value)? updateReasonIndex,
+    TResult Function(ChangeTabIndex value)? changeTabIndex,
+    TResult Function(_Started value)? started,
+    required TResult orElse(),
+  }) {
+    if (updateReasonIndex != null) {
+      return updateReasonIndex(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class UpdateReasonIndex implements HomeBlocEvent {
+  const factory UpdateReasonIndex(final int index) = _$UpdateReasonIndexImpl;
+
+  int get index;
+
+  /// Create a copy of HomeBlocEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$UpdateReasonIndexImplCopyWith<_$UpdateReasonIndexImpl> get copyWith =>
+      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
@@ -264,6 +429,7 @@ class _$ChangeTabIndexImpl implements ChangeTabIndex {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() loadHomeData,
+    required TResult Function(int index) updateReasonIndex,
     required TResult Function(int index) changeTabIndex,
     required TResult Function() started,
   }) {
@@ -274,6 +440,7 @@ class _$ChangeTabIndexImpl implements ChangeTabIndex {
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? loadHomeData,
+    TResult? Function(int index)? updateReasonIndex,
     TResult? Function(int index)? changeTabIndex,
     TResult? Function()? started,
   }) {
@@ -284,6 +451,7 @@ class _$ChangeTabIndexImpl implements ChangeTabIndex {
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? loadHomeData,
+    TResult Function(int index)? updateReasonIndex,
     TResult Function(int index)? changeTabIndex,
     TResult Function()? started,
     required TResult orElse(),
@@ -298,6 +466,7 @@ class _$ChangeTabIndexImpl implements ChangeTabIndex {
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(LoadHomeData value) loadHomeData,
+    required TResult Function(UpdateReasonIndex value) updateReasonIndex,
     required TResult Function(ChangeTabIndex value) changeTabIndex,
     required TResult Function(_Started value) started,
   }) {
@@ -308,6 +477,7 @@ class _$ChangeTabIndexImpl implements ChangeTabIndex {
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(LoadHomeData value)? loadHomeData,
+    TResult? Function(UpdateReasonIndex value)? updateReasonIndex,
     TResult? Function(ChangeTabIndex value)? changeTabIndex,
     TResult? Function(_Started value)? started,
   }) {
@@ -318,6 +488,7 @@ class _$ChangeTabIndexImpl implements ChangeTabIndex {
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(LoadHomeData value)? loadHomeData,
+    TResult Function(UpdateReasonIndex value)? updateReasonIndex,
     TResult Function(ChangeTabIndex value)? changeTabIndex,
     TResult Function(_Started value)? started,
     required TResult orElse(),
@@ -383,6 +554,7 @@ class _$StartedImpl implements _Started {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() loadHomeData,
+    required TResult Function(int index) updateReasonIndex,
     required TResult Function(int index) changeTabIndex,
     required TResult Function() started,
   }) {
@@ -393,6 +565,7 @@ class _$StartedImpl implements _Started {
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? loadHomeData,
+    TResult? Function(int index)? updateReasonIndex,
     TResult? Function(int index)? changeTabIndex,
     TResult? Function()? started,
   }) {
@@ -403,6 +576,7 @@ class _$StartedImpl implements _Started {
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? loadHomeData,
+    TResult Function(int index)? updateReasonIndex,
     TResult Function(int index)? changeTabIndex,
     TResult Function()? started,
     required TResult orElse(),
@@ -417,6 +591,7 @@ class _$StartedImpl implements _Started {
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(LoadHomeData value) loadHomeData,
+    required TResult Function(UpdateReasonIndex value) updateReasonIndex,
     required TResult Function(ChangeTabIndex value) changeTabIndex,
     required TResult Function(_Started value) started,
   }) {
@@ -427,6 +602,7 @@ class _$StartedImpl implements _Started {
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(LoadHomeData value)? loadHomeData,
+    TResult? Function(UpdateReasonIndex value)? updateReasonIndex,
     TResult? Function(ChangeTabIndex value)? changeTabIndex,
     TResult? Function(_Started value)? started,
   }) {
@@ -437,6 +613,7 @@ class _$StartedImpl implements _Started {
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(LoadHomeData value)? loadHomeData,
+    TResult Function(UpdateReasonIndex value)? updateReasonIndex,
     TResult Function(ChangeTabIndex value)? changeTabIndex,
     TResult Function(_Started value)? started,
     required TResult orElse(),
@@ -456,6 +633,7 @@ abstract class _Started implements HomeBlocEvent {
 mixin _$HomeBlocState {
   bool get loading => throw _privateConstructorUsedError;
   int get tabIndex => throw _privateConstructorUsedError;
+  int get reason => throw _privateConstructorUsedError;
   List<String> get notifications => throw _privateConstructorUsedError;
   List<MyOrdersModel> get pendingOrders => throw _privateConstructorUsedError;
   List<MyOrdersModel> get progressOrders => throw _privateConstructorUsedError;
@@ -477,6 +655,7 @@ abstract class $HomeBlocStateCopyWith<$Res> {
   $Res call(
       {bool loading,
       int tabIndex,
+      int reason,
       List<String> notifications,
       List<MyOrdersModel> pendingOrders,
       List<MyOrdersModel> progressOrders,
@@ -500,6 +679,7 @@ class _$HomeBlocStateCopyWithImpl<$Res, $Val extends HomeBlocState>
   $Res call({
     Object? loading = null,
     Object? tabIndex = null,
+    Object? reason = null,
     Object? notifications = null,
     Object? pendingOrders = null,
     Object? progressOrders = null,
@@ -513,6 +693,10 @@ class _$HomeBlocStateCopyWithImpl<$Res, $Val extends HomeBlocState>
       tabIndex: null == tabIndex
           ? _value.tabIndex
           : tabIndex // ignore: cast_nullable_to_non_nullable
+              as int,
+      reason: null == reason
+          ? _value.reason
+          : reason // ignore: cast_nullable_to_non_nullable
               as int,
       notifications: null == notifications
           ? _value.notifications
@@ -545,6 +729,7 @@ abstract class _$$HomeBlocStateImplCopyWith<$Res>
   $Res call(
       {bool loading,
       int tabIndex,
+      int reason,
       List<String> notifications,
       List<MyOrdersModel> pendingOrders,
       List<MyOrdersModel> progressOrders,
@@ -566,6 +751,7 @@ class __$$HomeBlocStateImplCopyWithImpl<$Res>
   $Res call({
     Object? loading = null,
     Object? tabIndex = null,
+    Object? reason = null,
     Object? notifications = null,
     Object? pendingOrders = null,
     Object? progressOrders = null,
@@ -579,6 +765,10 @@ class __$$HomeBlocStateImplCopyWithImpl<$Res>
       tabIndex: null == tabIndex
           ? _value.tabIndex
           : tabIndex // ignore: cast_nullable_to_non_nullable
+              as int,
+      reason: null == reason
+          ? _value.reason
+          : reason // ignore: cast_nullable_to_non_nullable
               as int,
       notifications: null == notifications
           ? _value._notifications
@@ -606,6 +796,7 @@ class _$HomeBlocStateImpl implements _HomeBlocState {
   const _$HomeBlocStateImpl(
       {required this.loading,
       required this.tabIndex,
+      required this.reason,
       required final List<String> notifications,
       required final List<MyOrdersModel> pendingOrders,
       required final List<MyOrdersModel> progressOrders,
@@ -619,6 +810,8 @@ class _$HomeBlocStateImpl implements _HomeBlocState {
   final bool loading;
   @override
   final int tabIndex;
+  @override
+  final int reason;
   final List<String> _notifications;
   @override
   List<String> get notifications {
@@ -653,7 +846,7 @@ class _$HomeBlocStateImpl implements _HomeBlocState {
 
   @override
   String toString() {
-    return 'HomeBlocState(loading: $loading, tabIndex: $tabIndex, notifications: $notifications, pendingOrders: $pendingOrders, progressOrders: $progressOrders, completedOrders: $completedOrders)';
+    return 'HomeBlocState(loading: $loading, tabIndex: $tabIndex, reason: $reason, notifications: $notifications, pendingOrders: $pendingOrders, progressOrders: $progressOrders, completedOrders: $completedOrders)';
   }
 
   @override
@@ -664,6 +857,7 @@ class _$HomeBlocStateImpl implements _HomeBlocState {
             (identical(other.loading, loading) || other.loading == loading) &&
             (identical(other.tabIndex, tabIndex) ||
                 other.tabIndex == tabIndex) &&
+            (identical(other.reason, reason) || other.reason == reason) &&
             const DeepCollectionEquality()
                 .equals(other._notifications, _notifications) &&
             const DeepCollectionEquality()
@@ -679,6 +873,7 @@ class _$HomeBlocStateImpl implements _HomeBlocState {
       runtimeType,
       loading,
       tabIndex,
+      reason,
       const DeepCollectionEquality().hash(_notifications),
       const DeepCollectionEquality().hash(_pendingOrders),
       const DeepCollectionEquality().hash(_progressOrders),
@@ -697,6 +892,7 @@ abstract class _HomeBlocState implements HomeBlocState {
   const factory _HomeBlocState(
           {required final bool loading,
           required final int tabIndex,
+          required final int reason,
           required final List<String> notifications,
           required final List<MyOrdersModel> pendingOrders,
           required final List<MyOrdersModel> progressOrders,
@@ -707,6 +903,8 @@ abstract class _HomeBlocState implements HomeBlocState {
   bool get loading;
   @override
   int get tabIndex;
+  @override
+  int get reason;
   @override
   List<String> get notifications;
   @override

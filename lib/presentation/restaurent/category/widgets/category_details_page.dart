@@ -3,11 +3,14 @@ import 'package:flutter_svg/svg.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/application/core/route/app_route.dart';
 
 import 'package:vhelp_vendor_mobile_app_flutter/domain/home/category/category_list.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/colors.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/images.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/sizedbox_util.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/styles.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/presentation/common/button/color_custom_button.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/common/button/custom_button.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/common/button/toogle_custom_buttom.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/category/widgets/add_product.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/category/widgets/category_inner_page.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/home_widgets/card/card_container.dart';
 
@@ -178,13 +181,14 @@ class _RestaurantItemListScreenState extends State<RestaurantItemListScreen> {
           );
         },
       ),
-      bottomNavigationBar: CustomButton(
+      bottomNavigationBar: CustomButtonColor(
+        buttonColor: AppColors.lightGreen,
         transparent: true,
         buttonText: "+ Add New Item",
         height: 60,
         margin: const EdgeInsets.all(16),
         onPressed: () {
-          // Navigate to add new item screen
+          CustomNavigator.navigate(ProductFormPage());
         },
         width: double.infinity,
         radius: 16,
