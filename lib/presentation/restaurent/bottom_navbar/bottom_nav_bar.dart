@@ -27,7 +27,7 @@ class _MaidDashboardScreenState extends State<MaidDashboardScreen> {
   void initState() {
     super.initState();
     pages = [
-      RestHomePage(key: scaffoldKey),
+      RestHomePage(scaffoldKey: scaffoldKey),
       const RestCategoryScreen(),
       // RestHomePage(key: scaffoldKey),
       const NotificationScreen(),

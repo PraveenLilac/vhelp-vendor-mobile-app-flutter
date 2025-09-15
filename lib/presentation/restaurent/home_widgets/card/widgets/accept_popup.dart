@@ -1,19 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/application/bloc/home_bloc/home_bloc_bloc.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/domain/home/category/product_varient_model.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/home_widgets/card/widgets/issue_popup.dart';
 
 class ConfirmationDialog extends StatefulWidget {
   final int initialSelectedIndex;
   final List<String> optionLabels;
-  final VoidCallback onCancel;
-  final ValueChanged<int> onContinue;
+
+  final List<OrderItem> orderItems;
 
   const ConfirmationDialog({
     Key? key,
     this.initialSelectedIndex = 0,
     required this.optionLabels,
-    required this.onCancel,
-    required this.onContinue,
+    required this.orderItems,
   })  : assert(optionLabels.length == 2),
         super(key: key);
 
@@ -61,7 +62,9 @@ class _ConfirmationDialogState extends State<ConfirmationDialog> {
                   child: SizedBox(
                     height: 48,
                     child: OutlinedButton(
-                      onPressed: widget.onCancel,
+                      onPressed: () {
+                        Navigator.pop(context);
+                      },
                       style: OutlinedButton.styleFrom(
                         side: const BorderSide(color: Color(0xFFFB6C6C)),
                         shape: RoundedRectangleBorder(
@@ -85,7 +88,26 @@ class _ConfirmationDialogState extends State<ConfirmationDialog> {
                   child: SizedBox(
                     height: 48,
                     child: ElevatedButton(
-                      onPressed: () => widget.onContinue(_selectedIndex),
+                      onPressed: () {
+                        if (_selectedIndex == 0) {
+                          Navigator.pop(context); // Close the dialog
+                          showModalBottomSheet(
+                            context: context,
+                            isScrollControlled: true,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.vertical(
+                                  top: Radius.circular(18)),
+                            ),
+                            builder: (context) => MarkOutOfStockBottomSheet(
+                              heights:
+                                  MediaQuery.of(context).size.height * 0.62,
+                              orderItems: widget.orderItems,
+                            ),
+                          );
+                        } else {
+                          Navigator.pop(context);
+                        }
+                      },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: const Color(0xFF24B47E),
                         shape: RoundedRectangleBorder(

@@ -83,72 +83,16 @@ class _NewWidgetState extends State<NewWidget> {
                             'Is it possible to replace an item in the food order?',
                             'Would you prefer give a refund for your purchase?',
                           ],
-                          onCancel: () {
-                            Navigator.pop(context);
-                          },
-                          onContinue: (selectedIndex) {
-                            if (state.reason == 0) {
-                              print('Replace item selected ${state.reason}');
-                              Navigator.pop(context);
-                              showModalBottomSheet(
-                                context: context,
-                                isScrollControlled: true,
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.vertical(
-                                      top: Radius.circular(16)),
-                                ),
-                                builder: (context) => MarkOutOfStockBottomSheet(
-                                  heights:
-                                      MediaQuery.of(context).size.height * 0.62,
-                                  orderItems: [
-                                    OrderItem(
-                                        name: "Classic Burger",
-                                        quantity: "x4",
-                                        price: "480"),
-                                    OrderItem(
-                                        name: "Fried Chicken",
-                                        quantity: "x1",
-                                        price: "250"),
-                                  ],
-                                ),
-                              ).then((selectedItems) {
-                                if (selectedItems != null &&
-                                    selectedItems is List<OrderItem>) {
-                                  showDialog(
-                                    context: context,
-                                    builder: (context) => ConfirmationDialog(
-                                      optionLabels: [
-                                        'Replace the selected item(s)?',
-                                        'Refund the selected item(s)?',
-                                      ],
-                                      onCancel: () {
-                                        Navigator.pop(context);
-                                      },
-                                      onContinue: (selectedIndex) {
-                                        Navigator.pop(context);
-
-                                        if (selectedIndex == 0) {
-                                          // Replace Item logic
-                                          print('Replace item selected');
-                                        } else {
-                                          // Refund logic
-                                          print('Refund selected');
-                                        }
-
-                                        // Example: You can access selectedItems here
-                                        print(
-                                            'Selected Items: ${selectedItems.map((e) => e.name).join(', ')}');
-                                      },
-                                    ),
-                                  );
-                                }
-                              });
-                            } else {
-                              Navigator.pop(context);
-                              // Refund logic
-                              print('Refund selected');
-                            }
-                          },
+                          orderItems: [
+                            OrderItem(
+                                name: "Classic Burger",
+                                quantity: "x4",
+                                price: "480"),
+                            OrderItem(
+                                name: "Fried Chicken",
+                                quantity: "x1",
+                                price: "250"),
+                          ],
                         ),
                       );
                     },

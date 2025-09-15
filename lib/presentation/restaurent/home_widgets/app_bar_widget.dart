@@ -6,13 +6,13 @@ import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/styles.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/animation/entry_animation.dart';
 
 class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
-  // final GlobalKey<ScaffoldState> scaffoldKey;
+  final GlobalKey<ScaffoldState> scaffoldKey;
   final String greeting;
   final String userName;
 
   const AppBarWidget({
     Key? key,
-    // required this.scaffoldKey,
+    required this.scaffoldKey,
     this.greeting = "Good Morning",
     this.userName = "Jobin",
     required String title,
@@ -34,11 +34,13 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
           children: [
             GestureDetector(
               onTap: () {
-                // if (scaffoldKey.currentState?.isDrawerOpen ?? false) {
-                //   scaffoldKey.currentState?.openEndDrawer();
-                // } else {
-                //   scaffoldKey.currentState?.openDrawer();
-                // }
+                print("Menu Tapped");
+                // Fixed logic: Close drawer if open, otherwise open it
+                if (scaffoldKey.currentState?.isDrawerOpen ?? false) {
+                  scaffoldKey.currentState?.closeDrawer(); // Close the drawer
+                } else {
+                  scaffoldKey.currentState?.openDrawer(); // Open the drawer
+                }
               },
               child: Container(
                 decoration: BoxDecoration(

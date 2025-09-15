@@ -307,7 +307,7 @@ class _NewCardState extends State<NewCard> {
                         onPressed: onAccept,
                         style: ButtonStyle(
                           backgroundColor:
-                              MaterialStateProperty.all(AppColors.tealvhelp),
+                              MaterialStateProperty.all(AppColors.lightGreen),
                           foregroundColor:
                               MaterialStateProperty.all(Colors.white),
                           shape: MaterialStateProperty.all(

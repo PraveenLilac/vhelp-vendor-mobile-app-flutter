@@ -6,6 +6,7 @@ import 'package:vhelp_vendor_mobile_app_flutter/domain/home/category/product_var
 import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/images.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/styles.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/common/button/custom_button.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/home_widgets/card/widgets/replace_item.dart';
 
 class MarkOutOfStockBottomSheet extends StatefulWidget {
   final double? heights;
@@ -197,15 +198,77 @@ class _MarkOutOfStockBottomSheetState extends State<MarkOutOfStockBottomSheet> {
                         ),
                       ),
                       SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
-                      CustomButton(
-                        buttonText: "Submit",
-                        transparent: true,
-                        height: height * 0.063,
-                        margin: EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT),
-                        onPressed: _handleSubmit,
-                        width: width,
-                        radius: Dimensions.RADIUS_SMALL,
-                        fontSize: Dimensions.fontSizeDefault,
+                      Row(
+                        children: [
+                          Expanded(
+                            child: SizedBox(
+                              height: 48,
+                              child: OutlinedButton(
+                                onPressed: () {
+                                  Navigator.pop(context);
+                                },
+                                style: OutlinedButton.styleFrom(
+                                  side: const BorderSide(
+                                      color: Color(0xFFFB6C6C)),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(8),
+                                  ),
+                                  padding: EdgeInsets.zero,
+                                ),
+                                child: const Text(
+                                  'Cancel',
+                                  style: TextStyle(
+                                    color: Color(0xFFFB6C6C),
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 16),
+                          Expanded(
+                            child: SizedBox(
+                              height: 48,
+                              child: ElevatedButton(
+                                onPressed: () {
+                                  Navigator.pop(context); // Close the dialog
+                                  showModalBottomSheet(
+                                    context: context,
+                                    isScrollControlled: true,
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.vertical(
+                                          top: Radius.circular(18)),
+                                    ),
+                                    builder: (context) =>
+                                        ReplacingItemsBottomSheet(
+                                      heights:
+                                          MediaQuery.of(context).size.height *
+                                              0.62,
+                                      orderItems: widget.orderItems,
+                                    ),
+                                  );
+                                },
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: const Color(0xFF24B47E),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(8),
+                                  ),
+                                  padding: EdgeInsets.zero,
+                                  elevation: 0,
+                                ),
+                                child: const Text(
+                                  'Submit',
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                       SizedBox(height: 12),
                       Center(

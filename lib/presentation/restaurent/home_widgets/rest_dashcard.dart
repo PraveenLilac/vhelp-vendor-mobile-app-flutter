@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/application/bloc/home_bloc/home_bloc_bloc.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/application/core/utils/dimensions.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/colors.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/styles.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/home_widgets/card/card_container.dart';
 
@@ -28,26 +29,18 @@ class MaidDashCard extends StatelessWidget {
         margin: EdgeInsets.symmetric(
             horizontal: Dimensions.PADDING_SIZE_EXTRA_SMALL),
         boxDecoration: BoxDecoration(
-          color: Theme.of(context).cardColor,
+          color: Colors.white,
           // border: isSelected
-          //     ? Border.all(
-          //         width: 2, color: Theme.of(context).secondaryHeaderColor)
-          //     : null,
+          //     ? Border.all(width: 2, color: AppColors.lightGreen)
+          //     : Border.all(width: 1, color: Colors.grey.withOpacity(0.5)),
           borderRadius: BorderRadius.circular(Dimensions.RADIUS_LARGE),
           boxShadow: [
-            isSelected
-                ? BoxShadow(
-                    color: Colors.grey.withOpacity(0.0),
-                    spreadRadius: 3,
-                    blurRadius: 5,
-                    offset: Offset(0, 3), // changes position of shadow
-                  )
-                : BoxShadow(
-                    color: Colors.grey.withOpacity(0.1),
-                    spreadRadius: 1,
-                    blurRadius: 5,
-                    offset: Offset(0, 3), // changes position of shadow
-                  ),
+            BoxShadow(
+              color: Colors.black.withOpacity(0.05), // Soft shadow
+              spreadRadius: 1,
+              blurRadius: 5,
+              offset: Offset(0, 3), // Subtle shadow mostly below
+            ),
           ],
         ),
         child: Container(

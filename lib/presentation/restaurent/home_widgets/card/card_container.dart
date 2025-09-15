@@ -18,7 +18,8 @@ class CardContainer extends StatelessWidget {
     this.color,
     this.height,
     this.width,
-    this.boxDecoration, this.radius,
+    this.boxDecoration,
+    this.radius,
   }) : super(key: key);
 
   @override

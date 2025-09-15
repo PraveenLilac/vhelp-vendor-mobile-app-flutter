@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/application/bloc/home_bloc/home_bloc_bloc.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/domain/home/models/drawer_model.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/home/models/rest_order_model.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/animation/entry_animation.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/Profile/pages/widgets/drawer_screen.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/home_widgets/app_bar_widget.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/home_widgets/completed_widget.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/home_widgets/dash_card.dart';
@@ -14,8 +16,9 @@ import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/home_wid
 
 class RestHomePage extends StatefulWidget {
   final Key? key;
+  final GlobalKey<ScaffoldState> scaffoldKey;
 
-  RestHomePage({this.key}) : super(key: key);
+  RestHomePage({this.key, required this.scaffoldKey}) : super(key: key);
   @override
   _RestHomePageState createState() => _RestHomePageState();
 }
@@ -35,6 +38,12 @@ class _RestHomePageState extends State<RestHomePage>
     homeBloc.add(const HomeBlocEvent.loadHomeData());
   }
 
+  final vendor = VendorData(
+    logoUrl: 'https://via.placeholder.com/150',
+    vendorName: "John Doe",
+    email: "john@example.com",
+    id: "vendor_123",
+  );
   @override
   Widget build(BuildContext context) {
     super.build(context);
@@ -42,6 +51,9 @@ class _RestHomePageState extends State<RestHomePage>
     return BlocProvider(
       create: (_) => homeBloc,
       child: Scaffold(
+        drawer: DrawerScreen(
+          vendor: vendor,
+        ),
         backgroundColor: Colors.grey[50],
         body: BlocBuilder<HomeBlocBloc, HomeBlocState>(
           builder: (context, state) {
@@ -52,7 +64,10 @@ class _RestHomePageState extends State<RestHomePage>
             return RoundedTabbarWidget(
               scrolls: ScrollController(),
               heightappbar: 10.0,
-              appbars: const AppBarWidget(title: "Rest Home Page"),
+              appbars: AppBarWidget(
+                title: "Rest Home Page",
+                scaffoldKey: widget.scaffoldKey,
+              ),
               active: EntryAnimation(
                   screenKey: 'screenKey',
                   delay: const Duration(milliseconds: 200),
@@ -87,7 +102,6 @@ class _RestHomePageState extends State<RestHomePage>
                 NewWidget(
                   scrollController: ScrollController(),
                   scrollPhysics: const AlwaysScrollableScrollPhysics(),
-                  
                 ),
                 PendingWidget(
                     scrollController: ScrollController(),

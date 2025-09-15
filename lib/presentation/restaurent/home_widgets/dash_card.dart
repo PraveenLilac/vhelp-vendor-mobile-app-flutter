@@ -51,7 +51,7 @@ class _RestDashActiveState extends State<RestDashActive> {
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
                   color: isActive
-                      ? AppColors.teal.withOpacity(0.1)
+                      ? AppColors.lightGreen.withOpacity(0.1)
                       : Colors.grey.withOpacity(0.1),
                   borderRadius: BorderRadius.circular(8),
                 ),
@@ -59,7 +59,7 @@ class _RestDashActiveState extends State<RestDashActive> {
                   isActive ? 'Active' : 'Inactive',
                   style: TextStyle(
                     fontSize: 14,
-                    color: isActive ? AppColors.teal : Colors.grey,
+                    color: isActive ? AppColors.lightGreen : Colors.grey,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -72,7 +72,7 @@ class _RestDashActiveState extends State<RestDashActive> {
                   height: 28,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(20),
-                    color: isActive ? AppColors.teal : Colors.grey[300],
+                    color: isActive ? AppColors.lightGreen : Colors.grey[300],
                   ),
                   child: AnimatedAlign(
                     alignment:
