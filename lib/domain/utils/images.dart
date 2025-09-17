@@ -30,4 +30,9 @@ class Images {
   static String location = '${assets_icons_url}location.svg';
   static String locationpng = '${assets_images_url}Vector.png';
   static String emptyVendor = '${assets_images_url}emptyvendor.png';
+  static String deliveryPartner = '${assets_icons_url}deliveryPartner.svg';
+  static String privacy = '${assets_icons_url}privacy.svg';
+  static String terms = '${assets_icons_url}terms.svg';
+  static String stars = '${assets_icons_url}stars.svg';
+  static String drawer6 = '${assets_icons_url}drawer6.svg';
 }

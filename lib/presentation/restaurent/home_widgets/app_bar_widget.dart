@@ -35,11 +35,38 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
             GestureDetector(
               onTap: () {
                 print("Menu Tapped");
-                // Fixed logic: Close drawer if open, otherwise open it
-                if (scaffoldKey.currentState?.isDrawerOpen ?? false) {
-                  scaffoldKey.currentState?.closeDrawer(); // Close the drawer
-                } else {
-                  scaffoldKey.currentState?.openDrawer(); // Open the drawer
+                print("ScaffoldKey currentState: ${scaffoldKey.currentState}");
+                print("Has drawer: ${scaffoldKey.currentState?.hasDrawer}");
+                print(
+                    "Is drawer open: ${scaffoldKey.currentState?.isDrawerOpen}");
+
+                // Try multiple approaches
+                try {
+                  // Method 1: Using scaffoldKey
+                  if (scaffoldKey.currentState != null) {
+                    if (scaffoldKey.currentState!.hasDrawer) {
+                      if (scaffoldKey.currentState!.isDrawerOpen) {
+                        scaffoldKey.currentState!.closeDrawer();
+                        print("Drawer closed using scaffoldKey");
+                      } else {
+                        scaffoldKey.currentState!.openDrawer();
+                        print("Drawer opened using scaffoldKey");
+                      }
+                    } else {
+                      print("Scaffold has no drawer");
+                    }
+                  } else {
+                    print("ScaffoldState is null, trying Scaffold.of(context)");
+                    // Method 2: Fallback to Scaffold.of(context)
+                    try {
+                      Scaffold.of(context).openDrawer();
+                      print("Drawer opened using Scaffold.of(context)");
+                    } catch (e) {
+                      print("Error with Scaffold.of(context): $e");
+                    }
+                  }
+                } catch (e) {
+                  print("Error opening drawer: $e");
                 }
               },
               child: Container(

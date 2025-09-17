@@ -4,7 +4,7 @@ import 'package:vhelp_vendor_mobile_app_flutter/application/bloc/home_bloc/home_
 import 'package:vhelp_vendor_mobile_app_flutter/domain/home/models/drawer_model.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/home/models/rest_order_model.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/animation/entry_animation.dart';
-import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/Profile/pages/widgets/drawer_screen.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/Profile/pages/drawer/drawer_screen.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/home_widgets/app_bar_widget.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/home_widgets/completed_widget.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/home_widgets/dash_card.dart';
@@ -30,7 +30,7 @@ class _RestHomePageState extends State<RestHomePage>
   MyOrdersModel pending = MyOrdersModel(status: "pending");
   MyOrdersModel progress = MyOrdersModel(status: "progress");
   MyOrdersModel completed = MyOrdersModel(status: "completed");
-
+  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   @override
   void initState() {
     super.initState();
@@ -51,6 +51,7 @@ class _RestHomePageState extends State<RestHomePage>
     return BlocProvider(
       create: (_) => homeBloc,
       child: Scaffold(
+        key: _scaffoldKey,
         drawer: DrawerScreen(
           vendor: vendor,
         ),
@@ -66,7 +67,7 @@ class _RestHomePageState extends State<RestHomePage>
               heightappbar: 10.0,
               appbars: AppBarWidget(
                 title: "Rest Home Page",
-                scaffoldKey: widget.scaffoldKey,
+                scaffoldKey: _scaffoldKey,
               ),
               active: EntryAnimation(
                   screenKey: 'screenKey',
