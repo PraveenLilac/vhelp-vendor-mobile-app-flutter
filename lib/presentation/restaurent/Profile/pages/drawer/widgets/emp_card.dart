@@ -3,10 +3,12 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dropdown_alert/alert_controller.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/application/core/route/app_route.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/application/core/utils/dimensions.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/styles.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/animation/entry_animation.dart';
-import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/Profile/pages/drawer/widgets/employee_screen.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/Profile/pages/drawer/employee_screen.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/Profile/pages/drawer/staff_profile_screen.dart';
 
 class EmpCard extends StatelessWidget {
   final List<DummyStaff>? staff;
@@ -46,6 +48,8 @@ class EmpCard extends StatelessWidget {
           delay: Duration(milliseconds: index * 100),
           child: GestureDetector(
             onTap: () {
+              CustomNavigator.navigate(
+                  StaffProfileScreen(staffdetails: staffList!));
               // Get.toNamed(RouteHelper.staffprofile,
               //         arguments: {'staff': staffList})!
               //     .then(

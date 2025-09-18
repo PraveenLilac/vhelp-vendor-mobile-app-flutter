@@ -14,7 +14,7 @@ dependencies:
   flutter_svg: ^2.0.10+1
   cupertino_icons: ^1.0.8
   dio: ^5.7.0
-  connectivity_plus: ^6.0.5
+  connectivity_plus: ^7.0.0
   injectable: ^2.4.4
   url_launcher: ^6.3.0
   intl: ^0.19.0
@@ -71,6 +71,9 @@ dependencies:
   google_fonts: ^6.3.0
   redacted: ^1.0.13
   fl_chart: ^0.71.0
+  intl_phone_number_input: ^0.7.4
+  phone_numbers_parser: ^9.0.11
+  flutter_launcher_icons: ^0.14.4
 
 dev_dependencies:
   flutter_test:

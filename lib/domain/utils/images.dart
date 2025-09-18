@@ -35,4 +35,11 @@ class Images {
   static String terms = '${assets_icons_url}terms.svg';
   static String stars = '${assets_icons_url}stars.svg';
   static String drawer6 = '${assets_icons_url}drawer6.svg';
+  static  String starout = '${assets_icons_url}starout.svg';
+  static  String starfill = '${assets_icons_url}starfill.svg';
+  static  String starfade = '${assets_icons_url}starfade.svg';
+  static  String cam = '${assets_icons_url}cam.svg';
+    static  String tick = '${assets_icons_url}vector.svg';
+    static  String smartphone = '${assets_icons_url}smartphone.svg';
+    static  String upload = '${assets_icons_url}upload.svg';
 }

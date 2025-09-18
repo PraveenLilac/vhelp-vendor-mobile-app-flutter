@@ -8,7 +8,9 @@ import 'package:vhelp_vendor_mobile_app_flutter/domain/home/models/drawer_model.
 import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/images.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/styles.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/animation/entry_animation.dart';
-import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/Profile/pages/drawer/widgets/employee_screen.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/Profile/pages/drawer/employee_screen.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/Profile/pages/drawer/reviews.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/Profile/pages/rest_history.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/Profile/pages/web_view_inner_screen.dart';
 
 final List<Map<String, dynamic>> drawerContent = [
@@ -53,12 +55,12 @@ final List<Map<String, dynamic>> drawerContent = [
   {
     "icon": Images.history,
     "text": "History",
-    "page": () => Container() // Replace with actual page
+    "page": () => RestHistoryScreen() // Replace with actual page
   },
   {
     "icon": Images.stars,
     "text": "Reviews",
-    "page": () => Container() // Replace with actual page
+    "page": () => ReviewsScreen() // Replace with actual page
   },
 ];
 

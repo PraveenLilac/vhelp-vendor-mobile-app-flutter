@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:redacted/redacted.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/application/core/route/app_route.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/application/core/utils/dimensions.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/colors.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/images.dart';
@@ -10,6 +11,7 @@ import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/styles.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/animation/entry_animation.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/common/button/color_custom_button.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/common/button/custom_button.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/Profile/pages/drawer/widgets/add_staff.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/Profile/pages/drawer/widgets/emp_card.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/app_bar/app_bar.dart';
 
@@ -23,6 +25,9 @@ class DummyStaff {
   final String availableStatusText;
   final String? cityName;
   final String? area;
+  final DateTime? dob; // 🆕 Date of Birth
+  final String mobileNumber; // 🆕 Mobile Number
+  final String gender; // 🆕 Gender
 
   DummyStaff({
     required this.name,
@@ -33,6 +38,9 @@ class DummyStaff {
     required this.availableStatusText,
     this.cityName,
     this.area,
+    required this.dob,
+    required this.mobileNumber,
+    required this.gender,
   });
 }
 
@@ -68,6 +76,9 @@ class _EmployeeScreenState extends State<EmployeeScreen> {
       availableStatusText: "Available",
       cityName: "New York",
       area: "Manhattan",
+      dob: DateTime.parse("1990-01-15"),
+      mobileNumber: "9876543210",
+      gender: "Male",
     ),
     DummyStaff(
       name: "Jane Doe",
@@ -78,6 +89,9 @@ class _EmployeeScreenState extends State<EmployeeScreen> {
       availableStatusText: "On Working",
       cityName: "Los Angeles",
       area: "Hollywood",
+      dob: DateTime.parse("1992-06-20"),
+      mobileNumber: "9123456780",
+      gender: "Female",
     ),
     DummyStaff(
       name: "Michael Johnson",
@@ -88,6 +102,9 @@ class _EmployeeScreenState extends State<EmployeeScreen> {
       availableStatusText: "Not Available",
       cityName: "Chicago",
       area: "Downtown",
+      dob: DateTime.parse("1988-03-10"),
+      mobileNumber: "9988776655",
+      gender: "Male",
     ),
     DummyStaff(
       name: "Sarah Wilson",
@@ -98,6 +115,9 @@ class _EmployeeScreenState extends State<EmployeeScreen> {
       availableStatusText: "Inactive",
       cityName: "Miami",
       area: "South Beach",
+      dob: DateTime.parse("1995-11-05"),
+      mobileNumber: "9001122334",
+      gender: "Female",
     ),
   ];
 
@@ -152,6 +172,7 @@ class _EmployeeScreenState extends State<EmployeeScreen> {
           vertical: Dimensions.PADDING_SIZE_DEFAULT,
         ),
         onPressed: () {
+          CustomNavigator.navigate(AddStaffScreen());
           print("Add staff tapped");
           // Navigate to add staff screen
         },
