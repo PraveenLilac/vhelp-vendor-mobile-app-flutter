@@ -94,10 +94,10 @@ class _ConfirmationDialogState extends State<ConfirmationDialog> {
                           showModalBottomSheet(
                             context: context,
                             isScrollControlled: true,
-                            shape: RoundedRectangleBorder(
+                            shape: const RoundedRectangleBorder(
                               borderRadius: BorderRadius.vertical(
                                   top: Radius.circular(18)),
-                            ),
+                            ), 
                             builder: (context) => MarkOutOfStockBottomSheet(
                               heights:
                                   MediaQuery.of(context).size.height * 0.62,

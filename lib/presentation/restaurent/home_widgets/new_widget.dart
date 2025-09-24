@@ -74,7 +74,7 @@ class _NewWidgetState extends State<NewWidget> {
                   child: NewCard(
                     booking: booking,
                     isExpanded: isExpanded,
-                    onAccept: () {
+                    onOutOfStock: () {
                       showDialog(
                         context: context,
                         builder: (context) => ConfirmationDialog(

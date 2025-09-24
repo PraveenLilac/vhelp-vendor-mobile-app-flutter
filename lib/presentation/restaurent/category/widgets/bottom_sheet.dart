@@ -2,8 +2,10 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/application/core/utils/dimensions.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/colors.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/images.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/styles.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/presentation/common/button/color_custom_button.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/common/button/custom_button.dart';
 
 class CategoryBottomSheet extends StatefulWidget {
@@ -138,8 +140,9 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
 
                       SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
                       // Add button
-                      CustomButton(
+                      CustomButtonColor(
                         buttonText: "Add",
+                        buttonColor: AppColors.lightGreen,
                         transparent: true,
                         height: height * 0.063,
                         margin: EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT),

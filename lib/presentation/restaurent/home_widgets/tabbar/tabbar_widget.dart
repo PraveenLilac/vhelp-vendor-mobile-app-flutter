@@ -20,6 +20,7 @@ class RoundedTabbarWidget extends StatefulWidget {
   final Color? itemNormalColor;
   final Color? itemSelectedColor;
   final Color? tabBarBackgroundColor;
+  final SizedBox? bottomWidget;
 
   const RoundedTabbarWidget({
     super.key,
@@ -39,6 +40,7 @@ class RoundedTabbarWidget extends StatefulWidget {
     this.notHome,
     this.active,
     this.progress,
+    this.bottomWidget,
   });
 
   @override
@@ -93,7 +95,7 @@ class _RoundedTabbarWidgetState extends State<RoundedTabbarWidget>
               sliver: SliverSafeArea(
                 top: false,
                 sliver: SliverAppBar(
-                  toolbarHeight: 50,
+                  toolbarHeight: 80,
                   floating: widget.floating ?? false,
                   pinned: widget.pinning ?? false,
                   snap: widget.snapping ?? false,

@@ -15,28 +15,24 @@ import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/home_wid
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/home_widgets/tabbar/tabbar_widget.dart';
 
 class RestHomePage extends StatefulWidget {
-  final Key? key;
   final GlobalKey<ScaffoldState> scaffoldKey;
 
-  RestHomePage({this.key, required this.scaffoldKey}) : super(key: key);
+  const RestHomePage({super.key, required this.scaffoldKey});
+
   @override
-  _RestHomePageState createState() => _RestHomePageState();
+  State<RestHomePage> createState() => _RestHomePageState();
 }
 
 class _RestHomePageState extends State<RestHomePage>
     with AutomaticKeepAliveClientMixin, TickerProviderStateMixin {
-  final HomeBlocBloc homeBloc = HomeBlocBloc();
+  late final HomeBlocBloc homeBloc;
   late TabController tabController;
+
   MyOrdersModel pending = MyOrdersModel(status: "pending");
   MyOrdersModel progress = MyOrdersModel(status: "progress");
   MyOrdersModel completed = MyOrdersModel(status: "completed");
+
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
-  @override
-  void initState() {
-    super.initState();
-    tabController = TabController(length: 4, vsync: this);
-    homeBloc.add(const HomeBlocEvent.loadHomeData());
-  }
 
   final vendor = VendorData(
     logoUrl: 'https://via.placeholder.com/150',
@@ -44,85 +40,94 @@ class _RestHomePageState extends State<RestHomePage>
     email: "john@example.com",
     id: "vendor_123",
   );
+
+  @override
+  void initState() {
+    super.initState();
+    tabController = TabController(length: 4, vsync: this);
+    homeBloc = HomeBlocBloc()..add(const HomeBlocEvent.loadHomeData());
+  }
+
   @override
   Widget build(BuildContext context) {
     super.build(context);
 
-    return BlocProvider(
-      create: (_) => homeBloc,
+    return BlocProvider.value(
+      value: homeBloc,
       child: Scaffold(
         key: _scaffoldKey,
-        drawer: DrawerScreen(
-          vendor: vendor,
-        ),
+        drawer: DrawerScreen(vendor: vendor),
         backgroundColor: Colors.grey[50],
-        body: BlocBuilder<HomeBlocBloc, HomeBlocState>(
-          builder: (context, state) {
-            if (state.loading) {
-              return const Center(child: CircularProgressIndicator());
-            }
+        body: MultiBlocListener(
+          listeners: [
+            BlocListener<HomeBlocBloc, HomeBlocState>(
+              listenWhen: (prev, curr) => prev.tabIndex != curr.tabIndex,
+              listener: (context, state) {
+                debugPrint("✅ tabIndex changed → ${state.tabIndex}");
+              },
+            ),
+          ],
+          child: BlocBuilder<HomeBlocBloc, HomeBlocState>(
+            builder: (context, state) {
+              if (state.loading) {
+                return const Center(child: CircularProgressIndicator());
+              }
 
-            return RoundedTabbarWidget(
-              scrolls: ScrollController(),
-              heightappbar: 10.0,
-              appbars: AppBarWidget(
-                title: "Rest Home Page",
-                scaffoldKey: _scaffoldKey,
-              ),
-              active: EntryAnimation(
+              return RoundedTabbarWidget(
+                scrolls: ScrollController(),
+                heightappbar: 10.0,
+                appbars: AppBarWidget(
+                  title: "Rest Home Page",
+                  scaffoldKey: _scaffoldKey,
+                ),
+                active: EntryAnimation(
                   screenKey: 'screenKey',
                   delay: const Duration(milliseconds: 200),
-                  child: RestDashActive()), // Empty active widget
-              itemNormalColor: Theme.of(context).scaffoldBackgroundColor,
-              itemSelectedColor: Colors.teal,
-              tabBarBackgroundColor: Theme.of(context).scaffoldBackgroundColor,
-
-              tabIcons: [
-                MaidDashCard(
-                  isSelected: state.tabIndex == 0,
-                  title: '10' ?? "0",
-                  subtitle: 'New',
+                  child: const RestDashActive(),
                 ),
-                MaidDashCard(
-                  isSelected: state.tabIndex == 1,
-                  title: '5' ?? "0",
-                  subtitle: 'Pending',
+                itemNormalColor: Theme.of(context).scaffoldBackgroundColor,
+                itemSelectedColor: Colors.teal,
+                tabBarBackgroundColor:
+                    Theme.of(context).scaffoldBackgroundColor,
+                tabIcons: const [
+                  DashCard(index: 0, title: "10", subtitle: 'New'),
+                  DashCard(index: 1, title: "5", subtitle: 'Pending'),
+                  DashCard(index: 2, title: "2", subtitle: 'Ready'),
+                  DashCard(index: 3, title: "6", subtitle: 'Delivered'),
+                ],
+                bottomWidget: SizedBox(
+                  height: 23,
                 ),
-                MaidDashCard(
-                  isSelected: state.tabIndex == 2,
-                  title: '2' ?? "0",
-                  subtitle: 'Ready',
-                ),
-                MaidDashCard(
-                  isSelected: state.tabIndex == 3,
-                  title: '6' ?? "0",
-                  subtitle: 'Delivered',
-                ),
-              ],
-              pages: [
-                NewWidget(
-                  scrollController: ScrollController(),
-                  scrollPhysics: const AlwaysScrollableScrollPhysics(),
-                ),
-                PendingWidget(
+                pages: [
+                  NewWidget(
                     scrollController: ScrollController(),
-                    scrollPhysics: const NeverScrollableScrollPhysics()),
-                ProgressWidget(
+                    scrollPhysics: const AlwaysScrollableScrollPhysics(),
+                  ),
+                  PendingWidget(
                     scrollController: ScrollController(),
-                    scrollPhysics: const NeverScrollableScrollPhysics()),
-                CompletedWidget(
+                    scrollPhysics: const NeverScrollableScrollPhysics(),
+                  ),
+                  ProgressWidget(
                     scrollController: ScrollController(),
-                    scrollPhysics: const NeverScrollableScrollPhysics()),
-              ],
-
-              floating: false,
-              snapping: false,
-              pinning: true,
-              onTap: (value) {
-                homeBloc.add(HomeBlocEvent.changeTabIndex(value));
-              },
-            );
-          },
+                    scrollPhysics: const NeverScrollableScrollPhysics(),
+                  ),
+                  CompletedWidget(
+                    scrollController: ScrollController(),
+                    scrollPhysics: const NeverScrollableScrollPhysics(),
+                  ),
+                ],
+                floating: false,
+                snapping: false,
+                pinning: true,
+                onTap: (value) {
+                  debugPrint("📌 onTap called with value: $value");
+                  context
+                      .read<HomeBlocBloc>()
+                      .add(HomeBlocEvent.changeTabIndex(value));
+                },
+              );
+            },
+          ),
         ),
       ),
     );

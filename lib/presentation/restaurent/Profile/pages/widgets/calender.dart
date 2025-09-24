@@ -15,7 +15,7 @@ class CalendarShow extends StatelessWidget {
     return Container(
       height: 40,
       width: width / 4,
-      padding: EdgeInsets.symmetric(horizontal: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 10),
       decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(5),
           border: Border.all(width: 0.5, color: Theme.of(context).hintColor)),

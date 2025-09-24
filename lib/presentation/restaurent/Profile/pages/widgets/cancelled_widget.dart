@@ -2,12 +2,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/application/core/route/app_route.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/core/history/history_model.dart';
-
+import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/Profile/pages/widgets/cancelled_detail_screen.dart';
 
 class MaidCancelledWidget extends StatelessWidget {
   const MaidCancelledWidget({super.key, required this.orderData});
-  
+
   final List<MaidOrderModel> orderData;
 
   @override
@@ -35,7 +36,8 @@ class MaidCancelledWidget extends StatelessWidget {
                   onTap: () {
                     // Navigate to cancelled order details
                     // Navigator.pushNamed(context, '/cancelled-order-details', arguments: order);
-                    print('Navigate to cancelled order details: ${order.orderNumber}');
+                    print(
+                        'Navigate to cancelled order details: ${order.orderNumber}');
                   },
                   child: Container(
                     decoration: BoxDecoration(
@@ -104,7 +106,8 @@ class MaidCancelledWidget extends StatelessWidget {
                               ),
                               const SizedBox(height: 16),
                               Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   Text(
                                     "Bill Amount",
@@ -127,22 +130,28 @@ class MaidCancelledWidget extends StatelessWidget {
                             ],
                           ),
                         ),
-                        Container(
-                          decoration: const BoxDecoration(
-                            color: Color(0xffFF6060),
-                            borderRadius: BorderRadius.only(
-                              bottomLeft: Radius.circular(12),
-                              bottomRight: Radius.circular(12),
+                        GestureDetector(
+                          onTap: () {
+                            CustomNavigator.navigate(
+                                ChangedHistoryDetailsScreen());
+                          },
+                          child: Container(
+                            decoration: const BoxDecoration(
+                              color: Color(0xffFF6060),
+                              borderRadius: BorderRadius.only(
+                                bottomLeft: Radius.circular(12),
+                                bottomRight: Radius.circular(12),
+                              ),
                             ),
-                          ),
-                          height: 40,
-                          child: Center(
-                            child: Text(
-                              "View Details",
-                              style: TextStyle(
-                                color: Theme.of(context).cardColor,
-                                fontSize: 16,
-                                fontWeight: FontWeight.w400,
+                            height: 40,
+                            child: Center(
+                              child: Text(
+                                "View Details",
+                                style: TextStyle(
+                                  color: Theme.of(context).cardColor,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w400,
+                                ),
                               ),
                             ),
                           ),

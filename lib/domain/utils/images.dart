@@ -7,6 +7,7 @@ class Images {
   static String homeout = '${assets_icons_url}homnavout.svg';
   static String catfill = '${assets_icons_url}catnavfill.svg';
   static String catout = '${assets_icons_url}catnavout.svg';
+   static  String userred = '${assets_icons_url}reduser.svg';
   static String notfill = '${assets_icons_url}notnavfill.svg';
   static String notout = '${assets_icons_url}notnavout.svg';
   static String profill = '${assets_icons_url}pronavfill.svg';
