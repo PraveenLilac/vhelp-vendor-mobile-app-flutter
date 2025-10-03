@@ -22,6 +22,7 @@ mixin _$HomeBlocEvent {
     required TResult Function(int index) updateReasonIndex,
     required TResult Function(int index) changeTabIndex,
     required TResult Function() started,
+    required TResult Function(int status) changeVendorStatus,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -30,6 +31,7 @@ mixin _$HomeBlocEvent {
     TResult? Function(int index)? updateReasonIndex,
     TResult? Function(int index)? changeTabIndex,
     TResult? Function()? started,
+    TResult? Function(int status)? changeVendorStatus,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -38,6 +40,7 @@ mixin _$HomeBlocEvent {
     TResult Function(int index)? updateReasonIndex,
     TResult Function(int index)? changeTabIndex,
     TResult Function()? started,
+    TResult Function(int status)? changeVendorStatus,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -47,6 +50,7 @@ mixin _$HomeBlocEvent {
     required TResult Function(UpdateReasonIndex value) updateReasonIndex,
     required TResult Function(ChangeTabIndex value) changeTabIndex,
     required TResult Function(_Started value) started,
+    required TResult Function(ChangeVendorStatus value) changeVendorStatus,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -55,6 +59,7 @@ mixin _$HomeBlocEvent {
     TResult? Function(UpdateReasonIndex value)? updateReasonIndex,
     TResult? Function(ChangeTabIndex value)? changeTabIndex,
     TResult? Function(_Started value)? started,
+    TResult? Function(ChangeVendorStatus value)? changeVendorStatus,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -63,6 +68,7 @@ mixin _$HomeBlocEvent {
     TResult Function(UpdateReasonIndex value)? updateReasonIndex,
     TResult Function(ChangeTabIndex value)? changeTabIndex,
     TResult Function(_Started value)? started,
+    TResult Function(ChangeVendorStatus value)? changeVendorStatus,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -134,6 +140,7 @@ class _$LoadHomeDataImpl implements LoadHomeData {
     required TResult Function(int index) updateReasonIndex,
     required TResult Function(int index) changeTabIndex,
     required TResult Function() started,
+    required TResult Function(int status) changeVendorStatus,
   }) {
     return loadHomeData();
   }
@@ -145,6 +152,7 @@ class _$LoadHomeDataImpl implements LoadHomeData {
     TResult? Function(int index)? updateReasonIndex,
     TResult? Function(int index)? changeTabIndex,
     TResult? Function()? started,
+    TResult? Function(int status)? changeVendorStatus,
   }) {
     return loadHomeData?.call();
   }
@@ -156,6 +164,7 @@ class _$LoadHomeDataImpl implements LoadHomeData {
     TResult Function(int index)? updateReasonIndex,
     TResult Function(int index)? changeTabIndex,
     TResult Function()? started,
+    TResult Function(int status)? changeVendorStatus,
     required TResult orElse(),
   }) {
     if (loadHomeData != null) {
@@ -171,6 +180,7 @@ class _$LoadHomeDataImpl implements LoadHomeData {
     required TResult Function(UpdateReasonIndex value) updateReasonIndex,
     required TResult Function(ChangeTabIndex value) changeTabIndex,
     required TResult Function(_Started value) started,
+    required TResult Function(ChangeVendorStatus value) changeVendorStatus,
   }) {
     return loadHomeData(this);
   }
@@ -182,6 +192,7 @@ class _$LoadHomeDataImpl implements LoadHomeData {
     TResult? Function(UpdateReasonIndex value)? updateReasonIndex,
     TResult? Function(ChangeTabIndex value)? changeTabIndex,
     TResult? Function(_Started value)? started,
+    TResult? Function(ChangeVendorStatus value)? changeVendorStatus,
   }) {
     return loadHomeData?.call(this);
   }
@@ -193,6 +204,7 @@ class _$LoadHomeDataImpl implements LoadHomeData {
     TResult Function(UpdateReasonIndex value)? updateReasonIndex,
     TResult Function(ChangeTabIndex value)? changeTabIndex,
     TResult Function(_Started value)? started,
+    TResult Function(ChangeVendorStatus value)? changeVendorStatus,
     required TResult orElse(),
   }) {
     if (loadHomeData != null) {
@@ -279,6 +291,7 @@ class _$UpdateReasonIndexImpl implements UpdateReasonIndex {
     required TResult Function(int index) updateReasonIndex,
     required TResult Function(int index) changeTabIndex,
     required TResult Function() started,
+    required TResult Function(int status) changeVendorStatus,
   }) {
     return updateReasonIndex(index);
   }
@@ -290,6 +303,7 @@ class _$UpdateReasonIndexImpl implements UpdateReasonIndex {
     TResult? Function(int index)? updateReasonIndex,
     TResult? Function(int index)? changeTabIndex,
     TResult? Function()? started,
+    TResult? Function(int status)? changeVendorStatus,
   }) {
     return updateReasonIndex?.call(index);
   }
@@ -301,6 +315,7 @@ class _$UpdateReasonIndexImpl implements UpdateReasonIndex {
     TResult Function(int index)? updateReasonIndex,
     TResult Function(int index)? changeTabIndex,
     TResult Function()? started,
+    TResult Function(int status)? changeVendorStatus,
     required TResult orElse(),
   }) {
     if (updateReasonIndex != null) {
@@ -316,6 +331,7 @@ class _$UpdateReasonIndexImpl implements UpdateReasonIndex {
     required TResult Function(UpdateReasonIndex value) updateReasonIndex,
     required TResult Function(ChangeTabIndex value) changeTabIndex,
     required TResult Function(_Started value) started,
+    required TResult Function(ChangeVendorStatus value) changeVendorStatus,
   }) {
     return updateReasonIndex(this);
   }
@@ -327,6 +343,7 @@ class _$UpdateReasonIndexImpl implements UpdateReasonIndex {
     TResult? Function(UpdateReasonIndex value)? updateReasonIndex,
     TResult? Function(ChangeTabIndex value)? changeTabIndex,
     TResult? Function(_Started value)? started,
+    TResult? Function(ChangeVendorStatus value)? changeVendorStatus,
   }) {
     return updateReasonIndex?.call(this);
   }
@@ -338,6 +355,7 @@ class _$UpdateReasonIndexImpl implements UpdateReasonIndex {
     TResult Function(UpdateReasonIndex value)? updateReasonIndex,
     TResult Function(ChangeTabIndex value)? changeTabIndex,
     TResult Function(_Started value)? started,
+    TResult Function(ChangeVendorStatus value)? changeVendorStatus,
     required TResult orElse(),
   }) {
     if (updateReasonIndex != null) {
@@ -432,6 +450,7 @@ class _$ChangeTabIndexImpl implements ChangeTabIndex {
     required TResult Function(int index) updateReasonIndex,
     required TResult Function(int index) changeTabIndex,
     required TResult Function() started,
+    required TResult Function(int status) changeVendorStatus,
   }) {
     return changeTabIndex(index);
   }
@@ -443,6 +462,7 @@ class _$ChangeTabIndexImpl implements ChangeTabIndex {
     TResult? Function(int index)? updateReasonIndex,
     TResult? Function(int index)? changeTabIndex,
     TResult? Function()? started,
+    TResult? Function(int status)? changeVendorStatus,
   }) {
     return changeTabIndex?.call(index);
   }
@@ -454,6 +474,7 @@ class _$ChangeTabIndexImpl implements ChangeTabIndex {
     TResult Function(int index)? updateReasonIndex,
     TResult Function(int index)? changeTabIndex,
     TResult Function()? started,
+    TResult Function(int status)? changeVendorStatus,
     required TResult orElse(),
   }) {
     if (changeTabIndex != null) {
@@ -469,6 +490,7 @@ class _$ChangeTabIndexImpl implements ChangeTabIndex {
     required TResult Function(UpdateReasonIndex value) updateReasonIndex,
     required TResult Function(ChangeTabIndex value) changeTabIndex,
     required TResult Function(_Started value) started,
+    required TResult Function(ChangeVendorStatus value) changeVendorStatus,
   }) {
     return changeTabIndex(this);
   }
@@ -480,6 +502,7 @@ class _$ChangeTabIndexImpl implements ChangeTabIndex {
     TResult? Function(UpdateReasonIndex value)? updateReasonIndex,
     TResult? Function(ChangeTabIndex value)? changeTabIndex,
     TResult? Function(_Started value)? started,
+    TResult? Function(ChangeVendorStatus value)? changeVendorStatus,
   }) {
     return changeTabIndex?.call(this);
   }
@@ -491,6 +514,7 @@ class _$ChangeTabIndexImpl implements ChangeTabIndex {
     TResult Function(UpdateReasonIndex value)? updateReasonIndex,
     TResult Function(ChangeTabIndex value)? changeTabIndex,
     TResult Function(_Started value)? started,
+    TResult Function(ChangeVendorStatus value)? changeVendorStatus,
     required TResult orElse(),
   }) {
     if (changeTabIndex != null) {
@@ -557,6 +581,7 @@ class _$StartedImpl implements _Started {
     required TResult Function(int index) updateReasonIndex,
     required TResult Function(int index) changeTabIndex,
     required TResult Function() started,
+    required TResult Function(int status) changeVendorStatus,
   }) {
     return started();
   }
@@ -568,6 +593,7 @@ class _$StartedImpl implements _Started {
     TResult? Function(int index)? updateReasonIndex,
     TResult? Function(int index)? changeTabIndex,
     TResult? Function()? started,
+    TResult? Function(int status)? changeVendorStatus,
   }) {
     return started?.call();
   }
@@ -579,6 +605,7 @@ class _$StartedImpl implements _Started {
     TResult Function(int index)? updateReasonIndex,
     TResult Function(int index)? changeTabIndex,
     TResult Function()? started,
+    TResult Function(int status)? changeVendorStatus,
     required TResult orElse(),
   }) {
     if (started != null) {
@@ -594,6 +621,7 @@ class _$StartedImpl implements _Started {
     required TResult Function(UpdateReasonIndex value) updateReasonIndex,
     required TResult Function(ChangeTabIndex value) changeTabIndex,
     required TResult Function(_Started value) started,
+    required TResult Function(ChangeVendorStatus value) changeVendorStatus,
   }) {
     return started(this);
   }
@@ -605,6 +633,7 @@ class _$StartedImpl implements _Started {
     TResult? Function(UpdateReasonIndex value)? updateReasonIndex,
     TResult? Function(ChangeTabIndex value)? changeTabIndex,
     TResult? Function(_Started value)? started,
+    TResult? Function(ChangeVendorStatus value)? changeVendorStatus,
   }) {
     return started?.call(this);
   }
@@ -616,6 +645,7 @@ class _$StartedImpl implements _Started {
     TResult Function(UpdateReasonIndex value)? updateReasonIndex,
     TResult Function(ChangeTabIndex value)? changeTabIndex,
     TResult Function(_Started value)? started,
+    TResult Function(ChangeVendorStatus value)? changeVendorStatus,
     required TResult orElse(),
   }) {
     if (started != null) {
@@ -630,10 +660,170 @@ abstract class _Started implements HomeBlocEvent {
 }
 
 /// @nodoc
+abstract class _$$ChangeVendorStatusImplCopyWith<$Res> {
+  factory _$$ChangeVendorStatusImplCopyWith(_$ChangeVendorStatusImpl value,
+          $Res Function(_$ChangeVendorStatusImpl) then) =
+      __$$ChangeVendorStatusImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({int status});
+}
+
+/// @nodoc
+class __$$ChangeVendorStatusImplCopyWithImpl<$Res>
+    extends _$HomeBlocEventCopyWithImpl<$Res, _$ChangeVendorStatusImpl>
+    implements _$$ChangeVendorStatusImplCopyWith<$Res> {
+  __$$ChangeVendorStatusImplCopyWithImpl(_$ChangeVendorStatusImpl _value,
+      $Res Function(_$ChangeVendorStatusImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of HomeBlocEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? status = null,
+  }) {
+    return _then(_$ChangeVendorStatusImpl(
+      null == status
+          ? _value.status
+          : status // ignore: cast_nullable_to_non_nullable
+              as int,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$ChangeVendorStatusImpl implements ChangeVendorStatus {
+  const _$ChangeVendorStatusImpl(this.status);
+
+  @override
+  final int status;
+
+  @override
+  String toString() {
+    return 'HomeBlocEvent.changeVendorStatus(status: $status)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ChangeVendorStatusImpl &&
+            (identical(other.status, status) || other.status == status));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, status);
+
+  /// Create a copy of HomeBlocEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ChangeVendorStatusImplCopyWith<_$ChangeVendorStatusImpl> get copyWith =>
+      __$$ChangeVendorStatusImplCopyWithImpl<_$ChangeVendorStatusImpl>(
+          this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() loadHomeData,
+    required TResult Function(int index) updateReasonIndex,
+    required TResult Function(int index) changeTabIndex,
+    required TResult Function() started,
+    required TResult Function(int status) changeVendorStatus,
+  }) {
+    return changeVendorStatus(status);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? loadHomeData,
+    TResult? Function(int index)? updateReasonIndex,
+    TResult? Function(int index)? changeTabIndex,
+    TResult? Function()? started,
+    TResult? Function(int status)? changeVendorStatus,
+  }) {
+    return changeVendorStatus?.call(status);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? loadHomeData,
+    TResult Function(int index)? updateReasonIndex,
+    TResult Function(int index)? changeTabIndex,
+    TResult Function()? started,
+    TResult Function(int status)? changeVendorStatus,
+    required TResult orElse(),
+  }) {
+    if (changeVendorStatus != null) {
+      return changeVendorStatus(status);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(LoadHomeData value) loadHomeData,
+    required TResult Function(UpdateReasonIndex value) updateReasonIndex,
+    required TResult Function(ChangeTabIndex value) changeTabIndex,
+    required TResult Function(_Started value) started,
+    required TResult Function(ChangeVendorStatus value) changeVendorStatus,
+  }) {
+    return changeVendorStatus(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(LoadHomeData value)? loadHomeData,
+    TResult? Function(UpdateReasonIndex value)? updateReasonIndex,
+    TResult? Function(ChangeTabIndex value)? changeTabIndex,
+    TResult? Function(_Started value)? started,
+    TResult? Function(ChangeVendorStatus value)? changeVendorStatus,
+  }) {
+    return changeVendorStatus?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(LoadHomeData value)? loadHomeData,
+    TResult Function(UpdateReasonIndex value)? updateReasonIndex,
+    TResult Function(ChangeTabIndex value)? changeTabIndex,
+    TResult Function(_Started value)? started,
+    TResult Function(ChangeVendorStatus value)? changeVendorStatus,
+    required TResult orElse(),
+  }) {
+    if (changeVendorStatus != null) {
+      return changeVendorStatus(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class ChangeVendorStatus implements HomeBlocEvent {
+  const factory ChangeVendorStatus(final int status) = _$ChangeVendorStatusImpl;
+
+  int get status;
+
+  /// Create a copy of HomeBlocEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ChangeVendorStatusImplCopyWith<_$ChangeVendorStatusImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
 mixin _$HomeBlocState {
   bool get loading => throw _privateConstructorUsedError;
   int get tabIndex => throw _privateConstructorUsedError;
   int get reason => throw _privateConstructorUsedError;
+  bool get vendorActive => throw _privateConstructorUsedError;
   List<String> get notifications => throw _privateConstructorUsedError;
   List<MyOrdersModel> get pendingOrders => throw _privateConstructorUsedError;
   List<MyOrdersModel> get progressOrders => throw _privateConstructorUsedError;
@@ -656,6 +846,7 @@ abstract class $HomeBlocStateCopyWith<$Res> {
       {bool loading,
       int tabIndex,
       int reason,
+      bool vendorActive,
       List<String> notifications,
       List<MyOrdersModel> pendingOrders,
       List<MyOrdersModel> progressOrders,
@@ -680,6 +871,7 @@ class _$HomeBlocStateCopyWithImpl<$Res, $Val extends HomeBlocState>
     Object? loading = null,
     Object? tabIndex = null,
     Object? reason = null,
+    Object? vendorActive = null,
     Object? notifications = null,
     Object? pendingOrders = null,
     Object? progressOrders = null,
@@ -698,6 +890,10 @@ class _$HomeBlocStateCopyWithImpl<$Res, $Val extends HomeBlocState>
           ? _value.reason
           : reason // ignore: cast_nullable_to_non_nullable
               as int,
+      vendorActive: null == vendorActive
+          ? _value.vendorActive
+          : vendorActive // ignore: cast_nullable_to_non_nullable
+              as bool,
       notifications: null == notifications
           ? _value.notifications
           : notifications // ignore: cast_nullable_to_non_nullable
@@ -730,6 +926,7 @@ abstract class _$$HomeBlocStateImplCopyWith<$Res>
       {bool loading,
       int tabIndex,
       int reason,
+      bool vendorActive,
       List<String> notifications,
       List<MyOrdersModel> pendingOrders,
       List<MyOrdersModel> progressOrders,
@@ -752,6 +949,7 @@ class __$$HomeBlocStateImplCopyWithImpl<$Res>
     Object? loading = null,
     Object? tabIndex = null,
     Object? reason = null,
+    Object? vendorActive = null,
     Object? notifications = null,
     Object? pendingOrders = null,
     Object? progressOrders = null,
@@ -770,6 +968,10 @@ class __$$HomeBlocStateImplCopyWithImpl<$Res>
           ? _value.reason
           : reason // ignore: cast_nullable_to_non_nullable
               as int,
+      vendorActive: null == vendorActive
+          ? _value.vendorActive
+          : vendorActive // ignore: cast_nullable_to_non_nullable
+              as bool,
       notifications: null == notifications
           ? _value._notifications
           : notifications // ignore: cast_nullable_to_non_nullable
@@ -797,6 +999,7 @@ class _$HomeBlocStateImpl implements _HomeBlocState {
       {required this.loading,
       required this.tabIndex,
       required this.reason,
+      required this.vendorActive,
       required final List<String> notifications,
       required final List<MyOrdersModel> pendingOrders,
       required final List<MyOrdersModel> progressOrders,
@@ -812,6 +1015,8 @@ class _$HomeBlocStateImpl implements _HomeBlocState {
   final int tabIndex;
   @override
   final int reason;
+  @override
+  final bool vendorActive;
   final List<String> _notifications;
   @override
   List<String> get notifications {
@@ -846,7 +1051,7 @@ class _$HomeBlocStateImpl implements _HomeBlocState {
 
   @override
   String toString() {
-    return 'HomeBlocState(loading: $loading, tabIndex: $tabIndex, reason: $reason, notifications: $notifications, pendingOrders: $pendingOrders, progressOrders: $progressOrders, completedOrders: $completedOrders)';
+    return 'HomeBlocState(loading: $loading, tabIndex: $tabIndex, reason: $reason, vendorActive: $vendorActive, notifications: $notifications, pendingOrders: $pendingOrders, progressOrders: $progressOrders, completedOrders: $completedOrders)';
   }
 
   @override
@@ -858,6 +1063,8 @@ class _$HomeBlocStateImpl implements _HomeBlocState {
             (identical(other.tabIndex, tabIndex) ||
                 other.tabIndex == tabIndex) &&
             (identical(other.reason, reason) || other.reason == reason) &&
+            (identical(other.vendorActive, vendorActive) ||
+                other.vendorActive == vendorActive) &&
             const DeepCollectionEquality()
                 .equals(other._notifications, _notifications) &&
             const DeepCollectionEquality()
@@ -874,6 +1081,7 @@ class _$HomeBlocStateImpl implements _HomeBlocState {
       loading,
       tabIndex,
       reason,
+      vendorActive,
       const DeepCollectionEquality().hash(_notifications),
       const DeepCollectionEquality().hash(_pendingOrders),
       const DeepCollectionEquality().hash(_progressOrders),
@@ -893,6 +1101,7 @@ abstract class _HomeBlocState implements HomeBlocState {
           {required final bool loading,
           required final int tabIndex,
           required final int reason,
+          required final bool vendorActive,
           required final List<String> notifications,
           required final List<MyOrdersModel> pendingOrders,
           required final List<MyOrdersModel> progressOrders,
@@ -905,6 +1114,8 @@ abstract class _HomeBlocState implements HomeBlocState {
   int get tabIndex;
   @override
   int get reason;
+  @override
+  bool get vendorActive;
   @override
   List<String> get notifications;
   @override

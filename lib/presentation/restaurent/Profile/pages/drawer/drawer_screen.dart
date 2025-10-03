@@ -1,8 +1,11 @@
 // Dummy drawer content list
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/application/bloc/profile/profile_bloc.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/application/core/route/app_route.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/application/core/serveice/get_device_id.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/application/core/utils/dimensions.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/home/models/drawer_model.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/images.dart';
@@ -12,6 +15,7 @@ import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/Profile/
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/Profile/pages/drawer/reviews.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/Profile/pages/rest_history.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/Profile/pages/web_view_inner_screen.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/presentation/splash/splash_screen.dart';
 
 final List<Map<String, dynamic>> drawerContent = [
   {
@@ -65,11 +69,8 @@ final List<Map<String, dynamic>> drawerContent = [
 ];
 
 class DrawerScreen extends StatelessWidget {
-  final VendorData vendor;
-
   DrawerScreen({
     Key? key,
-    required this.vendor,
   }) : super(key: key);
 
   final String screenKey = "drawer-screen";
@@ -91,43 +92,58 @@ class DrawerScreen extends StatelessWidget {
                 EntryAnimation(
                   screenKey: screenKey,
                   delay: Duration(milliseconds: 100),
-                  child: Row(
-                    children: [
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(100),
-                        child: Image.network(
-                          vendor.logoUrl,
-                          height: 60,
-                          width: 60,
-                          errorBuilder: (context, error, stackTrace) =>
-                              Image.asset(
-                            Images.emptyVendor,
-                            height: 60,
-                            width: 60,
+                  child: BlocBuilder<ProfileBloc, ProfileState>(
+                    builder: (context, state) {
+                      final v = state.loggedVendorDetails;
+                      final logoUrl = v?.logoUrl ?? '';
+                      final name = v?.vendorName ?? '-';
+                      final email = v?.email ?? '-';
+                      return Row(
+                        children: [
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(100),
+                            child: logoUrl.isNotEmpty
+                                ? Image.network(
+                                    logoUrl,
+                                    height: 60,
+                                    width: 60,
+                                    errorBuilder:
+                                        (context, error, stackTrace) =>
+                                            Image.asset(
+                                      Images.emptyVendor,
+                                      height: 60,
+                                      width: 60,
+                                    ),
+                                  )
+                                : Image.asset(
+                                    Images.emptyVendor,
+                                    height: 60,
+                                    width: 60,
+                                  ),
                           ),
-                        ),
-                      ),
-                      SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              vendor.vendorName,
-                              style: poppinsBold.copyWith(
-                                  color: Theme.of(context).shadowColor,
-                                  fontSize: Dimensions.fontSizeExtraLarge),
+                          SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  name,
+                                  style: poppinsBold.copyWith(
+                                      color: Theme.of(context).shadowColor,
+                                      fontSize: Dimensions.fontSizeExtraLarge),
+                                ),
+                                Text(
+                                  email,
+                                  style: poppinsRegular.copyWith(
+                                      color: Theme.of(context).shadowColor,
+                                      fontSize: Dimensions.fontSizeSmall),
+                                ),
+                              ],
                             ),
-                            Text(
-                              vendor.email,
-                              style: poppinsRegular.copyWith(
-                                  color: Theme.of(context).shadowColor,
-                                  fontSize: Dimensions.fontSizeSmall),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
+                          ),
+                        ],
+                      );
+                    },
                   ),
                 ),
                 SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
@@ -143,9 +159,12 @@ class DrawerScreen extends StatelessWidget {
                         delay:
                             Duration(milliseconds: 200 + (index * 100) + 100),
                         child: ListTile(
-                          onTap: () {
-                            print("Logout tapped");
-                            Navigator.pop(context); // For demo purposes
+                          onTap: () async {
+                            final id = await getDeviceId();
+                            context
+                                .read<ProfileBloc>()
+                                .add(ProfileEvent.logout(deviceId: id!));
+                            CustomNavigator.navigate(const SplashScreen());
                           },
                           contentPadding: EdgeInsets.only(
                               right: Dimensions.PADDING_SIZE_SMALL),

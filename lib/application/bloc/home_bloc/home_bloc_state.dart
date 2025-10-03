@@ -6,6 +6,7 @@ class HomeBlocState with _$HomeBlocState {
     required bool loading,
     required int tabIndex,
     required int reason,
+    required bool vendorActive,
     required List<String> notifications,
     required List<MyOrdersModel> pendingOrders,
     required List<MyOrdersModel> progressOrders,
@@ -15,6 +16,7 @@ class HomeBlocState with _$HomeBlocState {
   factory HomeBlocState.initial() => HomeBlocState(
         loading: false,
         tabIndex: 0,
+        vendorActive: false,
         notifications: [],
         pendingOrders: [],
         progressOrders: [],

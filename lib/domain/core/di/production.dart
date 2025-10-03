@@ -13,7 +13,7 @@ class ProductionEnv extends Env {
   /// Parameters:
   /// - [env]: The name of the environment.
   ProductionEnv(String env)
-      : super(domainUrl: 'https://bingo.lilacinfotech.com', env: env) {
+      : super(domainUrl: 'https://vhelpdaily.com', env: env) {
     Logger.logInfo('App Started In Production Mode');
   }
 

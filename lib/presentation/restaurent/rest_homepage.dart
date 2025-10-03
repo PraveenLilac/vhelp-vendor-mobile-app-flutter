@@ -56,7 +56,7 @@ class _RestHomePageState extends State<RestHomePage>
       value: homeBloc,
       child: Scaffold(
         key: _scaffoldKey,
-        drawer: DrawerScreen(vendor: vendor),
+        drawer: DrawerScreen(),
         backgroundColor: Colors.grey[50],
         body: MultiBlocListener(
           listeners: [

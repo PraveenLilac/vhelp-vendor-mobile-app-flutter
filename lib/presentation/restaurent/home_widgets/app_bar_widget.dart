@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/application/core/utils/dimensions.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/application/bloc/profile/profile_bloc.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/images.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/styles.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/animation/entry_animation.dart';
@@ -14,7 +16,7 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
     Key? key,
     required this.scaffoldKey,
     this.greeting = "Good Morning",
-    this.userName = "Jobin",
+    this.userName = " ",
     required String title,
   }) : super(key: key);
 
@@ -98,12 +100,18 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
                     fontSize: Dimensions.fontSizeExtraLarge,
                   ),
                 ),
-                Text(
-                  userName,
-                  style: poppinsBold.copyWith(
-                    color: const Color(0xff001942),
-                    fontSize: 22,
-                  ),
+                BlocBuilder<ProfileBloc, ProfileState>(
+                  builder: (context, state) {
+                    final name =
+                        state.loggedVendorDetails?.vendorName ?? userName;
+                    return Text(
+                      name,
+                      style: poppinsBold.copyWith(
+                        color: const Color(0xff001942),
+                        fontSize: 22,
+                      ),
+                    );
+                  },
                 ),
               ],
             ),

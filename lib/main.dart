@@ -12,10 +12,13 @@ import 'application/core/app_details.dart';
 import 'application/core/theme/app_theme.dart';
 import 'domain/core/di/app_injection_module.dart';
 import 'domain/core/di/injection.dart';
+import 'domain/repositories/i_authentication_repository.dart';
+import 'domain/repositories/i_profile_repository.dart';
+import 'application/bloc/profile/profile_bloc.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  // await configureDependency(env: AppDetails.env);
+  await configureDependency(env: AppDetails.env);
   // SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
   await PermissionHandler.request();
   SystemChrome.setPreferredOrientations([
@@ -47,7 +50,15 @@ class MyApp extends StatelessWidget {
               providers: [
                 BlocProvider(
                   lazy: false,
-                  create: (context) => AuthenticationBloc(),
+                  create: (context) =>
+                      AuthenticationBloc(sl<IAuthenticationRepository>()),
+                ),
+                BlocProvider(
+                  lazy: false,
+                  create: (context) => ProfileBloc(
+                    sl<IProfileRepository>(),
+                    sl<INotificationRepository>(),
+                  ),
                 ),
                 BlocProvider(
                   lazy: false,

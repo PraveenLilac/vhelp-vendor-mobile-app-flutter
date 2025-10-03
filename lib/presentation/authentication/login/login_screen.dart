@@ -1,17 +1,16 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/svg.dart';
+import 'package:flutter_dropdown_alert/model/data_alert.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/application/core/theme/text_styles.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/application/core/utils/extentions.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/colors.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/bottom_navbar/bottom_nav_bar.dart';
-import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/rest_homepage.dart';
 import '../../../application/bloc/authentication/authentication_bloc.dart';
 import '../../../application/core/route/app_route.dart';
 import '../../../application/core/theme/colors.dart';
-import '../../../application/core/theme/diamentions.dart';
 import '../../../application/core/utils/dimensions.dart';
+import '../../../application/core/utils/alert_dialog.dart';
 import '../../widgets/custom_button.dart';
 import '../../widgets/custom_material_button.dart';
 import '../../widgets/custom_textfield.dart';
@@ -36,8 +35,44 @@ class _LoginScreenState extends State<LoginScreen> {
     final height = MediaQuery.of(context).size.height;
     final width = MediaQuery.of(context).size.width;
     return BlocConsumer<AuthenticationBloc, AuthenticationState>(
-        listener: (context, state) {},
-        // listenWhen: (previous, current) => current.successOption.isSome(),
+        listener: (context, state) {
+          state.loginResult.fold(
+            () {},
+            (result) => result.fold(
+              (failure) {
+                String errorMessage = 'Login failed';
+                failure.when(
+                  serverFailure: (errorMsg) => errorMessage = errorMsg,
+                  alredyExists: (errorMsg) => errorMessage = errorMsg,
+                  dataNotFount: (errorMsg) => errorMessage = errorMsg,
+                  invalidPhoneNumber: (errorMsg) => errorMessage = errorMsg,
+                  pickFailed: (errorMsg) => errorMessage = errorMsg,
+                  authenticationFailure: (errorMsg) => errorMessage = errorMsg,
+                  userNotFount: (errorMsg) => errorMessage = errorMsg,
+                  videoPlayerFailure: (errorMsg) => errorMessage = errorMsg,
+                  getWatermarkFailure: (errorMsg) => errorMessage = errorMsg,
+                  customError: (errorMsg) => errorMessage = errorMsg,
+                  genericError: (errorMsg) => errorMessage = errorMsg,
+                );
+                CustomAlertDialog.showCustomDialog(
+                  title: 'Login Failed',
+                  subtitle: errorMessage,
+                  typeAlert: TypeAlert.error,
+                );
+              },
+              (loginResponse) {
+                CustomAlertDialog.showCustomDialog(
+                  title: 'Success',
+                  subtitle: loginResponse.errormessage,
+                  typeAlert: TypeAlert.success,
+                );
+                // Navigate to dashboard after successful login
+                CustomNavigator.navigate(MaidDashboardScreen());
+              },
+            ),
+          );
+        },
+        listenWhen: (previous, current) => current.loginResult.isSome(),
         builder: (context, state) {
           return PopScope(
               canPop: false,
@@ -191,10 +226,9 @@ class _LoginScreenState extends State<LoginScreen> {
                       width: double.infinity,
                       child: CustomButton(
                         onPress: () {
-                          // context
-                          //     .read<AuthenticationBloc>()
-                          //     .add(const Circle());
-                          CustomNavigator.navigate(MaidDashboardScreen());
+                          context
+                              .read<AuthenticationBloc>()
+                              .add(const EmailLoginPressed());
                         },
                         color: AppColors.teal,
                         widget: Row(

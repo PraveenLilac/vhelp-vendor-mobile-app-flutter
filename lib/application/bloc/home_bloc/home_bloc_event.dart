@@ -6,5 +6,6 @@ class HomeBlocEvent with _$HomeBlocEvent {
   const factory HomeBlocEvent.updateReasonIndex(int index) = UpdateReasonIndex;
   const factory HomeBlocEvent.changeTabIndex(int index) = ChangeTabIndex;
   const factory HomeBlocEvent.started() = _Started;
-  
+  const factory HomeBlocEvent.changeVendorStatus(int status) =
+      ChangeVendorStatus;
 }

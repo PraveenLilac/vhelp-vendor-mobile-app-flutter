@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/application/bloc/home_bloc/home_bloc_bloc.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/application/bloc/profile/profile_bloc.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/colors.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/images.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/category/rest_category.dart';
@@ -51,6 +52,14 @@ class _MaidDashboardScreenState extends State<MaidDashboardScreen> {
       //   },
       // ),
     ];
+    // Trigger vendor details fetch on app home load
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        context
+            .read<ProfileBloc>()
+            .add(const ProfileEvent.fetchLoggedVendorDetails());
+      }
+    });
   }
 
   @override

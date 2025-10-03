@@ -20,6 +20,7 @@ mixin _$AuthenticationEvent {
   TResult when<TResult extends Object?>({
     required TResult Function(String value) emailChanged,
     required TResult Function(String value) passwordChanged,
+    required TResult Function() emailLoginPressed,
     required TResult Function() loader,
     required TResult Function(String value) otpChanged,
     required TResult Function() resendOtp,
@@ -30,6 +31,7 @@ mixin _$AuthenticationEvent {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function(String value)? emailChanged,
     TResult? Function(String value)? passwordChanged,
+    TResult? Function()? emailLoginPressed,
     TResult? Function()? loader,
     TResult? Function(String value)? otpChanged,
     TResult? Function()? resendOtp,
@@ -40,6 +42,7 @@ mixin _$AuthenticationEvent {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function(String value)? emailChanged,
     TResult Function(String value)? passwordChanged,
+    TResult Function()? emailLoginPressed,
     TResult Function()? loader,
     TResult Function(String value)? otpChanged,
     TResult Function()? resendOtp,
@@ -51,6 +54,7 @@ mixin _$AuthenticationEvent {
   TResult map<TResult extends Object?>({
     required TResult Function(EmailChanged value) emailChanged,
     required TResult Function(PasswordChanged value) passwordChanged,
+    required TResult Function(EmailLoginPressed value) emailLoginPressed,
     required TResult Function(Circle value) loader,
     required TResult Function(OtpChanged value) otpChanged,
     required TResult Function(ResendOtp value) resendOtp,
@@ -61,6 +65,7 @@ mixin _$AuthenticationEvent {
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(EmailChanged value)? emailChanged,
     TResult? Function(PasswordChanged value)? passwordChanged,
+    TResult? Function(EmailLoginPressed value)? emailLoginPressed,
     TResult? Function(Circle value)? loader,
     TResult? Function(OtpChanged value)? otpChanged,
     TResult? Function(ResendOtp value)? resendOtp,
@@ -71,6 +76,7 @@ mixin _$AuthenticationEvent {
   TResult maybeMap<TResult extends Object?>({
     TResult Function(EmailChanged value)? emailChanged,
     TResult Function(PasswordChanged value)? passwordChanged,
+    TResult Function(EmailLoginPressed value)? emailLoginPressed,
     TResult Function(Circle value)? loader,
     TResult Function(OtpChanged value)? otpChanged,
     TResult Function(ResendOtp value)? resendOtp,
@@ -171,6 +177,7 @@ class _$EmailChangedImpl implements EmailChanged {
   TResult when<TResult extends Object?>({
     required TResult Function(String value) emailChanged,
     required TResult Function(String value) passwordChanged,
+    required TResult Function() emailLoginPressed,
     required TResult Function() loader,
     required TResult Function(String value) otpChanged,
     required TResult Function() resendOtp,
@@ -184,6 +191,7 @@ class _$EmailChangedImpl implements EmailChanged {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function(String value)? emailChanged,
     TResult? Function(String value)? passwordChanged,
+    TResult? Function()? emailLoginPressed,
     TResult? Function()? loader,
     TResult? Function(String value)? otpChanged,
     TResult? Function()? resendOtp,
@@ -197,6 +205,7 @@ class _$EmailChangedImpl implements EmailChanged {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function(String value)? emailChanged,
     TResult Function(String value)? passwordChanged,
+    TResult Function()? emailLoginPressed,
     TResult Function()? loader,
     TResult Function(String value)? otpChanged,
     TResult Function()? resendOtp,
@@ -214,6 +223,7 @@ class _$EmailChangedImpl implements EmailChanged {
   TResult map<TResult extends Object?>({
     required TResult Function(EmailChanged value) emailChanged,
     required TResult Function(PasswordChanged value) passwordChanged,
+    required TResult Function(EmailLoginPressed value) emailLoginPressed,
     required TResult Function(Circle value) loader,
     required TResult Function(OtpChanged value) otpChanged,
     required TResult Function(ResendOtp value) resendOtp,
@@ -227,6 +237,7 @@ class _$EmailChangedImpl implements EmailChanged {
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(EmailChanged value)? emailChanged,
     TResult? Function(PasswordChanged value)? passwordChanged,
+    TResult? Function(EmailLoginPressed value)? emailLoginPressed,
     TResult? Function(Circle value)? loader,
     TResult? Function(OtpChanged value)? otpChanged,
     TResult? Function(ResendOtp value)? resendOtp,
@@ -240,6 +251,7 @@ class _$EmailChangedImpl implements EmailChanged {
   TResult maybeMap<TResult extends Object?>({
     TResult Function(EmailChanged value)? emailChanged,
     TResult Function(PasswordChanged value)? passwordChanged,
+    TResult Function(EmailLoginPressed value)? emailLoginPressed,
     TResult Function(Circle value)? loader,
     TResult Function(OtpChanged value)? otpChanged,
     TResult Function(ResendOtp value)? resendOtp,
@@ -336,6 +348,7 @@ class _$PasswordChangedImpl implements PasswordChanged {
   TResult when<TResult extends Object?>({
     required TResult Function(String value) emailChanged,
     required TResult Function(String value) passwordChanged,
+    required TResult Function() emailLoginPressed,
     required TResult Function() loader,
     required TResult Function(String value) otpChanged,
     required TResult Function() resendOtp,
@@ -349,6 +362,7 @@ class _$PasswordChangedImpl implements PasswordChanged {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function(String value)? emailChanged,
     TResult? Function(String value)? passwordChanged,
+    TResult? Function()? emailLoginPressed,
     TResult? Function()? loader,
     TResult? Function(String value)? otpChanged,
     TResult? Function()? resendOtp,
@@ -362,6 +376,7 @@ class _$PasswordChangedImpl implements PasswordChanged {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function(String value)? emailChanged,
     TResult Function(String value)? passwordChanged,
+    TResult Function()? emailLoginPressed,
     TResult Function()? loader,
     TResult Function(String value)? otpChanged,
     TResult Function()? resendOtp,
@@ -379,6 +394,7 @@ class _$PasswordChangedImpl implements PasswordChanged {
   TResult map<TResult extends Object?>({
     required TResult Function(EmailChanged value) emailChanged,
     required TResult Function(PasswordChanged value) passwordChanged,
+    required TResult Function(EmailLoginPressed value) emailLoginPressed,
     required TResult Function(Circle value) loader,
     required TResult Function(OtpChanged value) otpChanged,
     required TResult Function(ResendOtp value) resendOtp,
@@ -392,6 +408,7 @@ class _$PasswordChangedImpl implements PasswordChanged {
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(EmailChanged value)? emailChanged,
     TResult? Function(PasswordChanged value)? passwordChanged,
+    TResult? Function(EmailLoginPressed value)? emailLoginPressed,
     TResult? Function(Circle value)? loader,
     TResult? Function(OtpChanged value)? otpChanged,
     TResult? Function(ResendOtp value)? resendOtp,
@@ -405,6 +422,7 @@ class _$PasswordChangedImpl implements PasswordChanged {
   TResult maybeMap<TResult extends Object?>({
     TResult Function(EmailChanged value)? emailChanged,
     TResult Function(PasswordChanged value)? passwordChanged,
+    TResult Function(EmailLoginPressed value)? emailLoginPressed,
     TResult Function(Circle value)? loader,
     TResult Function(OtpChanged value)? otpChanged,
     TResult Function(ResendOtp value)? resendOtp,
@@ -428,6 +446,141 @@ abstract class PasswordChanged implements AuthenticationEvent {
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$PasswordChangedImplCopyWith<_$PasswordChangedImpl> get copyWith =>
       throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$EmailLoginPressedImplCopyWith<$Res> {
+  factory _$$EmailLoginPressedImplCopyWith(_$EmailLoginPressedImpl value,
+          $Res Function(_$EmailLoginPressedImpl) then) =
+      __$$EmailLoginPressedImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$EmailLoginPressedImplCopyWithImpl<$Res>
+    extends _$AuthenticationEventCopyWithImpl<$Res, _$EmailLoginPressedImpl>
+    implements _$$EmailLoginPressedImplCopyWith<$Res> {
+  __$$EmailLoginPressedImplCopyWithImpl(_$EmailLoginPressedImpl _value,
+      $Res Function(_$EmailLoginPressedImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of AuthenticationEvent
+  /// with the given fields replaced by the non-null parameter values.
+}
+
+/// @nodoc
+
+class _$EmailLoginPressedImpl implements EmailLoginPressed {
+  const _$EmailLoginPressedImpl();
+
+  @override
+  String toString() {
+    return 'AuthenticationEvent.emailLoginPressed()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType && other is _$EmailLoginPressedImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(String value) emailChanged,
+    required TResult Function(String value) passwordChanged,
+    required TResult Function() emailLoginPressed,
+    required TResult Function() loader,
+    required TResult Function(String value) otpChanged,
+    required TResult Function() resendOtp,
+    required TResult Function(int value) updateCountdown,
+  }) {
+    return emailLoginPressed();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(String value)? emailChanged,
+    TResult? Function(String value)? passwordChanged,
+    TResult? Function()? emailLoginPressed,
+    TResult? Function()? loader,
+    TResult? Function(String value)? otpChanged,
+    TResult? Function()? resendOtp,
+    TResult? Function(int value)? updateCountdown,
+  }) {
+    return emailLoginPressed?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(String value)? emailChanged,
+    TResult Function(String value)? passwordChanged,
+    TResult Function()? emailLoginPressed,
+    TResult Function()? loader,
+    TResult Function(String value)? otpChanged,
+    TResult Function()? resendOtp,
+    TResult Function(int value)? updateCountdown,
+    required TResult orElse(),
+  }) {
+    if (emailLoginPressed != null) {
+      return emailLoginPressed();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(EmailChanged value) emailChanged,
+    required TResult Function(PasswordChanged value) passwordChanged,
+    required TResult Function(EmailLoginPressed value) emailLoginPressed,
+    required TResult Function(Circle value) loader,
+    required TResult Function(OtpChanged value) otpChanged,
+    required TResult Function(ResendOtp value) resendOtp,
+    required TResult Function(_UpdateCountdown value) updateCountdown,
+  }) {
+    return emailLoginPressed(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(EmailChanged value)? emailChanged,
+    TResult? Function(PasswordChanged value)? passwordChanged,
+    TResult? Function(EmailLoginPressed value)? emailLoginPressed,
+    TResult? Function(Circle value)? loader,
+    TResult? Function(OtpChanged value)? otpChanged,
+    TResult? Function(ResendOtp value)? resendOtp,
+    TResult? Function(_UpdateCountdown value)? updateCountdown,
+  }) {
+    return emailLoginPressed?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(EmailChanged value)? emailChanged,
+    TResult Function(PasswordChanged value)? passwordChanged,
+    TResult Function(EmailLoginPressed value)? emailLoginPressed,
+    TResult Function(Circle value)? loader,
+    TResult Function(OtpChanged value)? otpChanged,
+    TResult Function(ResendOtp value)? resendOtp,
+    TResult Function(_UpdateCountdown value)? updateCountdown,
+    required TResult orElse(),
+  }) {
+    if (emailLoginPressed != null) {
+      return emailLoginPressed(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class EmailLoginPressed implements AuthenticationEvent {
+  const factory EmailLoginPressed() = _$EmailLoginPressedImpl;
 }
 
 /// @nodoc
@@ -473,6 +626,7 @@ class _$CircleImpl implements Circle {
   TResult when<TResult extends Object?>({
     required TResult Function(String value) emailChanged,
     required TResult Function(String value) passwordChanged,
+    required TResult Function() emailLoginPressed,
     required TResult Function() loader,
     required TResult Function(String value) otpChanged,
     required TResult Function() resendOtp,
@@ -486,6 +640,7 @@ class _$CircleImpl implements Circle {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function(String value)? emailChanged,
     TResult? Function(String value)? passwordChanged,
+    TResult? Function()? emailLoginPressed,
     TResult? Function()? loader,
     TResult? Function(String value)? otpChanged,
     TResult? Function()? resendOtp,
@@ -499,6 +654,7 @@ class _$CircleImpl implements Circle {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function(String value)? emailChanged,
     TResult Function(String value)? passwordChanged,
+    TResult Function()? emailLoginPressed,
     TResult Function()? loader,
     TResult Function(String value)? otpChanged,
     TResult Function()? resendOtp,
@@ -516,6 +672,7 @@ class _$CircleImpl implements Circle {
   TResult map<TResult extends Object?>({
     required TResult Function(EmailChanged value) emailChanged,
     required TResult Function(PasswordChanged value) passwordChanged,
+    required TResult Function(EmailLoginPressed value) emailLoginPressed,
     required TResult Function(Circle value) loader,
     required TResult Function(OtpChanged value) otpChanged,
     required TResult Function(ResendOtp value) resendOtp,
@@ -529,6 +686,7 @@ class _$CircleImpl implements Circle {
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(EmailChanged value)? emailChanged,
     TResult? Function(PasswordChanged value)? passwordChanged,
+    TResult? Function(EmailLoginPressed value)? emailLoginPressed,
     TResult? Function(Circle value)? loader,
     TResult? Function(OtpChanged value)? otpChanged,
     TResult? Function(ResendOtp value)? resendOtp,
@@ -542,6 +700,7 @@ class _$CircleImpl implements Circle {
   TResult maybeMap<TResult extends Object?>({
     TResult Function(EmailChanged value)? emailChanged,
     TResult Function(PasswordChanged value)? passwordChanged,
+    TResult Function(EmailLoginPressed value)? emailLoginPressed,
     TResult Function(Circle value)? loader,
     TResult Function(OtpChanged value)? otpChanged,
     TResult Function(ResendOtp value)? resendOtp,
@@ -629,6 +788,7 @@ class _$OtpChangedImpl implements OtpChanged {
   TResult when<TResult extends Object?>({
     required TResult Function(String value) emailChanged,
     required TResult Function(String value) passwordChanged,
+    required TResult Function() emailLoginPressed,
     required TResult Function() loader,
     required TResult Function(String value) otpChanged,
     required TResult Function() resendOtp,
@@ -642,6 +802,7 @@ class _$OtpChangedImpl implements OtpChanged {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function(String value)? emailChanged,
     TResult? Function(String value)? passwordChanged,
+    TResult? Function()? emailLoginPressed,
     TResult? Function()? loader,
     TResult? Function(String value)? otpChanged,
     TResult? Function()? resendOtp,
@@ -655,6 +816,7 @@ class _$OtpChangedImpl implements OtpChanged {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function(String value)? emailChanged,
     TResult Function(String value)? passwordChanged,
+    TResult Function()? emailLoginPressed,
     TResult Function()? loader,
     TResult Function(String value)? otpChanged,
     TResult Function()? resendOtp,
@@ -672,6 +834,7 @@ class _$OtpChangedImpl implements OtpChanged {
   TResult map<TResult extends Object?>({
     required TResult Function(EmailChanged value) emailChanged,
     required TResult Function(PasswordChanged value) passwordChanged,
+    required TResult Function(EmailLoginPressed value) emailLoginPressed,
     required TResult Function(Circle value) loader,
     required TResult Function(OtpChanged value) otpChanged,
     required TResult Function(ResendOtp value) resendOtp,
@@ -685,6 +848,7 @@ class _$OtpChangedImpl implements OtpChanged {
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(EmailChanged value)? emailChanged,
     TResult? Function(PasswordChanged value)? passwordChanged,
+    TResult? Function(EmailLoginPressed value)? emailLoginPressed,
     TResult? Function(Circle value)? loader,
     TResult? Function(OtpChanged value)? otpChanged,
     TResult? Function(ResendOtp value)? resendOtp,
@@ -698,6 +862,7 @@ class _$OtpChangedImpl implements OtpChanged {
   TResult maybeMap<TResult extends Object?>({
     TResult Function(EmailChanged value)? emailChanged,
     TResult Function(PasswordChanged value)? passwordChanged,
+    TResult Function(EmailLoginPressed value)? emailLoginPressed,
     TResult Function(Circle value)? loader,
     TResult Function(OtpChanged value)? otpChanged,
     TResult Function(ResendOtp value)? resendOtp,
@@ -766,6 +931,7 @@ class _$ResendOtpImpl implements ResendOtp {
   TResult when<TResult extends Object?>({
     required TResult Function(String value) emailChanged,
     required TResult Function(String value) passwordChanged,
+    required TResult Function() emailLoginPressed,
     required TResult Function() loader,
     required TResult Function(String value) otpChanged,
     required TResult Function() resendOtp,
@@ -779,6 +945,7 @@ class _$ResendOtpImpl implements ResendOtp {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function(String value)? emailChanged,
     TResult? Function(String value)? passwordChanged,
+    TResult? Function()? emailLoginPressed,
     TResult? Function()? loader,
     TResult? Function(String value)? otpChanged,
     TResult? Function()? resendOtp,
@@ -792,6 +959,7 @@ class _$ResendOtpImpl implements ResendOtp {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function(String value)? emailChanged,
     TResult Function(String value)? passwordChanged,
+    TResult Function()? emailLoginPressed,
     TResult Function()? loader,
     TResult Function(String value)? otpChanged,
     TResult Function()? resendOtp,
@@ -809,6 +977,7 @@ class _$ResendOtpImpl implements ResendOtp {
   TResult map<TResult extends Object?>({
     required TResult Function(EmailChanged value) emailChanged,
     required TResult Function(PasswordChanged value) passwordChanged,
+    required TResult Function(EmailLoginPressed value) emailLoginPressed,
     required TResult Function(Circle value) loader,
     required TResult Function(OtpChanged value) otpChanged,
     required TResult Function(ResendOtp value) resendOtp,
@@ -822,6 +991,7 @@ class _$ResendOtpImpl implements ResendOtp {
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(EmailChanged value)? emailChanged,
     TResult? Function(PasswordChanged value)? passwordChanged,
+    TResult? Function(EmailLoginPressed value)? emailLoginPressed,
     TResult? Function(Circle value)? loader,
     TResult? Function(OtpChanged value)? otpChanged,
     TResult? Function(ResendOtp value)? resendOtp,
@@ -835,6 +1005,7 @@ class _$ResendOtpImpl implements ResendOtp {
   TResult maybeMap<TResult extends Object?>({
     TResult Function(EmailChanged value)? emailChanged,
     TResult Function(PasswordChanged value)? passwordChanged,
+    TResult Function(EmailLoginPressed value)? emailLoginPressed,
     TResult Function(Circle value)? loader,
     TResult Function(OtpChanged value)? otpChanged,
     TResult Function(ResendOtp value)? resendOtp,
@@ -923,6 +1094,7 @@ class _$UpdateCountdownImpl implements _UpdateCountdown {
   TResult when<TResult extends Object?>({
     required TResult Function(String value) emailChanged,
     required TResult Function(String value) passwordChanged,
+    required TResult Function() emailLoginPressed,
     required TResult Function() loader,
     required TResult Function(String value) otpChanged,
     required TResult Function() resendOtp,
@@ -936,6 +1108,7 @@ class _$UpdateCountdownImpl implements _UpdateCountdown {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function(String value)? emailChanged,
     TResult? Function(String value)? passwordChanged,
+    TResult? Function()? emailLoginPressed,
     TResult? Function()? loader,
     TResult? Function(String value)? otpChanged,
     TResult? Function()? resendOtp,
@@ -949,6 +1122,7 @@ class _$UpdateCountdownImpl implements _UpdateCountdown {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function(String value)? emailChanged,
     TResult Function(String value)? passwordChanged,
+    TResult Function()? emailLoginPressed,
     TResult Function()? loader,
     TResult Function(String value)? otpChanged,
     TResult Function()? resendOtp,
@@ -966,6 +1140,7 @@ class _$UpdateCountdownImpl implements _UpdateCountdown {
   TResult map<TResult extends Object?>({
     required TResult Function(EmailChanged value) emailChanged,
     required TResult Function(PasswordChanged value) passwordChanged,
+    required TResult Function(EmailLoginPressed value) emailLoginPressed,
     required TResult Function(Circle value) loader,
     required TResult Function(OtpChanged value) otpChanged,
     required TResult Function(ResendOtp value) resendOtp,
@@ -979,6 +1154,7 @@ class _$UpdateCountdownImpl implements _UpdateCountdown {
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(EmailChanged value)? emailChanged,
     TResult? Function(PasswordChanged value)? passwordChanged,
+    TResult? Function(EmailLoginPressed value)? emailLoginPressed,
     TResult? Function(Circle value)? loader,
     TResult? Function(OtpChanged value)? otpChanged,
     TResult? Function(ResendOtp value)? resendOtp,
@@ -992,6 +1168,7 @@ class _$UpdateCountdownImpl implements _UpdateCountdown {
   TResult maybeMap<TResult extends Object?>({
     TResult Function(EmailChanged value)? emailChanged,
     TResult Function(PasswordChanged value)? passwordChanged,
+    TResult Function(EmailLoginPressed value)? emailLoginPressed,
     TResult Function(Circle value)? loader,
     TResult Function(OtpChanged value)? otpChanged,
     TResult Function(ResendOtp value)? resendOtp,
@@ -1024,6 +1201,10 @@ mixin _$AuthenticationState {
   String get otpValue => throw _privateConstructorUsedError;
   String? get otpErrorText => throw _privateConstructorUsedError;
   int get countdownSeconds => throw _privateConstructorUsedError;
+  String get email => throw _privateConstructorUsedError;
+  String get password => throw _privateConstructorUsedError;
+  Option<Either<MainFailure, LoginResponseModel>> get loginResult =>
+      throw _privateConstructorUsedError;
 
   /// Create a copy of AuthenticationState
   /// with the given fields replaced by the non-null parameter values.
@@ -1043,7 +1224,10 @@ abstract class $AuthenticationStateCopyWith<$Res> {
       AutovalidateMode autovalidateMode,
       String otpValue,
       String? otpErrorText,
-      int countdownSeconds});
+      int countdownSeconds,
+      String email,
+      String password,
+      Option<Either<MainFailure, LoginResponseModel>> loginResult});
 }
 
 /// @nodoc
@@ -1066,6 +1250,9 @@ class _$AuthenticationStateCopyWithImpl<$Res, $Val extends AuthenticationState>
     Object? otpValue = null,
     Object? otpErrorText = freezed,
     Object? countdownSeconds = null,
+    Object? email = null,
+    Object? password = null,
+    Object? loginResult = null,
   }) {
     return _then(_value.copyWith(
       loading: null == loading
@@ -1088,6 +1275,18 @@ class _$AuthenticationStateCopyWithImpl<$Res, $Val extends AuthenticationState>
           ? _value.countdownSeconds
           : countdownSeconds // ignore: cast_nullable_to_non_nullable
               as int,
+      email: null == email
+          ? _value.email
+          : email // ignore: cast_nullable_to_non_nullable
+              as String,
+      password: null == password
+          ? _value.password
+          : password // ignore: cast_nullable_to_non_nullable
+              as String,
+      loginResult: null == loginResult
+          ? _value.loginResult
+          : loginResult // ignore: cast_nullable_to_non_nullable
+              as Option<Either<MainFailure, LoginResponseModel>>,
     ) as $Val);
   }
 }
@@ -1105,7 +1304,10 @@ abstract class _$$AuthenticationStateImplCopyWith<$Res>
       AutovalidateMode autovalidateMode,
       String otpValue,
       String? otpErrorText,
-      int countdownSeconds});
+      int countdownSeconds,
+      String email,
+      String password,
+      Option<Either<MainFailure, LoginResponseModel>> loginResult});
 }
 
 /// @nodoc
@@ -1126,6 +1328,9 @@ class __$$AuthenticationStateImplCopyWithImpl<$Res>
     Object? otpValue = null,
     Object? otpErrorText = freezed,
     Object? countdownSeconds = null,
+    Object? email = null,
+    Object? password = null,
+    Object? loginResult = null,
   }) {
     return _then(_$AuthenticationStateImpl(
       loading: null == loading
@@ -1148,6 +1353,18 @@ class __$$AuthenticationStateImplCopyWithImpl<$Res>
           ? _value.countdownSeconds
           : countdownSeconds // ignore: cast_nullable_to_non_nullable
               as int,
+      email: null == email
+          ? _value.email
+          : email // ignore: cast_nullable_to_non_nullable
+              as String,
+      password: null == password
+          ? _value.password
+          : password // ignore: cast_nullable_to_non_nullable
+              as String,
+      loginResult: null == loginResult
+          ? _value.loginResult
+          : loginResult // ignore: cast_nullable_to_non_nullable
+              as Option<Either<MainFailure, LoginResponseModel>>,
     ));
   }
 }
@@ -1160,7 +1377,10 @@ class _$AuthenticationStateImpl implements _AuthenticationState {
       required this.autovalidateMode,
       required this.otpValue,
       required this.otpErrorText,
-      required this.countdownSeconds});
+      required this.countdownSeconds,
+      required this.email,
+      required this.password,
+      required this.loginResult});
 
   @override
   final bool loading;
@@ -1172,10 +1392,16 @@ class _$AuthenticationStateImpl implements _AuthenticationState {
   final String? otpErrorText;
   @override
   final int countdownSeconds;
+  @override
+  final String email;
+  @override
+  final String password;
+  @override
+  final Option<Either<MainFailure, LoginResponseModel>> loginResult;
 
   @override
   String toString() {
-    return 'AuthenticationState(loading: $loading, autovalidateMode: $autovalidateMode, otpValue: $otpValue, otpErrorText: $otpErrorText, countdownSeconds: $countdownSeconds)';
+    return 'AuthenticationState(loading: $loading, autovalidateMode: $autovalidateMode, otpValue: $otpValue, otpErrorText: $otpErrorText, countdownSeconds: $countdownSeconds, email: $email, password: $password, loginResult: $loginResult)';
   }
 
   @override
@@ -1191,12 +1417,17 @@ class _$AuthenticationStateImpl implements _AuthenticationState {
             (identical(other.otpErrorText, otpErrorText) ||
                 other.otpErrorText == otpErrorText) &&
             (identical(other.countdownSeconds, countdownSeconds) ||
-                other.countdownSeconds == countdownSeconds));
+                other.countdownSeconds == countdownSeconds) &&
+            (identical(other.email, email) || other.email == email) &&
+            (identical(other.password, password) ||
+                other.password == password) &&
+            (identical(other.loginResult, loginResult) ||
+                other.loginResult == loginResult));
   }
 
   @override
   int get hashCode => Object.hash(runtimeType, loading, autovalidateMode,
-      otpValue, otpErrorText, countdownSeconds);
+      otpValue, otpErrorText, countdownSeconds, email, password, loginResult);
 
   /// Create a copy of AuthenticationState
   /// with the given fields replaced by the non-null parameter values.
@@ -1214,7 +1445,11 @@ abstract class _AuthenticationState implements AuthenticationState {
       required final AutovalidateMode autovalidateMode,
       required final String otpValue,
       required final String? otpErrorText,
-      required final int countdownSeconds}) = _$AuthenticationStateImpl;
+      required final int countdownSeconds,
+      required final String email,
+      required final String password,
+      required final Option<Either<MainFailure, LoginResponseModel>>
+          loginResult}) = _$AuthenticationStateImpl;
 
   @override
   bool get loading;
@@ -1226,6 +1461,12 @@ abstract class _AuthenticationState implements AuthenticationState {
   String? get otpErrorText;
   @override
   int get countdownSeconds;
+  @override
+  String get email;
+  @override
+  String get password;
+  @override
+  Option<Either<MainFailure, LoginResponseModel>> get loginResult;
 
   /// Create a copy of AuthenticationState
   /// with the given fields replaced by the non-null parameter values.

@@ -1,11 +1,14 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/application/core/utils/dimensions.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/images.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/styles.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/app_bar/app_bar.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/application/bloc/profile/profile_bloc.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/domain/models/notification_models.dart';
 
 class NotificationScreen extends StatefulWidget {
   // final VoidCallback onHomeScreenToggle;
@@ -16,39 +19,11 @@ class NotificationScreen extends StatefulWidget {
 }
 
 class _NotificationScreenState extends State<NotificationScreen> {
-  // Dummy static notifications
-  final List<Map<String, String>> todayNotifications = [
-    {
-      "title": "Booking Confirmed",
-      "message": "Your booking #123 has been confirmed.",
-      "imageUrl": "https://via.placeholder.com/150",
-      "formattedCreatedAt": "1 hour ago"
-    },
-    {
-      "title": "New Message",
-      "message": "You have a new message from support.",
-      "imageUrl": "https://via.placeholder.com/150",
-      "formattedCreatedAt": "3 hours ago"
-    },
-  ];
-
-  final List<Map<String, String>> yesterdayNotifications = [
-    {
-      "title": "Reminder",
-      "message": "Your booking #456 expires tomorrow.",
-      "imageUrl": "https://via.placeholder.com/150",
-      "formattedCreatedAt": "Yesterday"
-    },
-  ];
-
-  final List<Map<String, String>> olderNotifications = [
-    {
-      "title": "Welcome",
-      "message": "Welcome to the platform!",
-      "imageUrl": "https://via.placeholder.com/150",
-      "formattedCreatedAt": "Last week"
-    },
-  ];
+  @override
+  void initState() {
+    super.initState();
+    context.read<ProfileBloc>().add(const ProfileEvent.fetchNotifications());
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -57,9 +32,9 @@ class _NotificationScreenState extends State<NotificationScreen> {
     return RefreshIndicator(
       backgroundColor: Colors.white,
       onRefresh: () async {
-        // Dummy refresh
-        await Future.delayed(const Duration(seconds: 1));
-        setState(() {}); // Rebuild UI
+        context
+            .read<ProfileBloc>()
+            .add(const ProfileEvent.fetchNotifications());
       },
       child: Scaffold(
         appBar: CustomAppBar(
@@ -71,25 +46,32 @@ class _NotificationScreenState extends State<NotificationScreen> {
           leading: SvgPicture.asset(Images.left),
           title: "Notification",
         ),
-        body: SingleChildScrollView(
-          physics: const ClampingScrollPhysics(),
-          child: Column(
-            children: [
-              if (todayNotifications.isNotEmpty) ...[
-                _buildSectionHeader('Today'),
-                ...todayNotifications.map(_buildNotificationItem).toList(),
-              ],
-              if (yesterdayNotifications.isNotEmpty) ...[
-                _buildSectionHeader('Yesterday'),
-                ...yesterdayNotifications.map(_buildNotificationItem).toList(),
-              ],
-              if (olderNotifications.isNotEmpty) ...[
-                _buildSectionHeader('Earlier Notifications'),
-                ...olderNotifications.map(_buildNotificationItem).toList(),
-              ],
-              const Gap(100),
-            ],
-          ),
+        body: BlocBuilder<ProfileBloc, ProfileState>(
+          builder: (context, state) {
+            if (state.notificationsLoading) {
+              return const Center(child: CupertinoActivityIndicator());
+            }
+            if (state.notificationsGrouped.isEmpty) {
+              return const Center(child: Text('No notifications'));
+            }
+
+            final sections = state.notificationsGrouped.entries.toList();
+            return SingleChildScrollView(
+              physics: const ClampingScrollPhysics(),
+              child: Column(
+                children: [
+                  for (final entry in sections) ...[
+                    _buildSectionHeader(entry.key),
+                    ...entry.value
+                        .whereType<AppNotification>()
+                        .map((n) => _buildNotificationItem(n))
+                        .toList(),
+                  ],
+                  const Gap(100),
+                ],
+              ),
+            );
+          },
         ),
       ),
     );
@@ -111,29 +93,29 @@ class _NotificationScreenState extends State<NotificationScreen> {
     );
   }
 
-  Widget _buildNotificationItem(Map<String, String> notification) {
+  Widget _buildNotificationItem(AppNotification notification) {
     return ListTile(
       contentPadding: EdgeInsets.symmetric(
         vertical: 7,
         horizontal: Dimensions.PADDING_SIZE_DEFAULT,
       ),
       title: Text(
-        notification['title'] ?? 'No Title',
+        notification.title,
         style: poppinsBold.copyWith(fontWeight: FontWeight.w500),
       ),
       subtitle: Text(
-        notification['message'] ?? 'No Message',
+        notification.message,
         style: poppinsRegular.copyWith(fontWeight: FontWeight.w400),
       ),
       trailing: Text(
-        notification['formattedCreatedAt'] ?? 'No Date',
+        notification.formattedCreatedAt,
         style: const TextStyle(fontSize: 12, color: Colors.grey),
       ),
-      leading: notification['imageUrl'] != null
+      leading: notification.imageUrl != null
           ? ClipRRect(
               borderRadius: BorderRadius.circular(8),
               child: Image.network(
-                notification['imageUrl']!,
+                notification.imageUrl!,
                 width: 50,
                 height: 50,
                 fit: BoxFit.cover,

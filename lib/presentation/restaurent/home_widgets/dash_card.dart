@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/colors.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/application/bloc/home_bloc/home_bloc_bloc.dart';
 
 class RestDashActive extends StatefulWidget {
   const RestDashActive({super.key});
@@ -12,13 +14,19 @@ class _RestDashActiveState extends State<RestDashActive> {
   bool isActive = true; // Initial state: Active
 
   void toggleSwitch() {
+    final newActive = !isActive;
     setState(() {
-      isActive = !isActive;
+      isActive = newActive;
     });
+    context
+        .read<HomeBlocBloc>()
+        .add(HomeBlocEvent.changeVendorStatus(newActive ? 1 : 0));
   }
 
   @override
   Widget build(BuildContext context) {
+    final bloc = context.watch<HomeBlocBloc>();
+    isActive = bloc.state.vendorActive;
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16),
       decoration: BoxDecoration(
@@ -66,7 +74,9 @@ class _RestDashActiveState extends State<RestDashActive> {
               ),
               const SizedBox(width: 16),
               GestureDetector(
-                onTap: toggleSwitch,
+                onTap: context.watch<HomeBlocBloc>().state.loading
+                    ? null
+                    : toggleSwitch,
                 child: Container(
                   width: 50,
                   height: 28,
@@ -83,7 +93,9 @@ class _RestDashActiveState extends State<RestDashActive> {
                       height: 24,
                       margin: const EdgeInsets.all(2),
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: context.watch<HomeBlocBloc>().state.loading
+                            ? Colors.white.withOpacity(0.6)
+                            : Colors.white,
                         shape: BoxShape.circle,
                         border: Border.all(color: Colors.grey),
                       ),

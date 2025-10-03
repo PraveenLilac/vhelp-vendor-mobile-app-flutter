@@ -1,9 +1,19 @@
 import 'dart:async';
 
 import 'package:bloc/bloc.dart';
+import 'package:dartz/dartz.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:meta/meta.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'dart:convert';
+
+import '../../../domain/core/di/injection.dart';
+import '../../../domain/core/failures/failures.dart';
+import '../../../domain/models/login_request_model.dart';
+import '../../../domain/models/user_model.dart';
+import '../../../domain/repositories/i_authentication_repository.dart';
+import '../../../domain/repositories/i_profile_repository.dart';
 
 part 'authentication_event.dart';
 part 'authentication_state.dart';
@@ -12,9 +22,15 @@ part 'authentication_bloc.freezed.dart';
 class AuthenticationBloc
     extends Bloc<AuthenticationEvent, AuthenticationState> {
   Timer? _resendOtpTimer;
+  final IAuthenticationRepository _authenticationRepository;
+  final IVendorRepository _vendorRepository = sl<IVendorRepository>();
 
-  AuthenticationBloc() : super(AuthenticationState.initial()) {
+  AuthenticationBloc(this._authenticationRepository)
+      : super(AuthenticationState.initial()) {
     on<Circle>(_loader);
+    on<EmailChanged>(_onEmailChanged);
+    on<PasswordChanged>(_onPasswordChanged);
+    on<EmailLoginPressed>(_onEmailLoginPressed);
     on<OtpChanged>(_onOtpChanged);
     on<ResendOtp>(_onResendOtp);
     on<_UpdateCountdown>(_onUpdateCountdown);
@@ -26,6 +42,68 @@ class AuthenticationBloc
     emit(state.copyWith(loading: true));
     await Future.delayed(Duration(seconds: 2));
     emit(state.copyWith(loading: false));
+  }
+
+  void _onEmailChanged(EmailChanged event, Emitter<AuthenticationState> emit) {
+    emit(state.copyWith(email: event.value));
+  }
+
+  void _onPasswordChanged(
+      PasswordChanged event, Emitter<AuthenticationState> emit) {
+    emit(state.copyWith(password: event.value));
+  }
+
+  Future<void> _onEmailLoginPressed(
+    EmailLoginPressed event,
+    Emitter<AuthenticationState> emit,
+  ) async {
+    emit(state.copyWith(
+        loading: true, autovalidateMode: AutovalidateMode.always));
+
+    if (state.email.isEmpty || state.password.isEmpty) {
+      emit(state.copyWith(loading: false));
+      return;
+    }
+
+    final loginRequest = LoginRequestModel(
+      email: state.email,
+      password: state.password,
+      userType: 'vendor',
+    );
+
+    final result = await _authenticationRepository.emailLogin(loginRequest);
+
+    emit(state.copyWith(
+      loading: false,
+      loginResult: some(result),
+    ));
+
+    result.fold(
+      (failure) {
+        // Handle login failure
+        emit(state.copyWith(loginResult: none()));
+      },
+      (loginResponse) async {
+        // Handle successful login
+        final prefs = sl<SharedPreferences>();
+        await prefs.setString('token', loginResponse.data.token);
+        await prefs.setInt('vendor_id', loginResponse.data.id);
+        await prefs.setString('user_id', loginResponse.data.id.toString());
+        await prefs.setString('user_email', loginResponse.data.email);
+        await prefs.setString('user_name', loginResponse.data.name ?? '');
+        await prefs.setString('user_mobile', loginResponse.data.mobile);
+        await prefs.setString('user_type', loginResponse.data.type ?? 'vendor');
+
+        // Fetch and store logged vendor details immediately after login
+        final vendorRes = await _vendorRepository.getLoggedVendorDetails();
+        vendorRes.fold((l) {}, (r) async {
+          await prefs.setString(
+              'logged_vendor_details', jsonEncode(r.data?.toJson()));
+        });
+
+        emit(state.copyWith(loginResult: none()));
+      },
+    );
   }
 
   void _onOtpChanged(OtpChanged event, Emitter<AuthenticationState> emit) {
