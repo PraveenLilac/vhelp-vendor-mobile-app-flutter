@@ -10,7 +10,11 @@ class AuthenticationState with _$AuthenticationState {
     required int countdownSeconds,
     required String email,
     required String password,
+    required String phone,
     required Option<Either<MainFailure, LoginResponseModel>> loginResult,
+    required bool otpRequested,
+    String? errorMessage,
+    List<Map<String, dynamic>>? services,
   }) = _AuthenticationState;
   factory AuthenticationState.initial() => AuthenticationState(
         loading: false,
@@ -21,5 +25,9 @@ class AuthenticationState with _$AuthenticationState {
         email: '',
         password: '',
         loginResult: none(),
+        otpRequested: false,
+        errorMessage: null,
+        services: null,
+        phone: '',
       );
 }

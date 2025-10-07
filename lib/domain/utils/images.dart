@@ -7,7 +7,7 @@ class Images {
   static String homeout = '${assets_icons_url}homnavout.svg';
   static String catfill = '${assets_icons_url}catnavfill.svg';
   static String catout = '${assets_icons_url}catnavout.svg';
-   static  String userred = '${assets_icons_url}reduser.svg';
+  static String userred = '${assets_icons_url}reduser.svg';
   static String notfill = '${assets_icons_url}notnavfill.svg';
   static String notout = '${assets_icons_url}notnavout.svg';
   static String profill = '${assets_icons_url}pronavfill.svg';
@@ -36,11 +36,13 @@ class Images {
   static String terms = '${assets_icons_url}terms.svg';
   static String stars = '${assets_icons_url}stars.svg';
   static String drawer6 = '${assets_icons_url}drawer6.svg';
-  static  String starout = '${assets_icons_url}starout.svg';
-  static  String starfill = '${assets_icons_url}starfill.svg';
-  static  String starfade = '${assets_icons_url}starfade.svg';
-  static  String cam = '${assets_icons_url}cam.svg';
-    static  String tick = '${assets_icons_url}vector.svg';
-    static  String smartphone = '${assets_icons_url}smartphone.svg';
-    static  String upload = '${assets_icons_url}upload.svg';
+  static String starout = '${assets_icons_url}starout.svg';
+  static String starfill = '${assets_icons_url}starfill.svg';
+  static String starfade = '${assets_icons_url}starfade.svg';
+  static String cam = '${assets_icons_url}cam.svg';
+  static String tick = '${assets_icons_url}vector.svg';
+  static String smartphone = '${assets_icons_url}smartphone.svg';
+  static String upload = '${assets_icons_url}upload.svg';
+  static String register = '${assets_images_url}register.png';
+  static String photo = '${assets_icons_url}photo.svg';
 }

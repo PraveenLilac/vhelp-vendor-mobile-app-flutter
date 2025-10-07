@@ -5,7 +5,9 @@ import 'package:flutter_dropdown_alert/model/data_alert.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/application/core/theme/text_styles.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/application/core/utils/extentions.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/colors.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/presentation/authentication/register/register_screen.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/bottom_navbar/bottom_nav_bar.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/presentation/snackbar/custom_snackbar.dart';
 import '../../../application/bloc/authentication/authentication_bloc.dart';
 import '../../../application/core/route/app_route.dart';
 import '../../../application/core/theme/colors.dart';
@@ -61,11 +63,8 @@ class _LoginScreenState extends State<LoginScreen> {
                 );
               },
               (loginResponse) {
-                CustomAlertDialog.showCustomDialog(
-                  title: 'Success',
-                  subtitle: loginResponse.errormessage,
-                  typeAlert: TypeAlert.success,
-                );
+                showCustomSnackBar(
+                    text: "Sucess", context: context, isError: false);
                 // Navigate to dashboard after successful login
                 CustomNavigator.navigate(MaidDashboardScreen());
               },
@@ -195,7 +194,10 @@ class _LoginScreenState extends State<LoginScreen> {
                             Spacer(),
                             Center(
                               child: GestureDetector(
-                                onTap: () async {},
+                                onTap: () async {
+                                  CustomNavigator.navigate(
+                                      const RegisterScreen());
+                                },
                                 child: Text(
                                   "Register Account",
                                   style: caption.copyWith(

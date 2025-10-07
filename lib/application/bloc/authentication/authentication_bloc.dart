@@ -34,6 +34,11 @@ class AuthenticationBloc
     on<OtpChanged>(_onOtpChanged);
     on<ResendOtp>(_onResendOtp);
     on<_UpdateCountdown>(_onUpdateCountdown);
+    on<GenerateOtp>(_onGenerateOtp);
+    on<VerifyOtp>(_onVerifyOtp);
+    on<ClearOtpRequested>(
+        (event, emit) => emit(state.copyWith(otpRequested: false)));
+    on<GetAllServiceRequested>(_onGetAllServiceRequested);
   }
   void _loader(
     AuthenticationEvent event,
@@ -42,6 +47,16 @@ class AuthenticationBloc
     emit(state.copyWith(loading: true));
     await Future.delayed(Duration(seconds: 2));
     emit(state.copyWith(loading: false));
+  }
+
+  Future<void> _onGetAllServiceRequested(
+      GetAllServiceRequested event, Emitter<AuthenticationState> emit) async {
+    emit(state.copyWith(loading: true));
+    final res = await _authenticationRepository.getAllService();
+    res.fold(
+      (l) => emit(state.copyWith(loading: false, errorMessage: l.errorMsg)),
+      (list) => emit(state.copyWith(loading: false, services: list)),
+    );
   }
 
   void _onEmailChanged(EmailChanged event, Emitter<AuthenticationState> emit) {
@@ -127,6 +142,51 @@ class AuthenticationBloc
   void _onUpdateCountdown(
       _UpdateCountdown event, Emitter<AuthenticationState> emit) {
     emit(state.copyWith(countdownSeconds: event.value));
+  }
+
+  Future<void> _onGenerateOtp(
+      GenerateOtp event, Emitter<AuthenticationState> emit) async {
+    emit(state.copyWith(loading: true));
+    final res = await _authenticationRepository.generateUserOtp(
+        mobileNumber: event.mobile, userType: 'vendor');
+    res.fold(
+      (l) => emit(state.copyWith(
+          loading: false, otpRequested: false, errorMessage: l.errorMsg)),
+      (r) => emit(state.copyWith(
+          phone: event.mobile,
+          loading: false,
+          otpRequested: true,
+          errorMessage: null)),
+    );
+  }
+
+  Future<void> _onVerifyOtp(
+      VerifyOtp event, Emitter<AuthenticationState> emit) async {
+    emit(state.copyWith(loading: true));
+    final res = await _authenticationRepository.verifyUserOtp(
+        mobileNumber: event.mobile, otp: event.otp);
+    emit(state.copyWith(loading: false, loginResult: some(res)));
+    res.fold(
+      (failure) => emit(state.copyWith(loginResult: none())),
+      (loginResponse) async {
+        final prefs = sl<SharedPreferences>();
+        await prefs.setString('token', loginResponse.data.token);
+        await prefs.setInt('vendor_id', loginResponse.data.id);
+        await prefs.setString('user_id', loginResponse.data.id.toString());
+        await prefs.setString('user_email', loginResponse.data.email ?? '');
+        await prefs.setString('user_name', loginResponse.data.name ?? '');
+        await prefs.setString('user_mobile', loginResponse.data.mobile);
+        await prefs.setString('user_type', loginResponse.data.type ?? 'vendor');
+
+        final vendorRes = await _vendorRepository.getLoggedVendorDetails();
+        vendorRes.fold((l) {}, (r) async {
+          await prefs.setString(
+              'logged_vendor_details', jsonEncode(r.data?.toJson()));
+        });
+
+        emit(state.copyWith(loginResult: none()));
+      },
+    );
   }
 
   @override

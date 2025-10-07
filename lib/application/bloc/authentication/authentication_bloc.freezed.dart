@@ -25,6 +25,10 @@ mixin _$AuthenticationEvent {
     required TResult Function(String value) otpChanged,
     required TResult Function() resendOtp,
     required TResult Function(int value) updateCountdown,
+    required TResult Function(String mobile) generateOtp,
+    required TResult Function(String mobile, String otp) verifyOtp,
+    required TResult Function() clearOtpRequested,
+    required TResult Function() getAllServiceRequested,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -36,6 +40,10 @@ mixin _$AuthenticationEvent {
     TResult? Function(String value)? otpChanged,
     TResult? Function()? resendOtp,
     TResult? Function(int value)? updateCountdown,
+    TResult? Function(String mobile)? generateOtp,
+    TResult? Function(String mobile, String otp)? verifyOtp,
+    TResult? Function()? clearOtpRequested,
+    TResult? Function()? getAllServiceRequested,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -47,6 +55,10 @@ mixin _$AuthenticationEvent {
     TResult Function(String value)? otpChanged,
     TResult Function()? resendOtp,
     TResult Function(int value)? updateCountdown,
+    TResult Function(String mobile)? generateOtp,
+    TResult Function(String mobile, String otp)? verifyOtp,
+    TResult Function()? clearOtpRequested,
+    TResult Function()? getAllServiceRequested,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -59,6 +71,11 @@ mixin _$AuthenticationEvent {
     required TResult Function(OtpChanged value) otpChanged,
     required TResult Function(ResendOtp value) resendOtp,
     required TResult Function(_UpdateCountdown value) updateCountdown,
+    required TResult Function(GenerateOtp value) generateOtp,
+    required TResult Function(VerifyOtp value) verifyOtp,
+    required TResult Function(ClearOtpRequested value) clearOtpRequested,
+    required TResult Function(GetAllServiceRequested value)
+        getAllServiceRequested,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -70,6 +87,10 @@ mixin _$AuthenticationEvent {
     TResult? Function(OtpChanged value)? otpChanged,
     TResult? Function(ResendOtp value)? resendOtp,
     TResult? Function(_UpdateCountdown value)? updateCountdown,
+    TResult? Function(GenerateOtp value)? generateOtp,
+    TResult? Function(VerifyOtp value)? verifyOtp,
+    TResult? Function(ClearOtpRequested value)? clearOtpRequested,
+    TResult? Function(GetAllServiceRequested value)? getAllServiceRequested,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -81,6 +102,10 @@ mixin _$AuthenticationEvent {
     TResult Function(OtpChanged value)? otpChanged,
     TResult Function(ResendOtp value)? resendOtp,
     TResult Function(_UpdateCountdown value)? updateCountdown,
+    TResult Function(GenerateOtp value)? generateOtp,
+    TResult Function(VerifyOtp value)? verifyOtp,
+    TResult Function(ClearOtpRequested value)? clearOtpRequested,
+    TResult Function(GetAllServiceRequested value)? getAllServiceRequested,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -182,6 +207,10 @@ class _$EmailChangedImpl implements EmailChanged {
     required TResult Function(String value) otpChanged,
     required TResult Function() resendOtp,
     required TResult Function(int value) updateCountdown,
+    required TResult Function(String mobile) generateOtp,
+    required TResult Function(String mobile, String otp) verifyOtp,
+    required TResult Function() clearOtpRequested,
+    required TResult Function() getAllServiceRequested,
   }) {
     return emailChanged(value);
   }
@@ -196,6 +225,10 @@ class _$EmailChangedImpl implements EmailChanged {
     TResult? Function(String value)? otpChanged,
     TResult? Function()? resendOtp,
     TResult? Function(int value)? updateCountdown,
+    TResult? Function(String mobile)? generateOtp,
+    TResult? Function(String mobile, String otp)? verifyOtp,
+    TResult? Function()? clearOtpRequested,
+    TResult? Function()? getAllServiceRequested,
   }) {
     return emailChanged?.call(value);
   }
@@ -210,6 +243,10 @@ class _$EmailChangedImpl implements EmailChanged {
     TResult Function(String value)? otpChanged,
     TResult Function()? resendOtp,
     TResult Function(int value)? updateCountdown,
+    TResult Function(String mobile)? generateOtp,
+    TResult Function(String mobile, String otp)? verifyOtp,
+    TResult Function()? clearOtpRequested,
+    TResult Function()? getAllServiceRequested,
     required TResult orElse(),
   }) {
     if (emailChanged != null) {
@@ -228,6 +265,11 @@ class _$EmailChangedImpl implements EmailChanged {
     required TResult Function(OtpChanged value) otpChanged,
     required TResult Function(ResendOtp value) resendOtp,
     required TResult Function(_UpdateCountdown value) updateCountdown,
+    required TResult Function(GenerateOtp value) generateOtp,
+    required TResult Function(VerifyOtp value) verifyOtp,
+    required TResult Function(ClearOtpRequested value) clearOtpRequested,
+    required TResult Function(GetAllServiceRequested value)
+        getAllServiceRequested,
   }) {
     return emailChanged(this);
   }
@@ -242,6 +284,10 @@ class _$EmailChangedImpl implements EmailChanged {
     TResult? Function(OtpChanged value)? otpChanged,
     TResult? Function(ResendOtp value)? resendOtp,
     TResult? Function(_UpdateCountdown value)? updateCountdown,
+    TResult? Function(GenerateOtp value)? generateOtp,
+    TResult? Function(VerifyOtp value)? verifyOtp,
+    TResult? Function(ClearOtpRequested value)? clearOtpRequested,
+    TResult? Function(GetAllServiceRequested value)? getAllServiceRequested,
   }) {
     return emailChanged?.call(this);
   }
@@ -256,6 +302,10 @@ class _$EmailChangedImpl implements EmailChanged {
     TResult Function(OtpChanged value)? otpChanged,
     TResult Function(ResendOtp value)? resendOtp,
     TResult Function(_UpdateCountdown value)? updateCountdown,
+    TResult Function(GenerateOtp value)? generateOtp,
+    TResult Function(VerifyOtp value)? verifyOtp,
+    TResult Function(ClearOtpRequested value)? clearOtpRequested,
+    TResult Function(GetAllServiceRequested value)? getAllServiceRequested,
     required TResult orElse(),
   }) {
     if (emailChanged != null) {
@@ -353,6 +403,10 @@ class _$PasswordChangedImpl implements PasswordChanged {
     required TResult Function(String value) otpChanged,
     required TResult Function() resendOtp,
     required TResult Function(int value) updateCountdown,
+    required TResult Function(String mobile) generateOtp,
+    required TResult Function(String mobile, String otp) verifyOtp,
+    required TResult Function() clearOtpRequested,
+    required TResult Function() getAllServiceRequested,
   }) {
     return passwordChanged(value);
   }
@@ -367,6 +421,10 @@ class _$PasswordChangedImpl implements PasswordChanged {
     TResult? Function(String value)? otpChanged,
     TResult? Function()? resendOtp,
     TResult? Function(int value)? updateCountdown,
+    TResult? Function(String mobile)? generateOtp,
+    TResult? Function(String mobile, String otp)? verifyOtp,
+    TResult? Function()? clearOtpRequested,
+    TResult? Function()? getAllServiceRequested,
   }) {
     return passwordChanged?.call(value);
   }
@@ -381,6 +439,10 @@ class _$PasswordChangedImpl implements PasswordChanged {
     TResult Function(String value)? otpChanged,
     TResult Function()? resendOtp,
     TResult Function(int value)? updateCountdown,
+    TResult Function(String mobile)? generateOtp,
+    TResult Function(String mobile, String otp)? verifyOtp,
+    TResult Function()? clearOtpRequested,
+    TResult Function()? getAllServiceRequested,
     required TResult orElse(),
   }) {
     if (passwordChanged != null) {
@@ -399,6 +461,11 @@ class _$PasswordChangedImpl implements PasswordChanged {
     required TResult Function(OtpChanged value) otpChanged,
     required TResult Function(ResendOtp value) resendOtp,
     required TResult Function(_UpdateCountdown value) updateCountdown,
+    required TResult Function(GenerateOtp value) generateOtp,
+    required TResult Function(VerifyOtp value) verifyOtp,
+    required TResult Function(ClearOtpRequested value) clearOtpRequested,
+    required TResult Function(GetAllServiceRequested value)
+        getAllServiceRequested,
   }) {
     return passwordChanged(this);
   }
@@ -413,6 +480,10 @@ class _$PasswordChangedImpl implements PasswordChanged {
     TResult? Function(OtpChanged value)? otpChanged,
     TResult? Function(ResendOtp value)? resendOtp,
     TResult? Function(_UpdateCountdown value)? updateCountdown,
+    TResult? Function(GenerateOtp value)? generateOtp,
+    TResult? Function(VerifyOtp value)? verifyOtp,
+    TResult? Function(ClearOtpRequested value)? clearOtpRequested,
+    TResult? Function(GetAllServiceRequested value)? getAllServiceRequested,
   }) {
     return passwordChanged?.call(this);
   }
@@ -427,6 +498,10 @@ class _$PasswordChangedImpl implements PasswordChanged {
     TResult Function(OtpChanged value)? otpChanged,
     TResult Function(ResendOtp value)? resendOtp,
     TResult Function(_UpdateCountdown value)? updateCountdown,
+    TResult Function(GenerateOtp value)? generateOtp,
+    TResult Function(VerifyOtp value)? verifyOtp,
+    TResult Function(ClearOtpRequested value)? clearOtpRequested,
+    TResult Function(GetAllServiceRequested value)? getAllServiceRequested,
     required TResult orElse(),
   }) {
     if (passwordChanged != null) {
@@ -496,6 +571,10 @@ class _$EmailLoginPressedImpl implements EmailLoginPressed {
     required TResult Function(String value) otpChanged,
     required TResult Function() resendOtp,
     required TResult Function(int value) updateCountdown,
+    required TResult Function(String mobile) generateOtp,
+    required TResult Function(String mobile, String otp) verifyOtp,
+    required TResult Function() clearOtpRequested,
+    required TResult Function() getAllServiceRequested,
   }) {
     return emailLoginPressed();
   }
@@ -510,6 +589,10 @@ class _$EmailLoginPressedImpl implements EmailLoginPressed {
     TResult? Function(String value)? otpChanged,
     TResult? Function()? resendOtp,
     TResult? Function(int value)? updateCountdown,
+    TResult? Function(String mobile)? generateOtp,
+    TResult? Function(String mobile, String otp)? verifyOtp,
+    TResult? Function()? clearOtpRequested,
+    TResult? Function()? getAllServiceRequested,
   }) {
     return emailLoginPressed?.call();
   }
@@ -524,6 +607,10 @@ class _$EmailLoginPressedImpl implements EmailLoginPressed {
     TResult Function(String value)? otpChanged,
     TResult Function()? resendOtp,
     TResult Function(int value)? updateCountdown,
+    TResult Function(String mobile)? generateOtp,
+    TResult Function(String mobile, String otp)? verifyOtp,
+    TResult Function()? clearOtpRequested,
+    TResult Function()? getAllServiceRequested,
     required TResult orElse(),
   }) {
     if (emailLoginPressed != null) {
@@ -542,6 +629,11 @@ class _$EmailLoginPressedImpl implements EmailLoginPressed {
     required TResult Function(OtpChanged value) otpChanged,
     required TResult Function(ResendOtp value) resendOtp,
     required TResult Function(_UpdateCountdown value) updateCountdown,
+    required TResult Function(GenerateOtp value) generateOtp,
+    required TResult Function(VerifyOtp value) verifyOtp,
+    required TResult Function(ClearOtpRequested value) clearOtpRequested,
+    required TResult Function(GetAllServiceRequested value)
+        getAllServiceRequested,
   }) {
     return emailLoginPressed(this);
   }
@@ -556,6 +648,10 @@ class _$EmailLoginPressedImpl implements EmailLoginPressed {
     TResult? Function(OtpChanged value)? otpChanged,
     TResult? Function(ResendOtp value)? resendOtp,
     TResult? Function(_UpdateCountdown value)? updateCountdown,
+    TResult? Function(GenerateOtp value)? generateOtp,
+    TResult? Function(VerifyOtp value)? verifyOtp,
+    TResult? Function(ClearOtpRequested value)? clearOtpRequested,
+    TResult? Function(GetAllServiceRequested value)? getAllServiceRequested,
   }) {
     return emailLoginPressed?.call(this);
   }
@@ -570,6 +666,10 @@ class _$EmailLoginPressedImpl implements EmailLoginPressed {
     TResult Function(OtpChanged value)? otpChanged,
     TResult Function(ResendOtp value)? resendOtp,
     TResult Function(_UpdateCountdown value)? updateCountdown,
+    TResult Function(GenerateOtp value)? generateOtp,
+    TResult Function(VerifyOtp value)? verifyOtp,
+    TResult Function(ClearOtpRequested value)? clearOtpRequested,
+    TResult Function(GetAllServiceRequested value)? getAllServiceRequested,
     required TResult orElse(),
   }) {
     if (emailLoginPressed != null) {
@@ -631,6 +731,10 @@ class _$CircleImpl implements Circle {
     required TResult Function(String value) otpChanged,
     required TResult Function() resendOtp,
     required TResult Function(int value) updateCountdown,
+    required TResult Function(String mobile) generateOtp,
+    required TResult Function(String mobile, String otp) verifyOtp,
+    required TResult Function() clearOtpRequested,
+    required TResult Function() getAllServiceRequested,
   }) {
     return loader();
   }
@@ -645,6 +749,10 @@ class _$CircleImpl implements Circle {
     TResult? Function(String value)? otpChanged,
     TResult? Function()? resendOtp,
     TResult? Function(int value)? updateCountdown,
+    TResult? Function(String mobile)? generateOtp,
+    TResult? Function(String mobile, String otp)? verifyOtp,
+    TResult? Function()? clearOtpRequested,
+    TResult? Function()? getAllServiceRequested,
   }) {
     return loader?.call();
   }
@@ -659,6 +767,10 @@ class _$CircleImpl implements Circle {
     TResult Function(String value)? otpChanged,
     TResult Function()? resendOtp,
     TResult Function(int value)? updateCountdown,
+    TResult Function(String mobile)? generateOtp,
+    TResult Function(String mobile, String otp)? verifyOtp,
+    TResult Function()? clearOtpRequested,
+    TResult Function()? getAllServiceRequested,
     required TResult orElse(),
   }) {
     if (loader != null) {
@@ -677,6 +789,11 @@ class _$CircleImpl implements Circle {
     required TResult Function(OtpChanged value) otpChanged,
     required TResult Function(ResendOtp value) resendOtp,
     required TResult Function(_UpdateCountdown value) updateCountdown,
+    required TResult Function(GenerateOtp value) generateOtp,
+    required TResult Function(VerifyOtp value) verifyOtp,
+    required TResult Function(ClearOtpRequested value) clearOtpRequested,
+    required TResult Function(GetAllServiceRequested value)
+        getAllServiceRequested,
   }) {
     return loader(this);
   }
@@ -691,6 +808,10 @@ class _$CircleImpl implements Circle {
     TResult? Function(OtpChanged value)? otpChanged,
     TResult? Function(ResendOtp value)? resendOtp,
     TResult? Function(_UpdateCountdown value)? updateCountdown,
+    TResult? Function(GenerateOtp value)? generateOtp,
+    TResult? Function(VerifyOtp value)? verifyOtp,
+    TResult? Function(ClearOtpRequested value)? clearOtpRequested,
+    TResult? Function(GetAllServiceRequested value)? getAllServiceRequested,
   }) {
     return loader?.call(this);
   }
@@ -705,6 +826,10 @@ class _$CircleImpl implements Circle {
     TResult Function(OtpChanged value)? otpChanged,
     TResult Function(ResendOtp value)? resendOtp,
     TResult Function(_UpdateCountdown value)? updateCountdown,
+    TResult Function(GenerateOtp value)? generateOtp,
+    TResult Function(VerifyOtp value)? verifyOtp,
+    TResult Function(ClearOtpRequested value)? clearOtpRequested,
+    TResult Function(GetAllServiceRequested value)? getAllServiceRequested,
     required TResult orElse(),
   }) {
     if (loader != null) {
@@ -793,6 +918,10 @@ class _$OtpChangedImpl implements OtpChanged {
     required TResult Function(String value) otpChanged,
     required TResult Function() resendOtp,
     required TResult Function(int value) updateCountdown,
+    required TResult Function(String mobile) generateOtp,
+    required TResult Function(String mobile, String otp) verifyOtp,
+    required TResult Function() clearOtpRequested,
+    required TResult Function() getAllServiceRequested,
   }) {
     return otpChanged(value);
   }
@@ -807,6 +936,10 @@ class _$OtpChangedImpl implements OtpChanged {
     TResult? Function(String value)? otpChanged,
     TResult? Function()? resendOtp,
     TResult? Function(int value)? updateCountdown,
+    TResult? Function(String mobile)? generateOtp,
+    TResult? Function(String mobile, String otp)? verifyOtp,
+    TResult? Function()? clearOtpRequested,
+    TResult? Function()? getAllServiceRequested,
   }) {
     return otpChanged?.call(value);
   }
@@ -821,6 +954,10 @@ class _$OtpChangedImpl implements OtpChanged {
     TResult Function(String value)? otpChanged,
     TResult Function()? resendOtp,
     TResult Function(int value)? updateCountdown,
+    TResult Function(String mobile)? generateOtp,
+    TResult Function(String mobile, String otp)? verifyOtp,
+    TResult Function()? clearOtpRequested,
+    TResult Function()? getAllServiceRequested,
     required TResult orElse(),
   }) {
     if (otpChanged != null) {
@@ -839,6 +976,11 @@ class _$OtpChangedImpl implements OtpChanged {
     required TResult Function(OtpChanged value) otpChanged,
     required TResult Function(ResendOtp value) resendOtp,
     required TResult Function(_UpdateCountdown value) updateCountdown,
+    required TResult Function(GenerateOtp value) generateOtp,
+    required TResult Function(VerifyOtp value) verifyOtp,
+    required TResult Function(ClearOtpRequested value) clearOtpRequested,
+    required TResult Function(GetAllServiceRequested value)
+        getAllServiceRequested,
   }) {
     return otpChanged(this);
   }
@@ -853,6 +995,10 @@ class _$OtpChangedImpl implements OtpChanged {
     TResult? Function(OtpChanged value)? otpChanged,
     TResult? Function(ResendOtp value)? resendOtp,
     TResult? Function(_UpdateCountdown value)? updateCountdown,
+    TResult? Function(GenerateOtp value)? generateOtp,
+    TResult? Function(VerifyOtp value)? verifyOtp,
+    TResult? Function(ClearOtpRequested value)? clearOtpRequested,
+    TResult? Function(GetAllServiceRequested value)? getAllServiceRequested,
   }) {
     return otpChanged?.call(this);
   }
@@ -867,6 +1013,10 @@ class _$OtpChangedImpl implements OtpChanged {
     TResult Function(OtpChanged value)? otpChanged,
     TResult Function(ResendOtp value)? resendOtp,
     TResult Function(_UpdateCountdown value)? updateCountdown,
+    TResult Function(GenerateOtp value)? generateOtp,
+    TResult Function(VerifyOtp value)? verifyOtp,
+    TResult Function(ClearOtpRequested value)? clearOtpRequested,
+    TResult Function(GetAllServiceRequested value)? getAllServiceRequested,
     required TResult orElse(),
   }) {
     if (otpChanged != null) {
@@ -936,6 +1086,10 @@ class _$ResendOtpImpl implements ResendOtp {
     required TResult Function(String value) otpChanged,
     required TResult Function() resendOtp,
     required TResult Function(int value) updateCountdown,
+    required TResult Function(String mobile) generateOtp,
+    required TResult Function(String mobile, String otp) verifyOtp,
+    required TResult Function() clearOtpRequested,
+    required TResult Function() getAllServiceRequested,
   }) {
     return resendOtp();
   }
@@ -950,6 +1104,10 @@ class _$ResendOtpImpl implements ResendOtp {
     TResult? Function(String value)? otpChanged,
     TResult? Function()? resendOtp,
     TResult? Function(int value)? updateCountdown,
+    TResult? Function(String mobile)? generateOtp,
+    TResult? Function(String mobile, String otp)? verifyOtp,
+    TResult? Function()? clearOtpRequested,
+    TResult? Function()? getAllServiceRequested,
   }) {
     return resendOtp?.call();
   }
@@ -964,6 +1122,10 @@ class _$ResendOtpImpl implements ResendOtp {
     TResult Function(String value)? otpChanged,
     TResult Function()? resendOtp,
     TResult Function(int value)? updateCountdown,
+    TResult Function(String mobile)? generateOtp,
+    TResult Function(String mobile, String otp)? verifyOtp,
+    TResult Function()? clearOtpRequested,
+    TResult Function()? getAllServiceRequested,
     required TResult orElse(),
   }) {
     if (resendOtp != null) {
@@ -982,6 +1144,11 @@ class _$ResendOtpImpl implements ResendOtp {
     required TResult Function(OtpChanged value) otpChanged,
     required TResult Function(ResendOtp value) resendOtp,
     required TResult Function(_UpdateCountdown value) updateCountdown,
+    required TResult Function(GenerateOtp value) generateOtp,
+    required TResult Function(VerifyOtp value) verifyOtp,
+    required TResult Function(ClearOtpRequested value) clearOtpRequested,
+    required TResult Function(GetAllServiceRequested value)
+        getAllServiceRequested,
   }) {
     return resendOtp(this);
   }
@@ -996,6 +1163,10 @@ class _$ResendOtpImpl implements ResendOtp {
     TResult? Function(OtpChanged value)? otpChanged,
     TResult? Function(ResendOtp value)? resendOtp,
     TResult? Function(_UpdateCountdown value)? updateCountdown,
+    TResult? Function(GenerateOtp value)? generateOtp,
+    TResult? Function(VerifyOtp value)? verifyOtp,
+    TResult? Function(ClearOtpRequested value)? clearOtpRequested,
+    TResult? Function(GetAllServiceRequested value)? getAllServiceRequested,
   }) {
     return resendOtp?.call(this);
   }
@@ -1010,6 +1181,10 @@ class _$ResendOtpImpl implements ResendOtp {
     TResult Function(OtpChanged value)? otpChanged,
     TResult Function(ResendOtp value)? resendOtp,
     TResult Function(_UpdateCountdown value)? updateCountdown,
+    TResult Function(GenerateOtp value)? generateOtp,
+    TResult Function(VerifyOtp value)? verifyOtp,
+    TResult Function(ClearOtpRequested value)? clearOtpRequested,
+    TResult Function(GetAllServiceRequested value)? getAllServiceRequested,
     required TResult orElse(),
   }) {
     if (resendOtp != null) {
@@ -1099,6 +1274,10 @@ class _$UpdateCountdownImpl implements _UpdateCountdown {
     required TResult Function(String value) otpChanged,
     required TResult Function() resendOtp,
     required TResult Function(int value) updateCountdown,
+    required TResult Function(String mobile) generateOtp,
+    required TResult Function(String mobile, String otp) verifyOtp,
+    required TResult Function() clearOtpRequested,
+    required TResult Function() getAllServiceRequested,
   }) {
     return updateCountdown(value);
   }
@@ -1113,6 +1292,10 @@ class _$UpdateCountdownImpl implements _UpdateCountdown {
     TResult? Function(String value)? otpChanged,
     TResult? Function()? resendOtp,
     TResult? Function(int value)? updateCountdown,
+    TResult? Function(String mobile)? generateOtp,
+    TResult? Function(String mobile, String otp)? verifyOtp,
+    TResult? Function()? clearOtpRequested,
+    TResult? Function()? getAllServiceRequested,
   }) {
     return updateCountdown?.call(value);
   }
@@ -1127,6 +1310,10 @@ class _$UpdateCountdownImpl implements _UpdateCountdown {
     TResult Function(String value)? otpChanged,
     TResult Function()? resendOtp,
     TResult Function(int value)? updateCountdown,
+    TResult Function(String mobile)? generateOtp,
+    TResult Function(String mobile, String otp)? verifyOtp,
+    TResult Function()? clearOtpRequested,
+    TResult Function()? getAllServiceRequested,
     required TResult orElse(),
   }) {
     if (updateCountdown != null) {
@@ -1145,6 +1332,11 @@ class _$UpdateCountdownImpl implements _UpdateCountdown {
     required TResult Function(OtpChanged value) otpChanged,
     required TResult Function(ResendOtp value) resendOtp,
     required TResult Function(_UpdateCountdown value) updateCountdown,
+    required TResult Function(GenerateOtp value) generateOtp,
+    required TResult Function(VerifyOtp value) verifyOtp,
+    required TResult Function(ClearOtpRequested value) clearOtpRequested,
+    required TResult Function(GetAllServiceRequested value)
+        getAllServiceRequested,
   }) {
     return updateCountdown(this);
   }
@@ -1159,6 +1351,10 @@ class _$UpdateCountdownImpl implements _UpdateCountdown {
     TResult? Function(OtpChanged value)? otpChanged,
     TResult? Function(ResendOtp value)? resendOtp,
     TResult? Function(_UpdateCountdown value)? updateCountdown,
+    TResult? Function(GenerateOtp value)? generateOtp,
+    TResult? Function(VerifyOtp value)? verifyOtp,
+    TResult? Function(ClearOtpRequested value)? clearOtpRequested,
+    TResult? Function(GetAllServiceRequested value)? getAllServiceRequested,
   }) {
     return updateCountdown?.call(this);
   }
@@ -1173,6 +1369,10 @@ class _$UpdateCountdownImpl implements _UpdateCountdown {
     TResult Function(OtpChanged value)? otpChanged,
     TResult Function(ResendOtp value)? resendOtp,
     TResult Function(_UpdateCountdown value)? updateCountdown,
+    TResult Function(GenerateOtp value)? generateOtp,
+    TResult Function(VerifyOtp value)? verifyOtp,
+    TResult Function(ClearOtpRequested value)? clearOtpRequested,
+    TResult Function(GetAllServiceRequested value)? getAllServiceRequested,
     required TResult orElse(),
   }) {
     if (updateCountdown != null) {
@@ -1195,6 +1395,731 @@ abstract class _UpdateCountdown implements AuthenticationEvent {
 }
 
 /// @nodoc
+abstract class _$$GenerateOtpImplCopyWith<$Res> {
+  factory _$$GenerateOtpImplCopyWith(
+          _$GenerateOtpImpl value, $Res Function(_$GenerateOtpImpl) then) =
+      __$$GenerateOtpImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({String mobile});
+}
+
+/// @nodoc
+class __$$GenerateOtpImplCopyWithImpl<$Res>
+    extends _$AuthenticationEventCopyWithImpl<$Res, _$GenerateOtpImpl>
+    implements _$$GenerateOtpImplCopyWith<$Res> {
+  __$$GenerateOtpImplCopyWithImpl(
+      _$GenerateOtpImpl _value, $Res Function(_$GenerateOtpImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of AuthenticationEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? mobile = null,
+  }) {
+    return _then(_$GenerateOtpImpl(
+      mobile: null == mobile
+          ? _value.mobile
+          : mobile // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$GenerateOtpImpl implements GenerateOtp {
+  const _$GenerateOtpImpl({required this.mobile});
+
+  @override
+  final String mobile;
+
+  @override
+  String toString() {
+    return 'AuthenticationEvent.generateOtp(mobile: $mobile)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$GenerateOtpImpl &&
+            (identical(other.mobile, mobile) || other.mobile == mobile));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, mobile);
+
+  /// Create a copy of AuthenticationEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$GenerateOtpImplCopyWith<_$GenerateOtpImpl> get copyWith =>
+      __$$GenerateOtpImplCopyWithImpl<_$GenerateOtpImpl>(this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(String value) emailChanged,
+    required TResult Function(String value) passwordChanged,
+    required TResult Function() emailLoginPressed,
+    required TResult Function() loader,
+    required TResult Function(String value) otpChanged,
+    required TResult Function() resendOtp,
+    required TResult Function(int value) updateCountdown,
+    required TResult Function(String mobile) generateOtp,
+    required TResult Function(String mobile, String otp) verifyOtp,
+    required TResult Function() clearOtpRequested,
+    required TResult Function() getAllServiceRequested,
+  }) {
+    return generateOtp(mobile);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(String value)? emailChanged,
+    TResult? Function(String value)? passwordChanged,
+    TResult? Function()? emailLoginPressed,
+    TResult? Function()? loader,
+    TResult? Function(String value)? otpChanged,
+    TResult? Function()? resendOtp,
+    TResult? Function(int value)? updateCountdown,
+    TResult? Function(String mobile)? generateOtp,
+    TResult? Function(String mobile, String otp)? verifyOtp,
+    TResult? Function()? clearOtpRequested,
+    TResult? Function()? getAllServiceRequested,
+  }) {
+    return generateOtp?.call(mobile);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(String value)? emailChanged,
+    TResult Function(String value)? passwordChanged,
+    TResult Function()? emailLoginPressed,
+    TResult Function()? loader,
+    TResult Function(String value)? otpChanged,
+    TResult Function()? resendOtp,
+    TResult Function(int value)? updateCountdown,
+    TResult Function(String mobile)? generateOtp,
+    TResult Function(String mobile, String otp)? verifyOtp,
+    TResult Function()? clearOtpRequested,
+    TResult Function()? getAllServiceRequested,
+    required TResult orElse(),
+  }) {
+    if (generateOtp != null) {
+      return generateOtp(mobile);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(EmailChanged value) emailChanged,
+    required TResult Function(PasswordChanged value) passwordChanged,
+    required TResult Function(EmailLoginPressed value) emailLoginPressed,
+    required TResult Function(Circle value) loader,
+    required TResult Function(OtpChanged value) otpChanged,
+    required TResult Function(ResendOtp value) resendOtp,
+    required TResult Function(_UpdateCountdown value) updateCountdown,
+    required TResult Function(GenerateOtp value) generateOtp,
+    required TResult Function(VerifyOtp value) verifyOtp,
+    required TResult Function(ClearOtpRequested value) clearOtpRequested,
+    required TResult Function(GetAllServiceRequested value)
+        getAllServiceRequested,
+  }) {
+    return generateOtp(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(EmailChanged value)? emailChanged,
+    TResult? Function(PasswordChanged value)? passwordChanged,
+    TResult? Function(EmailLoginPressed value)? emailLoginPressed,
+    TResult? Function(Circle value)? loader,
+    TResult? Function(OtpChanged value)? otpChanged,
+    TResult? Function(ResendOtp value)? resendOtp,
+    TResult? Function(_UpdateCountdown value)? updateCountdown,
+    TResult? Function(GenerateOtp value)? generateOtp,
+    TResult? Function(VerifyOtp value)? verifyOtp,
+    TResult? Function(ClearOtpRequested value)? clearOtpRequested,
+    TResult? Function(GetAllServiceRequested value)? getAllServiceRequested,
+  }) {
+    return generateOtp?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(EmailChanged value)? emailChanged,
+    TResult Function(PasswordChanged value)? passwordChanged,
+    TResult Function(EmailLoginPressed value)? emailLoginPressed,
+    TResult Function(Circle value)? loader,
+    TResult Function(OtpChanged value)? otpChanged,
+    TResult Function(ResendOtp value)? resendOtp,
+    TResult Function(_UpdateCountdown value)? updateCountdown,
+    TResult Function(GenerateOtp value)? generateOtp,
+    TResult Function(VerifyOtp value)? verifyOtp,
+    TResult Function(ClearOtpRequested value)? clearOtpRequested,
+    TResult Function(GetAllServiceRequested value)? getAllServiceRequested,
+    required TResult orElse(),
+  }) {
+    if (generateOtp != null) {
+      return generateOtp(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class GenerateOtp implements AuthenticationEvent {
+  const factory GenerateOtp({required final String mobile}) = _$GenerateOtpImpl;
+
+  String get mobile;
+
+  /// Create a copy of AuthenticationEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$GenerateOtpImplCopyWith<_$GenerateOtpImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$VerifyOtpImplCopyWith<$Res> {
+  factory _$$VerifyOtpImplCopyWith(
+          _$VerifyOtpImpl value, $Res Function(_$VerifyOtpImpl) then) =
+      __$$VerifyOtpImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({String mobile, String otp});
+}
+
+/// @nodoc
+class __$$VerifyOtpImplCopyWithImpl<$Res>
+    extends _$AuthenticationEventCopyWithImpl<$Res, _$VerifyOtpImpl>
+    implements _$$VerifyOtpImplCopyWith<$Res> {
+  __$$VerifyOtpImplCopyWithImpl(
+      _$VerifyOtpImpl _value, $Res Function(_$VerifyOtpImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of AuthenticationEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? mobile = null,
+    Object? otp = null,
+  }) {
+    return _then(_$VerifyOtpImpl(
+      mobile: null == mobile
+          ? _value.mobile
+          : mobile // ignore: cast_nullable_to_non_nullable
+              as String,
+      otp: null == otp
+          ? _value.otp
+          : otp // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$VerifyOtpImpl implements VerifyOtp {
+  const _$VerifyOtpImpl({required this.mobile, required this.otp});
+
+  @override
+  final String mobile;
+  @override
+  final String otp;
+
+  @override
+  String toString() {
+    return 'AuthenticationEvent.verifyOtp(mobile: $mobile, otp: $otp)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$VerifyOtpImpl &&
+            (identical(other.mobile, mobile) || other.mobile == mobile) &&
+            (identical(other.otp, otp) || other.otp == otp));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, mobile, otp);
+
+  /// Create a copy of AuthenticationEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$VerifyOtpImplCopyWith<_$VerifyOtpImpl> get copyWith =>
+      __$$VerifyOtpImplCopyWithImpl<_$VerifyOtpImpl>(this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(String value) emailChanged,
+    required TResult Function(String value) passwordChanged,
+    required TResult Function() emailLoginPressed,
+    required TResult Function() loader,
+    required TResult Function(String value) otpChanged,
+    required TResult Function() resendOtp,
+    required TResult Function(int value) updateCountdown,
+    required TResult Function(String mobile) generateOtp,
+    required TResult Function(String mobile, String otp) verifyOtp,
+    required TResult Function() clearOtpRequested,
+    required TResult Function() getAllServiceRequested,
+  }) {
+    return verifyOtp(mobile, otp);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(String value)? emailChanged,
+    TResult? Function(String value)? passwordChanged,
+    TResult? Function()? emailLoginPressed,
+    TResult? Function()? loader,
+    TResult? Function(String value)? otpChanged,
+    TResult? Function()? resendOtp,
+    TResult? Function(int value)? updateCountdown,
+    TResult? Function(String mobile)? generateOtp,
+    TResult? Function(String mobile, String otp)? verifyOtp,
+    TResult? Function()? clearOtpRequested,
+    TResult? Function()? getAllServiceRequested,
+  }) {
+    return verifyOtp?.call(mobile, otp);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(String value)? emailChanged,
+    TResult Function(String value)? passwordChanged,
+    TResult Function()? emailLoginPressed,
+    TResult Function()? loader,
+    TResult Function(String value)? otpChanged,
+    TResult Function()? resendOtp,
+    TResult Function(int value)? updateCountdown,
+    TResult Function(String mobile)? generateOtp,
+    TResult Function(String mobile, String otp)? verifyOtp,
+    TResult Function()? clearOtpRequested,
+    TResult Function()? getAllServiceRequested,
+    required TResult orElse(),
+  }) {
+    if (verifyOtp != null) {
+      return verifyOtp(mobile, otp);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(EmailChanged value) emailChanged,
+    required TResult Function(PasswordChanged value) passwordChanged,
+    required TResult Function(EmailLoginPressed value) emailLoginPressed,
+    required TResult Function(Circle value) loader,
+    required TResult Function(OtpChanged value) otpChanged,
+    required TResult Function(ResendOtp value) resendOtp,
+    required TResult Function(_UpdateCountdown value) updateCountdown,
+    required TResult Function(GenerateOtp value) generateOtp,
+    required TResult Function(VerifyOtp value) verifyOtp,
+    required TResult Function(ClearOtpRequested value) clearOtpRequested,
+    required TResult Function(GetAllServiceRequested value)
+        getAllServiceRequested,
+  }) {
+    return verifyOtp(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(EmailChanged value)? emailChanged,
+    TResult? Function(PasswordChanged value)? passwordChanged,
+    TResult? Function(EmailLoginPressed value)? emailLoginPressed,
+    TResult? Function(Circle value)? loader,
+    TResult? Function(OtpChanged value)? otpChanged,
+    TResult? Function(ResendOtp value)? resendOtp,
+    TResult? Function(_UpdateCountdown value)? updateCountdown,
+    TResult? Function(GenerateOtp value)? generateOtp,
+    TResult? Function(VerifyOtp value)? verifyOtp,
+    TResult? Function(ClearOtpRequested value)? clearOtpRequested,
+    TResult? Function(GetAllServiceRequested value)? getAllServiceRequested,
+  }) {
+    return verifyOtp?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(EmailChanged value)? emailChanged,
+    TResult Function(PasswordChanged value)? passwordChanged,
+    TResult Function(EmailLoginPressed value)? emailLoginPressed,
+    TResult Function(Circle value)? loader,
+    TResult Function(OtpChanged value)? otpChanged,
+    TResult Function(ResendOtp value)? resendOtp,
+    TResult Function(_UpdateCountdown value)? updateCountdown,
+    TResult Function(GenerateOtp value)? generateOtp,
+    TResult Function(VerifyOtp value)? verifyOtp,
+    TResult Function(ClearOtpRequested value)? clearOtpRequested,
+    TResult Function(GetAllServiceRequested value)? getAllServiceRequested,
+    required TResult orElse(),
+  }) {
+    if (verifyOtp != null) {
+      return verifyOtp(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class VerifyOtp implements AuthenticationEvent {
+  const factory VerifyOtp(
+      {required final String mobile,
+      required final String otp}) = _$VerifyOtpImpl;
+
+  String get mobile;
+  String get otp;
+
+  /// Create a copy of AuthenticationEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$VerifyOtpImplCopyWith<_$VerifyOtpImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$ClearOtpRequestedImplCopyWith<$Res> {
+  factory _$$ClearOtpRequestedImplCopyWith(_$ClearOtpRequestedImpl value,
+          $Res Function(_$ClearOtpRequestedImpl) then) =
+      __$$ClearOtpRequestedImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$ClearOtpRequestedImplCopyWithImpl<$Res>
+    extends _$AuthenticationEventCopyWithImpl<$Res, _$ClearOtpRequestedImpl>
+    implements _$$ClearOtpRequestedImplCopyWith<$Res> {
+  __$$ClearOtpRequestedImplCopyWithImpl(_$ClearOtpRequestedImpl _value,
+      $Res Function(_$ClearOtpRequestedImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of AuthenticationEvent
+  /// with the given fields replaced by the non-null parameter values.
+}
+
+/// @nodoc
+
+class _$ClearOtpRequestedImpl implements ClearOtpRequested {
+  const _$ClearOtpRequestedImpl();
+
+  @override
+  String toString() {
+    return 'AuthenticationEvent.clearOtpRequested()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType && other is _$ClearOtpRequestedImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(String value) emailChanged,
+    required TResult Function(String value) passwordChanged,
+    required TResult Function() emailLoginPressed,
+    required TResult Function() loader,
+    required TResult Function(String value) otpChanged,
+    required TResult Function() resendOtp,
+    required TResult Function(int value) updateCountdown,
+    required TResult Function(String mobile) generateOtp,
+    required TResult Function(String mobile, String otp) verifyOtp,
+    required TResult Function() clearOtpRequested,
+    required TResult Function() getAllServiceRequested,
+  }) {
+    return clearOtpRequested();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(String value)? emailChanged,
+    TResult? Function(String value)? passwordChanged,
+    TResult? Function()? emailLoginPressed,
+    TResult? Function()? loader,
+    TResult? Function(String value)? otpChanged,
+    TResult? Function()? resendOtp,
+    TResult? Function(int value)? updateCountdown,
+    TResult? Function(String mobile)? generateOtp,
+    TResult? Function(String mobile, String otp)? verifyOtp,
+    TResult? Function()? clearOtpRequested,
+    TResult? Function()? getAllServiceRequested,
+  }) {
+    return clearOtpRequested?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(String value)? emailChanged,
+    TResult Function(String value)? passwordChanged,
+    TResult Function()? emailLoginPressed,
+    TResult Function()? loader,
+    TResult Function(String value)? otpChanged,
+    TResult Function()? resendOtp,
+    TResult Function(int value)? updateCountdown,
+    TResult Function(String mobile)? generateOtp,
+    TResult Function(String mobile, String otp)? verifyOtp,
+    TResult Function()? clearOtpRequested,
+    TResult Function()? getAllServiceRequested,
+    required TResult orElse(),
+  }) {
+    if (clearOtpRequested != null) {
+      return clearOtpRequested();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(EmailChanged value) emailChanged,
+    required TResult Function(PasswordChanged value) passwordChanged,
+    required TResult Function(EmailLoginPressed value) emailLoginPressed,
+    required TResult Function(Circle value) loader,
+    required TResult Function(OtpChanged value) otpChanged,
+    required TResult Function(ResendOtp value) resendOtp,
+    required TResult Function(_UpdateCountdown value) updateCountdown,
+    required TResult Function(GenerateOtp value) generateOtp,
+    required TResult Function(VerifyOtp value) verifyOtp,
+    required TResult Function(ClearOtpRequested value) clearOtpRequested,
+    required TResult Function(GetAllServiceRequested value)
+        getAllServiceRequested,
+  }) {
+    return clearOtpRequested(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(EmailChanged value)? emailChanged,
+    TResult? Function(PasswordChanged value)? passwordChanged,
+    TResult? Function(EmailLoginPressed value)? emailLoginPressed,
+    TResult? Function(Circle value)? loader,
+    TResult? Function(OtpChanged value)? otpChanged,
+    TResult? Function(ResendOtp value)? resendOtp,
+    TResult? Function(_UpdateCountdown value)? updateCountdown,
+    TResult? Function(GenerateOtp value)? generateOtp,
+    TResult? Function(VerifyOtp value)? verifyOtp,
+    TResult? Function(ClearOtpRequested value)? clearOtpRequested,
+    TResult? Function(GetAllServiceRequested value)? getAllServiceRequested,
+  }) {
+    return clearOtpRequested?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(EmailChanged value)? emailChanged,
+    TResult Function(PasswordChanged value)? passwordChanged,
+    TResult Function(EmailLoginPressed value)? emailLoginPressed,
+    TResult Function(Circle value)? loader,
+    TResult Function(OtpChanged value)? otpChanged,
+    TResult Function(ResendOtp value)? resendOtp,
+    TResult Function(_UpdateCountdown value)? updateCountdown,
+    TResult Function(GenerateOtp value)? generateOtp,
+    TResult Function(VerifyOtp value)? verifyOtp,
+    TResult Function(ClearOtpRequested value)? clearOtpRequested,
+    TResult Function(GetAllServiceRequested value)? getAllServiceRequested,
+    required TResult orElse(),
+  }) {
+    if (clearOtpRequested != null) {
+      return clearOtpRequested(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class ClearOtpRequested implements AuthenticationEvent {
+  const factory ClearOtpRequested() = _$ClearOtpRequestedImpl;
+}
+
+/// @nodoc
+abstract class _$$GetAllServiceRequestedImplCopyWith<$Res> {
+  factory _$$GetAllServiceRequestedImplCopyWith(
+          _$GetAllServiceRequestedImpl value,
+          $Res Function(_$GetAllServiceRequestedImpl) then) =
+      __$$GetAllServiceRequestedImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$GetAllServiceRequestedImplCopyWithImpl<$Res>
+    extends _$AuthenticationEventCopyWithImpl<$Res,
+        _$GetAllServiceRequestedImpl>
+    implements _$$GetAllServiceRequestedImplCopyWith<$Res> {
+  __$$GetAllServiceRequestedImplCopyWithImpl(
+      _$GetAllServiceRequestedImpl _value,
+      $Res Function(_$GetAllServiceRequestedImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of AuthenticationEvent
+  /// with the given fields replaced by the non-null parameter values.
+}
+
+/// @nodoc
+
+class _$GetAllServiceRequestedImpl implements GetAllServiceRequested {
+  const _$GetAllServiceRequestedImpl();
+
+  @override
+  String toString() {
+    return 'AuthenticationEvent.getAllServiceRequested()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$GetAllServiceRequestedImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(String value) emailChanged,
+    required TResult Function(String value) passwordChanged,
+    required TResult Function() emailLoginPressed,
+    required TResult Function() loader,
+    required TResult Function(String value) otpChanged,
+    required TResult Function() resendOtp,
+    required TResult Function(int value) updateCountdown,
+    required TResult Function(String mobile) generateOtp,
+    required TResult Function(String mobile, String otp) verifyOtp,
+    required TResult Function() clearOtpRequested,
+    required TResult Function() getAllServiceRequested,
+  }) {
+    return getAllServiceRequested();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(String value)? emailChanged,
+    TResult? Function(String value)? passwordChanged,
+    TResult? Function()? emailLoginPressed,
+    TResult? Function()? loader,
+    TResult? Function(String value)? otpChanged,
+    TResult? Function()? resendOtp,
+    TResult? Function(int value)? updateCountdown,
+    TResult? Function(String mobile)? generateOtp,
+    TResult? Function(String mobile, String otp)? verifyOtp,
+    TResult? Function()? clearOtpRequested,
+    TResult? Function()? getAllServiceRequested,
+  }) {
+    return getAllServiceRequested?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(String value)? emailChanged,
+    TResult Function(String value)? passwordChanged,
+    TResult Function()? emailLoginPressed,
+    TResult Function()? loader,
+    TResult Function(String value)? otpChanged,
+    TResult Function()? resendOtp,
+    TResult Function(int value)? updateCountdown,
+    TResult Function(String mobile)? generateOtp,
+    TResult Function(String mobile, String otp)? verifyOtp,
+    TResult Function()? clearOtpRequested,
+    TResult Function()? getAllServiceRequested,
+    required TResult orElse(),
+  }) {
+    if (getAllServiceRequested != null) {
+      return getAllServiceRequested();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(EmailChanged value) emailChanged,
+    required TResult Function(PasswordChanged value) passwordChanged,
+    required TResult Function(EmailLoginPressed value) emailLoginPressed,
+    required TResult Function(Circle value) loader,
+    required TResult Function(OtpChanged value) otpChanged,
+    required TResult Function(ResendOtp value) resendOtp,
+    required TResult Function(_UpdateCountdown value) updateCountdown,
+    required TResult Function(GenerateOtp value) generateOtp,
+    required TResult Function(VerifyOtp value) verifyOtp,
+    required TResult Function(ClearOtpRequested value) clearOtpRequested,
+    required TResult Function(GetAllServiceRequested value)
+        getAllServiceRequested,
+  }) {
+    return getAllServiceRequested(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(EmailChanged value)? emailChanged,
+    TResult? Function(PasswordChanged value)? passwordChanged,
+    TResult? Function(EmailLoginPressed value)? emailLoginPressed,
+    TResult? Function(Circle value)? loader,
+    TResult? Function(OtpChanged value)? otpChanged,
+    TResult? Function(ResendOtp value)? resendOtp,
+    TResult? Function(_UpdateCountdown value)? updateCountdown,
+    TResult? Function(GenerateOtp value)? generateOtp,
+    TResult? Function(VerifyOtp value)? verifyOtp,
+    TResult? Function(ClearOtpRequested value)? clearOtpRequested,
+    TResult? Function(GetAllServiceRequested value)? getAllServiceRequested,
+  }) {
+    return getAllServiceRequested?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(EmailChanged value)? emailChanged,
+    TResult Function(PasswordChanged value)? passwordChanged,
+    TResult Function(EmailLoginPressed value)? emailLoginPressed,
+    TResult Function(Circle value)? loader,
+    TResult Function(OtpChanged value)? otpChanged,
+    TResult Function(ResendOtp value)? resendOtp,
+    TResult Function(_UpdateCountdown value)? updateCountdown,
+    TResult Function(GenerateOtp value)? generateOtp,
+    TResult Function(VerifyOtp value)? verifyOtp,
+    TResult Function(ClearOtpRequested value)? clearOtpRequested,
+    TResult Function(GetAllServiceRequested value)? getAllServiceRequested,
+    required TResult orElse(),
+  }) {
+    if (getAllServiceRequested != null) {
+      return getAllServiceRequested(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class GetAllServiceRequested implements AuthenticationEvent {
+  const factory GetAllServiceRequested() = _$GetAllServiceRequestedImpl;
+}
+
+/// @nodoc
 mixin _$AuthenticationState {
   bool get loading => throw _privateConstructorUsedError;
   AutovalidateMode get autovalidateMode => throw _privateConstructorUsedError;
@@ -1203,7 +2128,12 @@ mixin _$AuthenticationState {
   int get countdownSeconds => throw _privateConstructorUsedError;
   String get email => throw _privateConstructorUsedError;
   String get password => throw _privateConstructorUsedError;
+  String get phone => throw _privateConstructorUsedError;
   Option<Either<MainFailure, LoginResponseModel>> get loginResult =>
+      throw _privateConstructorUsedError;
+  bool get otpRequested => throw _privateConstructorUsedError;
+  String? get errorMessage => throw _privateConstructorUsedError;
+  List<Map<String, dynamic>>? get services =>
       throw _privateConstructorUsedError;
 
   /// Create a copy of AuthenticationState
@@ -1227,7 +2157,11 @@ abstract class $AuthenticationStateCopyWith<$Res> {
       int countdownSeconds,
       String email,
       String password,
-      Option<Either<MainFailure, LoginResponseModel>> loginResult});
+      String phone,
+      Option<Either<MainFailure, LoginResponseModel>> loginResult,
+      bool otpRequested,
+      String? errorMessage,
+      List<Map<String, dynamic>>? services});
 }
 
 /// @nodoc
@@ -1252,7 +2186,11 @@ class _$AuthenticationStateCopyWithImpl<$Res, $Val extends AuthenticationState>
     Object? countdownSeconds = null,
     Object? email = null,
     Object? password = null,
+    Object? phone = null,
     Object? loginResult = null,
+    Object? otpRequested = null,
+    Object? errorMessage = freezed,
+    Object? services = freezed,
   }) {
     return _then(_value.copyWith(
       loading: null == loading
@@ -1283,10 +2221,26 @@ class _$AuthenticationStateCopyWithImpl<$Res, $Val extends AuthenticationState>
           ? _value.password
           : password // ignore: cast_nullable_to_non_nullable
               as String,
+      phone: null == phone
+          ? _value.phone
+          : phone // ignore: cast_nullable_to_non_nullable
+              as String,
       loginResult: null == loginResult
           ? _value.loginResult
           : loginResult // ignore: cast_nullable_to_non_nullable
               as Option<Either<MainFailure, LoginResponseModel>>,
+      otpRequested: null == otpRequested
+          ? _value.otpRequested
+          : otpRequested // ignore: cast_nullable_to_non_nullable
+              as bool,
+      errorMessage: freezed == errorMessage
+          ? _value.errorMessage
+          : errorMessage // ignore: cast_nullable_to_non_nullable
+              as String?,
+      services: freezed == services
+          ? _value.services
+          : services // ignore: cast_nullable_to_non_nullable
+              as List<Map<String, dynamic>>?,
     ) as $Val);
   }
 }
@@ -1307,7 +2261,11 @@ abstract class _$$AuthenticationStateImplCopyWith<$Res>
       int countdownSeconds,
       String email,
       String password,
-      Option<Either<MainFailure, LoginResponseModel>> loginResult});
+      String phone,
+      Option<Either<MainFailure, LoginResponseModel>> loginResult,
+      bool otpRequested,
+      String? errorMessage,
+      List<Map<String, dynamic>>? services});
 }
 
 /// @nodoc
@@ -1330,7 +2288,11 @@ class __$$AuthenticationStateImplCopyWithImpl<$Res>
     Object? countdownSeconds = null,
     Object? email = null,
     Object? password = null,
+    Object? phone = null,
     Object? loginResult = null,
+    Object? otpRequested = null,
+    Object? errorMessage = freezed,
+    Object? services = freezed,
   }) {
     return _then(_$AuthenticationStateImpl(
       loading: null == loading
@@ -1361,10 +2323,26 @@ class __$$AuthenticationStateImplCopyWithImpl<$Res>
           ? _value.password
           : password // ignore: cast_nullable_to_non_nullable
               as String,
+      phone: null == phone
+          ? _value.phone
+          : phone // ignore: cast_nullable_to_non_nullable
+              as String,
       loginResult: null == loginResult
           ? _value.loginResult
           : loginResult // ignore: cast_nullable_to_non_nullable
               as Option<Either<MainFailure, LoginResponseModel>>,
+      otpRequested: null == otpRequested
+          ? _value.otpRequested
+          : otpRequested // ignore: cast_nullable_to_non_nullable
+              as bool,
+      errorMessage: freezed == errorMessage
+          ? _value.errorMessage
+          : errorMessage // ignore: cast_nullable_to_non_nullable
+              as String?,
+      services: freezed == services
+          ? _value._services
+          : services // ignore: cast_nullable_to_non_nullable
+              as List<Map<String, dynamic>>?,
     ));
   }
 }
@@ -1380,7 +2358,12 @@ class _$AuthenticationStateImpl implements _AuthenticationState {
       required this.countdownSeconds,
       required this.email,
       required this.password,
-      required this.loginResult});
+      required this.phone,
+      required this.loginResult,
+      required this.otpRequested,
+      this.errorMessage,
+      final List<Map<String, dynamic>>? services})
+      : _services = services;
 
   @override
   final bool loading;
@@ -1397,11 +2380,26 @@ class _$AuthenticationStateImpl implements _AuthenticationState {
   @override
   final String password;
   @override
+  final String phone;
+  @override
   final Option<Either<MainFailure, LoginResponseModel>> loginResult;
+  @override
+  final bool otpRequested;
+  @override
+  final String? errorMessage;
+  final List<Map<String, dynamic>>? _services;
+  @override
+  List<Map<String, dynamic>>? get services {
+    final value = _services;
+    if (value == null) return null;
+    if (_services is EqualUnmodifiableListView) return _services;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(value);
+  }
 
   @override
   String toString() {
-    return 'AuthenticationState(loading: $loading, autovalidateMode: $autovalidateMode, otpValue: $otpValue, otpErrorText: $otpErrorText, countdownSeconds: $countdownSeconds, email: $email, password: $password, loginResult: $loginResult)';
+    return 'AuthenticationState(loading: $loading, autovalidateMode: $autovalidateMode, otpValue: $otpValue, otpErrorText: $otpErrorText, countdownSeconds: $countdownSeconds, email: $email, password: $password, phone: $phone, loginResult: $loginResult, otpRequested: $otpRequested, errorMessage: $errorMessage, services: $services)';
   }
 
   @override
@@ -1421,13 +2419,31 @@ class _$AuthenticationStateImpl implements _AuthenticationState {
             (identical(other.email, email) || other.email == email) &&
             (identical(other.password, password) ||
                 other.password == password) &&
+            (identical(other.phone, phone) || other.phone == phone) &&
             (identical(other.loginResult, loginResult) ||
-                other.loginResult == loginResult));
+                other.loginResult == loginResult) &&
+            (identical(other.otpRequested, otpRequested) ||
+                other.otpRequested == otpRequested) &&
+            (identical(other.errorMessage, errorMessage) ||
+                other.errorMessage == errorMessage) &&
+            const DeepCollectionEquality().equals(other._services, _services));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, loading, autovalidateMode,
-      otpValue, otpErrorText, countdownSeconds, email, password, loginResult);
+  int get hashCode => Object.hash(
+      runtimeType,
+      loading,
+      autovalidateMode,
+      otpValue,
+      otpErrorText,
+      countdownSeconds,
+      email,
+      password,
+      phone,
+      loginResult,
+      otpRequested,
+      errorMessage,
+      const DeepCollectionEquality().hash(_services));
 
   /// Create a copy of AuthenticationState
   /// with the given fields replaced by the non-null parameter values.
@@ -1448,8 +2464,12 @@ abstract class _AuthenticationState implements AuthenticationState {
       required final int countdownSeconds,
       required final String email,
       required final String password,
+      required final String phone,
       required final Option<Either<MainFailure, LoginResponseModel>>
-          loginResult}) = _$AuthenticationStateImpl;
+          loginResult,
+      required final bool otpRequested,
+      final String? errorMessage,
+      final List<Map<String, dynamic>>? services}) = _$AuthenticationStateImpl;
 
   @override
   bool get loading;
@@ -1466,7 +2486,15 @@ abstract class _AuthenticationState implements AuthenticationState {
   @override
   String get password;
   @override
+  String get phone;
+  @override
   Option<Either<MainFailure, LoginResponseModel>> get loginResult;
+  @override
+  bool get otpRequested;
+  @override
+  String? get errorMessage;
+  @override
+  List<Map<String, dynamic>>? get services;
 
   /// Create a copy of AuthenticationState
   /// with the given fields replaced by the non-null parameter values.

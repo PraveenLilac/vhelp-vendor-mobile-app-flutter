@@ -2,21 +2,15 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:pinput/pinput.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/application/core/theme/text_styles.dart';
-import 'package:vhelp_vendor_mobile_app_flutter/application/core/utils/extentions.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/colors.dart';
 import '../../../application/bloc/authentication/authentication_bloc.dart';
-import '../../../application/core/route/app_route.dart';
 import '../../../application/core/theme/colors.dart';
-import '../../../application/core/theme/diamentions.dart';
 import '../../../application/core/utils/dimensions.dart';
 import '../../widgets/custom_button.dart';
-import '../../widgets/custom_material_button.dart';
-import '../../widgets/custom_textfield.dart';
+
 import '../../widgets/header.dart';
-import '../phone/phone_screen.dart';
 
 class OtpScreen extends StatefulWidget {
   const OtpScreen({super.key});
@@ -90,9 +84,9 @@ class _OtpScreenState extends State<OtpScreen> {
                         SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
                         Pinput(
                           onChanged: (value) {
-                            context
-                                .read<AuthenticationBloc>()
-                                .add(OtpChanged(value));
+                            context.read<AuthenticationBloc>().add(
+                                  OtpChanged(value),
+                                );
                           },
                           forceErrorState: state.otpErrorText != null,
                           errorText: state.otpErrorText,
@@ -186,7 +180,18 @@ class _OtpScreenState extends State<OtpScreen> {
                   width: double.infinity,
                   child: CustomButton(
                     onPress: () {
-                      context.read<AuthenticationBloc>().add(const Circle());
+                      // prevent navigating away; only verify when 4 digits
+                      final otp = pincodeController.text.trim();
+                      if (otp.length < 4) {
+                        return;
+                      }
+                      // TODO: pass mobile from previous screen or state if stored
+                      context.read<AuthenticationBloc>().add(
+                            AuthenticationEvent.verifyOtp(
+                              mobile: state.phone,
+                              otp: otp,
+                            ),
+                          );
                     },
                     color: AppColors.teal,
                     widget: Row(

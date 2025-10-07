@@ -1,6 +1,9 @@
 import 'package:bloc/bloc.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/application/bloc/home_bloc/home_bloc_bloc.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/application/core/app_details.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/core/di/injection.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/models/notification_models.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/models/review_models.dart';
@@ -98,6 +101,9 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
       (r) {
         print("✅ Vendor details fetched: ${r.data}");
         emit(state.copyWith(loggedVendorDetails: r.data));
+        AppDetails.globalNavigatorKey.currentContext!
+            .read<HomeBlocBloc>()
+            .add(ChangeVendorStatus(r.data?.status ?? 0));
       },
     );
   }

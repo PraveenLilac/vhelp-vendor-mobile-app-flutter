@@ -1,5 +1,3 @@
-
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -16,21 +14,24 @@ class MobTextField extends StatefulWidget {
     super.key,
     // required this.store,
     this.fillColor,
-    this.initialCountryCode, this.initialValue,
+    this.initialCountryCode,
+    this.initialValue,
+    this.onChanged,
+    this.controller,
   });
 
   // final dynamic store;
   final Color? fillColor;
   final String? initialCountryCode;
   final String? initialValue;
+  final ValueChanged<String>? onChanged;
+  final TextEditingController? controller;
 
   @override
   State<MobTextField> createState() => _MobTextFieldState();
 }
 
 class _MobTextFieldState extends State<MobTextField> {
-
-
   @override
   Widget build(BuildContext context) {
     return Stack(
@@ -45,65 +46,74 @@ class _MobTextFieldState extends State<MobTextField> {
           child: Center(
             child: IntlPhoneField(
               inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-              initialCountryCode: widget.initialCountryCode??'AE',
-              initialValue:widget.initialValue ,
-
-              countries: countries
-                  .where(
-                      (country) => country.code == 'AE')
-                  .toList(),
+              initialCountryCode: widget.initialCountryCode ?? 'AE',
+              initialValue: widget.initialValue,
+              controller: widget.controller,
+              countries:
+                  countries.where((country) => country.code == 'AE').toList(),
               onChanged: (value) {
-                // phoneController.countrymobiles = value;
-                // // widget.store.setData(value.completeNumber);
-                // if (validateMob(value.completeNumber)) {
-                //   FocusManager.instance.primaryFocus?.unfocus();
-                // }
+                if (widget.onChanged != null) {
+                  final sanitized =
+                      value.completeNumber.replaceAll('+', '').trim();
+                  widget.onChanged!(sanitized);
+                }
               },
               keyboardType: const TextInputType.numberWithOptions(signed: true),
               pickerDialogStyle:
-              PickerDialogStyle(backgroundColor: Colors.white),
+                  PickerDialogStyle(backgroundColor: Colors.white),
               decoration: InputDecoration(
-
                 counterText: '',
                 hintText: "Mobile Number",
                 hintStyle: caption.copyWith(
                     fontSize: Dimensions.fontSizeDefault,
                     color: Theme.of(context).hintColor),
                 border: OutlineInputBorder(
-                  borderSide: BorderSide(color: Colors.grey, width: 1,),
-                  borderRadius: BorderRadius.circular(Dimensions.RADIUS_DEFAULT),
-
+                  borderSide: BorderSide(
+                    color: Colors.grey,
+                    width: 1,
+                  ),
+                  borderRadius:
+                      BorderRadius.circular(Dimensions.RADIUS_DEFAULT),
                 ),
                 enabledBorder: OutlineInputBorder(
-                  borderSide: BorderSide(color: Colors.grey, width: 1,),
-                  borderRadius: BorderRadius.circular(Dimensions.RADIUS_DEFAULT),
-
-                ) ,
-                errorBorder:  OutlineInputBorder(
-                  borderSide: BorderSide(color: Colors.grey, width: 1,),
-                  borderRadius: BorderRadius.circular(Dimensions.RADIUS_DEFAULT),
-
+                  borderSide: BorderSide(
+                    color: Colors.grey,
+                    width: 1,
+                  ),
+                  borderRadius:
+                      BorderRadius.circular(Dimensions.RADIUS_DEFAULT),
                 ),
-                focusedBorder:  OutlineInputBorder(
-                  borderSide: BorderSide(color: Colors.grey, width: 1,),
-                  borderRadius: BorderRadius.circular(Dimensions.RADIUS_DEFAULT),
-
+                errorBorder: OutlineInputBorder(
+                  borderSide: BorderSide(
+                    color: Colors.grey,
+                    width: 1,
+                  ),
+                  borderRadius:
+                      BorderRadius.circular(Dimensions.RADIUS_DEFAULT),
                 ),
-                focusedErrorBorder:  OutlineInputBorder(
-                  borderSide: BorderSide(color: Colors.grey, width: 1,),
-                  borderRadius: BorderRadius.circular(Dimensions.RADIUS_DEFAULT),
-
-
+                focusedBorder: OutlineInputBorder(
+                  borderSide: BorderSide(
+                    color: Colors.grey,
+                    width: 1,
+                  ),
+                  borderRadius:
+                      BorderRadius.circular(Dimensions.RADIUS_DEFAULT),
                 ),
-
+                focusedErrorBorder: OutlineInputBorder(
+                  borderSide: BorderSide(
+                    color: Colors.grey,
+                    width: 1,
+                  ),
+                  borderRadius:
+                      BorderRadius.circular(Dimensions.RADIUS_DEFAULT),
+                ),
                 contentPadding: EdgeInsets.only(top: 12),
               ),
-
-              style:  caption.copyWith(
+              style: caption.copyWith(
                   fontSize: Dimensions.fontSizeDefault,
                   color: Theme.of(context).shadowColor),
-              dropdownTextStyle:  caption.copyWith(
-                  color: Theme.of(context).shadowColor),
+              dropdownTextStyle:
+                  caption.copyWith(color: Theme.of(context).shadowColor),
               autovalidateMode: AutovalidateMode.disabled,
               dropdownIconPosition: IconPosition.trailing,
               showCountryFlag: false,
@@ -112,7 +122,10 @@ class _MobTextFieldState extends State<MobTextField> {
             ),
           ),
         ),
-        FractionalTranslation(translation: Offset(1, 1),child: SvgPicture.asset("assets/icons/smartphone.svg"),),
+        FractionalTranslation(
+          translation: Offset(1, 1),
+          child: SvgPicture.asset("assets/icons/smartphone.svg"),
+        ),
         // Positioned(
         //   left: 18,
         //   top: 0,

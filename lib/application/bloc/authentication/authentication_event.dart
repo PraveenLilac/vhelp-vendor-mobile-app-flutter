@@ -11,4 +11,13 @@ class AuthenticationEvent with _$AuthenticationEvent {
   const factory AuthenticationEvent.resendOtp() = ResendOtp;
   const factory AuthenticationEvent.updateCountdown(int value) =
       _UpdateCountdown;
+  const factory AuthenticationEvent.generateOtp({required String mobile}) =
+      GenerateOtp;
+  const factory AuthenticationEvent.verifyOtp({
+    required String mobile,
+    required String otp,
+  }) = VerifyOtp;
+  const factory AuthenticationEvent.clearOtpRequested() = ClearOtpRequested;
+  const factory AuthenticationEvent.getAllServiceRequested() =
+      GetAllServiceRequested;
 }

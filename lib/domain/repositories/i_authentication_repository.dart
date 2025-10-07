@@ -8,4 +8,15 @@ abstract class IAuthenticationRepository {
   Future<Either<MainFailure, LoginResponseModel>> emailLogin(
     LoginRequestModel loginRequest,
   );
+  Future<Either<MainFailure, Unit>> generateUserOtp({
+    required String mobileNumber,
+    required String userType,
+  });
+
+  Future<Either<MainFailure, LoginResponseModel>> verifyUserOtp({
+    required String mobileNumber,
+    required String otp,
+  });
+
+  Future<Either<MainFailure, List<Map<String, dynamic>>>> getAllService();
 }

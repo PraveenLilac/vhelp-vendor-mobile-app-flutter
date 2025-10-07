@@ -1,23 +1,18 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/application/core/theme/text_styles.dart';
-import 'package:vhelp_vendor_mobile_app_flutter/application/core/utils/extentions.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/colors.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/authentication/login/login_screen.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/authentication/otp/otp_screen.dart';
 import '../../../application/bloc/authentication/authentication_bloc.dart';
 import '../../../application/core/route/app_route.dart';
+import '../../snackbar/custom_snackbar.dart';
 import '../../../application/core/theme/colors.dart';
-import '../../../application/core/theme/diamentions.dart';
 import '../../../application/core/utils/dimensions.dart';
 import '../../widgets/custom_button.dart';
-import '../../widgets/custom_material_button.dart';
-import '../../widgets/custom_textfield.dart';
 import '../../widgets/header.dart';
 import '../../widgets/mob_text_field.dart';
-import '../phone/phone_screen.dart';
 
 class PhoneScreen extends StatefulWidget {
   const PhoneScreen({super.key});
@@ -32,12 +27,32 @@ class _PhoneScreenState extends State<PhoneScreen> {
   // late FocusNode emailFocusNode;
   // late FocusNode passwordFocusNode;
   bool obscureText = true;
+  final TextEditingController _mobileController = TextEditingController();
+  String _mobileValue = '';
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.of(context).size.height;
     final width = MediaQuery.of(context).size.width;
+    // use _mobileValue and controller instead of a local mobile var
     return BlocConsumer<AuthenticationBloc, AuthenticationState>(
-        listener: (context, state) {},
+        listenWhen: (previous, current) =>
+            previous.otpRequested != current.otpRequested ||
+            previous.errorMessage != current.errorMessage,
+        listener: (context, state) {
+          if (state.errorMessage != null && state.errorMessage!.isNotEmpty) {
+            showCustomSnackBar(
+              text: 'Failed',
+              subtitle: state.errorMessage!,
+              isError: true,
+            );
+          }
+          if (state.otpRequested) {
+            CustomNavigator.navigate(const OtpScreen());
+            context
+                .read<AuthenticationBloc>()
+                .add(const AuthenticationEvent.clearOtpRequested());
+          }
+        },
         // listenWhen: (previous, current) => current.successOption.isSome(),
         builder: (context, state) {
           return PopScope(
@@ -101,7 +116,14 @@ class _PhoneScreenState extends State<PhoneScreen> {
                                   fontSize: Dimensions.fontSizeDefault),
                             ),
                             SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
-                            MobTextField(),
+                            MobTextField(
+                              controller: _mobileController,
+                              onChanged: (v) {
+                                setState(() {
+                                  _mobileValue = v;
+                                });
+                              },
+                            ),
                             SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
                             GestureDetector(
                               onTap: () {
@@ -139,10 +161,22 @@ class _PhoneScreenState extends State<PhoneScreen> {
                       width: double.infinity,
                       child: CustomButton(
                         onPress: () {
-                          context
-                              .read<AuthenticationBloc>()
-                              .add(const Circle());
-                          CustomNavigator.navigate(const OtpScreen());
+                          final toSend = (_mobileValue.isNotEmpty
+                                  ? _mobileValue
+                                  : _mobileController.text)
+                              .replaceAll('+', '')
+                              .trim();
+                          if (toSend.isEmpty) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text('Please enter mobile number'),
+                              ),
+                            );
+                            return;
+                          }
+                          context.read<AuthenticationBloc>().add(
+                                AuthenticationEvent.generateOtp(mobile: toSend),
+                              );
                         },
                         color: AppColors.teal,
                         widget: Row(
