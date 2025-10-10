@@ -5,7 +5,7 @@ import 'package:vhelp_vendor_mobile_app_flutter/application/core/serveice/dio_cl
 import 'package:vhelp_vendor_mobile_app_flutter/application/core/utils/urls.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/core/failures/failures.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/models/review_models.dart';
-import 'package:vhelp_vendor_mobile_app_flutter/domain/repositories/i_profile_repository.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/domain/facade/i_profile_facade.dart';
 
 @LazySingleton(as: IProfileRepository)
 class ProfileRepository implements IProfileRepository {

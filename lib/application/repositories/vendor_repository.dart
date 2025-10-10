@@ -5,7 +5,7 @@ import 'package:vhelp_vendor_mobile_app_flutter/application/core/serveice/dio_cl
 import 'package:vhelp_vendor_mobile_app_flutter/application/core/utils/urls.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/core/failures/failures.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/models/vendor_details.dart';
-import 'package:vhelp_vendor_mobile_app_flutter/domain/repositories/i_profile_repository.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/domain/facade/i_profile_facade.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/models/transaction_report.dart';
 
 @LazySingleton(as: IVendorRepository)

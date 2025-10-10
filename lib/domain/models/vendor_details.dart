@@ -150,6 +150,98 @@ class VendorUser {
       };
 }
 
+class ServiceModel {
+  final int id;
+  final String title;
+  final String slug;
+  final String flowCode;
+  final String icon;
+  final String imageAlt;
+  final String platformFee;
+  final String urlSlug;
+  final int isProduct;
+  final int showInFirstSix;
+  final int isContentSettings;
+  final int status;
+  final int createdBy;
+  final int updatedBy;
+  final String? deletedAt;
+  final String createdAt;
+  final String updatedAt;
+  final String imageUrl;
+  final String formattedCreatedAt;
+
+  ServiceModel({
+    required this.id,
+    required this.title,
+    required this.slug,
+    required this.flowCode,
+    required this.icon,
+    required this.imageAlt,
+    required this.platformFee,
+    required this.urlSlug,
+    required this.isProduct,
+    required this.showInFirstSix,
+    required this.isContentSettings,
+    required this.status,
+    required this.createdBy,
+    required this.updatedBy,
+    this.deletedAt,
+    required this.createdAt,
+    required this.updatedAt,
+    required this.imageUrl,
+    required this.formattedCreatedAt,
+  });
+
+  factory ServiceModel.fromJson(Map<String, dynamic> json) {
+    return ServiceModel(
+      id: json['id'] ?? 0,
+      title: json['title'] ?? '',
+      slug: json['slug'] ?? '',
+      flowCode: json['flow_code'] ?? '',
+      icon: json['icon'] ?? '',
+      imageAlt: json['image_alt'] ?? '',
+      platformFee: json['platform_fee'] ?? '',
+      urlSlug: json['url_slug'] ?? '',
+      isProduct: json['is_product'] ?? 0,
+      showInFirstSix: json['show_in_first_six'] ?? 0,
+      isContentSettings: json['is_content_settings'] ?? 0,
+      status: json['status'] ?? 0,
+      createdBy: json['created_by'] ?? 0,
+      updatedBy: json['updated_by'] ?? 0,
+      deletedAt: json['deleted_at'],
+      createdAt: json['created_at'] ?? '',
+      updatedAt: json['updated_at'] ?? '',
+      imageUrl: json['image_url'] ?? '',
+      formattedCreatedAt: json['formatted_created_at'] ?? '',
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'title': title,
+      'slug': slug,
+      'flow_code': flowCode,
+      'icon': icon,
+      'image_alt': imageAlt,
+      'platform_fee': platformFee,
+      'url_slug': urlSlug,
+      'is_product': isProduct,
+      'show_in_first_six': showInFirstSix,
+      'is_content_settings': isContentSettings,
+      'status': status,
+      'created_by': createdBy,
+      'updated_by': updatedBy,
+      'deleted_at': deletedAt,
+      'created_at': createdAt,
+      'updated_at': updatedAt,
+      'image_url': imageUrl,
+      'formatted_created_at': formattedCreatedAt,
+    };
+  }
+}
+
 class LoggedVendorDetails {
   final int? id;
   final String? vendorCode;
@@ -187,7 +279,7 @@ class LoggedVendorDetails {
   final String? formattedCreatedAt;
   final VendorUser? user;
   final KycInfo? kycInfo;
-
+  final ServiceModel? service;
   LoggedVendorDetails({
     this.id,
     this.vendorCode,
@@ -225,6 +317,7 @@ class LoggedVendorDetails {
     this.formattedCreatedAt,
     this.user,
     this.kycInfo,
+    this.service,
   });
 
   factory LoggedVendorDetails.fromJson(Map<String, dynamic> json) =>
@@ -268,6 +361,9 @@ class LoggedVendorDetails {
         kycInfo: json['kyc_info'] != null
             ? KycInfo.fromJson(json['kyc_info'] as Map<String, dynamic>)
             : KycInfo(), // <-- empty object (make sure you have a default constructor)
+        service: json['service'] != null
+            ? ServiceModel.fromJson(json['service'] as Map<String, dynamic>)
+            : null,
       );
 
   Map<String, dynamic> toJson() => {
@@ -307,6 +403,7 @@ class LoggedVendorDetails {
         'formatted_created_at': formattedCreatedAt,
         'user': user?.toJson(),
         'kyc_info': kycInfo?.toJson(),
+        'service': service?.toJson(),
       };
 }
 

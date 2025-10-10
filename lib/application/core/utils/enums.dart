@@ -20,6 +20,8 @@ enum GiveawayType {
   }
 }
 
+enum HomeDataStatus { initial, loading, success, error }
+
 enum UserType {
   guestUser,
   guestInfluencer,

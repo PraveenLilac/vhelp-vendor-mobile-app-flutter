@@ -29,6 +29,20 @@ mixin _$AuthenticationEvent {
     required TResult Function(String mobile, String otp) verifyOtp,
     required TResult Function() clearOtpRequested,
     required TResult Function() getAllServiceRequested,
+    required TResult Function(
+            String vendorName,
+            int serviceId,
+            int? categoryId,
+            String ownerName,
+            String regMobileNo,
+            String email,
+            String? altNo,
+            int cityId,
+            int areaId,
+            double latitude,
+            double longitude,
+            File? logo)
+        registerVendor,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -44,6 +58,20 @@ mixin _$AuthenticationEvent {
     TResult? Function(String mobile, String otp)? verifyOtp,
     TResult? Function()? clearOtpRequested,
     TResult? Function()? getAllServiceRequested,
+    TResult? Function(
+            String vendorName,
+            int serviceId,
+            int? categoryId,
+            String ownerName,
+            String regMobileNo,
+            String email,
+            String? altNo,
+            int cityId,
+            int areaId,
+            double latitude,
+            double longitude,
+            File? logo)?
+        registerVendor,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -59,6 +87,20 @@ mixin _$AuthenticationEvent {
     TResult Function(String mobile, String otp)? verifyOtp,
     TResult Function()? clearOtpRequested,
     TResult Function()? getAllServiceRequested,
+    TResult Function(
+            String vendorName,
+            int serviceId,
+            int? categoryId,
+            String ownerName,
+            String regMobileNo,
+            String email,
+            String? altNo,
+            int cityId,
+            int areaId,
+            double latitude,
+            double longitude,
+            File? logo)?
+        registerVendor,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -76,6 +118,7 @@ mixin _$AuthenticationEvent {
     required TResult Function(ClearOtpRequested value) clearOtpRequested,
     required TResult Function(GetAllServiceRequested value)
         getAllServiceRequested,
+    required TResult Function(RegisterVendor value) registerVendor,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -91,6 +134,7 @@ mixin _$AuthenticationEvent {
     TResult? Function(VerifyOtp value)? verifyOtp,
     TResult? Function(ClearOtpRequested value)? clearOtpRequested,
     TResult? Function(GetAllServiceRequested value)? getAllServiceRequested,
+    TResult? Function(RegisterVendor value)? registerVendor,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -106,6 +150,7 @@ mixin _$AuthenticationEvent {
     TResult Function(VerifyOtp value)? verifyOtp,
     TResult Function(ClearOtpRequested value)? clearOtpRequested,
     TResult Function(GetAllServiceRequested value)? getAllServiceRequested,
+    TResult Function(RegisterVendor value)? registerVendor,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -211,6 +256,20 @@ class _$EmailChangedImpl implements EmailChanged {
     required TResult Function(String mobile, String otp) verifyOtp,
     required TResult Function() clearOtpRequested,
     required TResult Function() getAllServiceRequested,
+    required TResult Function(
+            String vendorName,
+            int serviceId,
+            int? categoryId,
+            String ownerName,
+            String regMobileNo,
+            String email,
+            String? altNo,
+            int cityId,
+            int areaId,
+            double latitude,
+            double longitude,
+            File? logo)
+        registerVendor,
   }) {
     return emailChanged(value);
   }
@@ -229,6 +288,20 @@ class _$EmailChangedImpl implements EmailChanged {
     TResult? Function(String mobile, String otp)? verifyOtp,
     TResult? Function()? clearOtpRequested,
     TResult? Function()? getAllServiceRequested,
+    TResult? Function(
+            String vendorName,
+            int serviceId,
+            int? categoryId,
+            String ownerName,
+            String regMobileNo,
+            String email,
+            String? altNo,
+            int cityId,
+            int areaId,
+            double latitude,
+            double longitude,
+            File? logo)?
+        registerVendor,
   }) {
     return emailChanged?.call(value);
   }
@@ -247,6 +320,20 @@ class _$EmailChangedImpl implements EmailChanged {
     TResult Function(String mobile, String otp)? verifyOtp,
     TResult Function()? clearOtpRequested,
     TResult Function()? getAllServiceRequested,
+    TResult Function(
+            String vendorName,
+            int serviceId,
+            int? categoryId,
+            String ownerName,
+            String regMobileNo,
+            String email,
+            String? altNo,
+            int cityId,
+            int areaId,
+            double latitude,
+            double longitude,
+            File? logo)?
+        registerVendor,
     required TResult orElse(),
   }) {
     if (emailChanged != null) {
@@ -270,6 +357,7 @@ class _$EmailChangedImpl implements EmailChanged {
     required TResult Function(ClearOtpRequested value) clearOtpRequested,
     required TResult Function(GetAllServiceRequested value)
         getAllServiceRequested,
+    required TResult Function(RegisterVendor value) registerVendor,
   }) {
     return emailChanged(this);
   }
@@ -288,6 +376,7 @@ class _$EmailChangedImpl implements EmailChanged {
     TResult? Function(VerifyOtp value)? verifyOtp,
     TResult? Function(ClearOtpRequested value)? clearOtpRequested,
     TResult? Function(GetAllServiceRequested value)? getAllServiceRequested,
+    TResult? Function(RegisterVendor value)? registerVendor,
   }) {
     return emailChanged?.call(this);
   }
@@ -306,6 +395,7 @@ class _$EmailChangedImpl implements EmailChanged {
     TResult Function(VerifyOtp value)? verifyOtp,
     TResult Function(ClearOtpRequested value)? clearOtpRequested,
     TResult Function(GetAllServiceRequested value)? getAllServiceRequested,
+    TResult Function(RegisterVendor value)? registerVendor,
     required TResult orElse(),
   }) {
     if (emailChanged != null) {
@@ -407,6 +497,20 @@ class _$PasswordChangedImpl implements PasswordChanged {
     required TResult Function(String mobile, String otp) verifyOtp,
     required TResult Function() clearOtpRequested,
     required TResult Function() getAllServiceRequested,
+    required TResult Function(
+            String vendorName,
+            int serviceId,
+            int? categoryId,
+            String ownerName,
+            String regMobileNo,
+            String email,
+            String? altNo,
+            int cityId,
+            int areaId,
+            double latitude,
+            double longitude,
+            File? logo)
+        registerVendor,
   }) {
     return passwordChanged(value);
   }
@@ -425,6 +529,20 @@ class _$PasswordChangedImpl implements PasswordChanged {
     TResult? Function(String mobile, String otp)? verifyOtp,
     TResult? Function()? clearOtpRequested,
     TResult? Function()? getAllServiceRequested,
+    TResult? Function(
+            String vendorName,
+            int serviceId,
+            int? categoryId,
+            String ownerName,
+            String regMobileNo,
+            String email,
+            String? altNo,
+            int cityId,
+            int areaId,
+            double latitude,
+            double longitude,
+            File? logo)?
+        registerVendor,
   }) {
     return passwordChanged?.call(value);
   }
@@ -443,6 +561,20 @@ class _$PasswordChangedImpl implements PasswordChanged {
     TResult Function(String mobile, String otp)? verifyOtp,
     TResult Function()? clearOtpRequested,
     TResult Function()? getAllServiceRequested,
+    TResult Function(
+            String vendorName,
+            int serviceId,
+            int? categoryId,
+            String ownerName,
+            String regMobileNo,
+            String email,
+            String? altNo,
+            int cityId,
+            int areaId,
+            double latitude,
+            double longitude,
+            File? logo)?
+        registerVendor,
     required TResult orElse(),
   }) {
     if (passwordChanged != null) {
@@ -466,6 +598,7 @@ class _$PasswordChangedImpl implements PasswordChanged {
     required TResult Function(ClearOtpRequested value) clearOtpRequested,
     required TResult Function(GetAllServiceRequested value)
         getAllServiceRequested,
+    required TResult Function(RegisterVendor value) registerVendor,
   }) {
     return passwordChanged(this);
   }
@@ -484,6 +617,7 @@ class _$PasswordChangedImpl implements PasswordChanged {
     TResult? Function(VerifyOtp value)? verifyOtp,
     TResult? Function(ClearOtpRequested value)? clearOtpRequested,
     TResult? Function(GetAllServiceRequested value)? getAllServiceRequested,
+    TResult? Function(RegisterVendor value)? registerVendor,
   }) {
     return passwordChanged?.call(this);
   }
@@ -502,6 +636,7 @@ class _$PasswordChangedImpl implements PasswordChanged {
     TResult Function(VerifyOtp value)? verifyOtp,
     TResult Function(ClearOtpRequested value)? clearOtpRequested,
     TResult Function(GetAllServiceRequested value)? getAllServiceRequested,
+    TResult Function(RegisterVendor value)? registerVendor,
     required TResult orElse(),
   }) {
     if (passwordChanged != null) {
@@ -575,6 +710,20 @@ class _$EmailLoginPressedImpl implements EmailLoginPressed {
     required TResult Function(String mobile, String otp) verifyOtp,
     required TResult Function() clearOtpRequested,
     required TResult Function() getAllServiceRequested,
+    required TResult Function(
+            String vendorName,
+            int serviceId,
+            int? categoryId,
+            String ownerName,
+            String regMobileNo,
+            String email,
+            String? altNo,
+            int cityId,
+            int areaId,
+            double latitude,
+            double longitude,
+            File? logo)
+        registerVendor,
   }) {
     return emailLoginPressed();
   }
@@ -593,6 +742,20 @@ class _$EmailLoginPressedImpl implements EmailLoginPressed {
     TResult? Function(String mobile, String otp)? verifyOtp,
     TResult? Function()? clearOtpRequested,
     TResult? Function()? getAllServiceRequested,
+    TResult? Function(
+            String vendorName,
+            int serviceId,
+            int? categoryId,
+            String ownerName,
+            String regMobileNo,
+            String email,
+            String? altNo,
+            int cityId,
+            int areaId,
+            double latitude,
+            double longitude,
+            File? logo)?
+        registerVendor,
   }) {
     return emailLoginPressed?.call();
   }
@@ -611,6 +774,20 @@ class _$EmailLoginPressedImpl implements EmailLoginPressed {
     TResult Function(String mobile, String otp)? verifyOtp,
     TResult Function()? clearOtpRequested,
     TResult Function()? getAllServiceRequested,
+    TResult Function(
+            String vendorName,
+            int serviceId,
+            int? categoryId,
+            String ownerName,
+            String regMobileNo,
+            String email,
+            String? altNo,
+            int cityId,
+            int areaId,
+            double latitude,
+            double longitude,
+            File? logo)?
+        registerVendor,
     required TResult orElse(),
   }) {
     if (emailLoginPressed != null) {
@@ -634,6 +811,7 @@ class _$EmailLoginPressedImpl implements EmailLoginPressed {
     required TResult Function(ClearOtpRequested value) clearOtpRequested,
     required TResult Function(GetAllServiceRequested value)
         getAllServiceRequested,
+    required TResult Function(RegisterVendor value) registerVendor,
   }) {
     return emailLoginPressed(this);
   }
@@ -652,6 +830,7 @@ class _$EmailLoginPressedImpl implements EmailLoginPressed {
     TResult? Function(VerifyOtp value)? verifyOtp,
     TResult? Function(ClearOtpRequested value)? clearOtpRequested,
     TResult? Function(GetAllServiceRequested value)? getAllServiceRequested,
+    TResult? Function(RegisterVendor value)? registerVendor,
   }) {
     return emailLoginPressed?.call(this);
   }
@@ -670,6 +849,7 @@ class _$EmailLoginPressedImpl implements EmailLoginPressed {
     TResult Function(VerifyOtp value)? verifyOtp,
     TResult Function(ClearOtpRequested value)? clearOtpRequested,
     TResult Function(GetAllServiceRequested value)? getAllServiceRequested,
+    TResult Function(RegisterVendor value)? registerVendor,
     required TResult orElse(),
   }) {
     if (emailLoginPressed != null) {
@@ -735,6 +915,20 @@ class _$CircleImpl implements Circle {
     required TResult Function(String mobile, String otp) verifyOtp,
     required TResult Function() clearOtpRequested,
     required TResult Function() getAllServiceRequested,
+    required TResult Function(
+            String vendorName,
+            int serviceId,
+            int? categoryId,
+            String ownerName,
+            String regMobileNo,
+            String email,
+            String? altNo,
+            int cityId,
+            int areaId,
+            double latitude,
+            double longitude,
+            File? logo)
+        registerVendor,
   }) {
     return loader();
   }
@@ -753,6 +947,20 @@ class _$CircleImpl implements Circle {
     TResult? Function(String mobile, String otp)? verifyOtp,
     TResult? Function()? clearOtpRequested,
     TResult? Function()? getAllServiceRequested,
+    TResult? Function(
+            String vendorName,
+            int serviceId,
+            int? categoryId,
+            String ownerName,
+            String regMobileNo,
+            String email,
+            String? altNo,
+            int cityId,
+            int areaId,
+            double latitude,
+            double longitude,
+            File? logo)?
+        registerVendor,
   }) {
     return loader?.call();
   }
@@ -771,6 +979,20 @@ class _$CircleImpl implements Circle {
     TResult Function(String mobile, String otp)? verifyOtp,
     TResult Function()? clearOtpRequested,
     TResult Function()? getAllServiceRequested,
+    TResult Function(
+            String vendorName,
+            int serviceId,
+            int? categoryId,
+            String ownerName,
+            String regMobileNo,
+            String email,
+            String? altNo,
+            int cityId,
+            int areaId,
+            double latitude,
+            double longitude,
+            File? logo)?
+        registerVendor,
     required TResult orElse(),
   }) {
     if (loader != null) {
@@ -794,6 +1016,7 @@ class _$CircleImpl implements Circle {
     required TResult Function(ClearOtpRequested value) clearOtpRequested,
     required TResult Function(GetAllServiceRequested value)
         getAllServiceRequested,
+    required TResult Function(RegisterVendor value) registerVendor,
   }) {
     return loader(this);
   }
@@ -812,6 +1035,7 @@ class _$CircleImpl implements Circle {
     TResult? Function(VerifyOtp value)? verifyOtp,
     TResult? Function(ClearOtpRequested value)? clearOtpRequested,
     TResult? Function(GetAllServiceRequested value)? getAllServiceRequested,
+    TResult? Function(RegisterVendor value)? registerVendor,
   }) {
     return loader?.call(this);
   }
@@ -830,6 +1054,7 @@ class _$CircleImpl implements Circle {
     TResult Function(VerifyOtp value)? verifyOtp,
     TResult Function(ClearOtpRequested value)? clearOtpRequested,
     TResult Function(GetAllServiceRequested value)? getAllServiceRequested,
+    TResult Function(RegisterVendor value)? registerVendor,
     required TResult orElse(),
   }) {
     if (loader != null) {
@@ -922,6 +1147,20 @@ class _$OtpChangedImpl implements OtpChanged {
     required TResult Function(String mobile, String otp) verifyOtp,
     required TResult Function() clearOtpRequested,
     required TResult Function() getAllServiceRequested,
+    required TResult Function(
+            String vendorName,
+            int serviceId,
+            int? categoryId,
+            String ownerName,
+            String regMobileNo,
+            String email,
+            String? altNo,
+            int cityId,
+            int areaId,
+            double latitude,
+            double longitude,
+            File? logo)
+        registerVendor,
   }) {
     return otpChanged(value);
   }
@@ -940,6 +1179,20 @@ class _$OtpChangedImpl implements OtpChanged {
     TResult? Function(String mobile, String otp)? verifyOtp,
     TResult? Function()? clearOtpRequested,
     TResult? Function()? getAllServiceRequested,
+    TResult? Function(
+            String vendorName,
+            int serviceId,
+            int? categoryId,
+            String ownerName,
+            String regMobileNo,
+            String email,
+            String? altNo,
+            int cityId,
+            int areaId,
+            double latitude,
+            double longitude,
+            File? logo)?
+        registerVendor,
   }) {
     return otpChanged?.call(value);
   }
@@ -958,6 +1211,20 @@ class _$OtpChangedImpl implements OtpChanged {
     TResult Function(String mobile, String otp)? verifyOtp,
     TResult Function()? clearOtpRequested,
     TResult Function()? getAllServiceRequested,
+    TResult Function(
+            String vendorName,
+            int serviceId,
+            int? categoryId,
+            String ownerName,
+            String regMobileNo,
+            String email,
+            String? altNo,
+            int cityId,
+            int areaId,
+            double latitude,
+            double longitude,
+            File? logo)?
+        registerVendor,
     required TResult orElse(),
   }) {
     if (otpChanged != null) {
@@ -981,6 +1248,7 @@ class _$OtpChangedImpl implements OtpChanged {
     required TResult Function(ClearOtpRequested value) clearOtpRequested,
     required TResult Function(GetAllServiceRequested value)
         getAllServiceRequested,
+    required TResult Function(RegisterVendor value) registerVendor,
   }) {
     return otpChanged(this);
   }
@@ -999,6 +1267,7 @@ class _$OtpChangedImpl implements OtpChanged {
     TResult? Function(VerifyOtp value)? verifyOtp,
     TResult? Function(ClearOtpRequested value)? clearOtpRequested,
     TResult? Function(GetAllServiceRequested value)? getAllServiceRequested,
+    TResult? Function(RegisterVendor value)? registerVendor,
   }) {
     return otpChanged?.call(this);
   }
@@ -1017,6 +1286,7 @@ class _$OtpChangedImpl implements OtpChanged {
     TResult Function(VerifyOtp value)? verifyOtp,
     TResult Function(ClearOtpRequested value)? clearOtpRequested,
     TResult Function(GetAllServiceRequested value)? getAllServiceRequested,
+    TResult Function(RegisterVendor value)? registerVendor,
     required TResult orElse(),
   }) {
     if (otpChanged != null) {
@@ -1090,6 +1360,20 @@ class _$ResendOtpImpl implements ResendOtp {
     required TResult Function(String mobile, String otp) verifyOtp,
     required TResult Function() clearOtpRequested,
     required TResult Function() getAllServiceRequested,
+    required TResult Function(
+            String vendorName,
+            int serviceId,
+            int? categoryId,
+            String ownerName,
+            String regMobileNo,
+            String email,
+            String? altNo,
+            int cityId,
+            int areaId,
+            double latitude,
+            double longitude,
+            File? logo)
+        registerVendor,
   }) {
     return resendOtp();
   }
@@ -1108,6 +1392,20 @@ class _$ResendOtpImpl implements ResendOtp {
     TResult? Function(String mobile, String otp)? verifyOtp,
     TResult? Function()? clearOtpRequested,
     TResult? Function()? getAllServiceRequested,
+    TResult? Function(
+            String vendorName,
+            int serviceId,
+            int? categoryId,
+            String ownerName,
+            String regMobileNo,
+            String email,
+            String? altNo,
+            int cityId,
+            int areaId,
+            double latitude,
+            double longitude,
+            File? logo)?
+        registerVendor,
   }) {
     return resendOtp?.call();
   }
@@ -1126,6 +1424,20 @@ class _$ResendOtpImpl implements ResendOtp {
     TResult Function(String mobile, String otp)? verifyOtp,
     TResult Function()? clearOtpRequested,
     TResult Function()? getAllServiceRequested,
+    TResult Function(
+            String vendorName,
+            int serviceId,
+            int? categoryId,
+            String ownerName,
+            String regMobileNo,
+            String email,
+            String? altNo,
+            int cityId,
+            int areaId,
+            double latitude,
+            double longitude,
+            File? logo)?
+        registerVendor,
     required TResult orElse(),
   }) {
     if (resendOtp != null) {
@@ -1149,6 +1461,7 @@ class _$ResendOtpImpl implements ResendOtp {
     required TResult Function(ClearOtpRequested value) clearOtpRequested,
     required TResult Function(GetAllServiceRequested value)
         getAllServiceRequested,
+    required TResult Function(RegisterVendor value) registerVendor,
   }) {
     return resendOtp(this);
   }
@@ -1167,6 +1480,7 @@ class _$ResendOtpImpl implements ResendOtp {
     TResult? Function(VerifyOtp value)? verifyOtp,
     TResult? Function(ClearOtpRequested value)? clearOtpRequested,
     TResult? Function(GetAllServiceRequested value)? getAllServiceRequested,
+    TResult? Function(RegisterVendor value)? registerVendor,
   }) {
     return resendOtp?.call(this);
   }
@@ -1185,6 +1499,7 @@ class _$ResendOtpImpl implements ResendOtp {
     TResult Function(VerifyOtp value)? verifyOtp,
     TResult Function(ClearOtpRequested value)? clearOtpRequested,
     TResult Function(GetAllServiceRequested value)? getAllServiceRequested,
+    TResult Function(RegisterVendor value)? registerVendor,
     required TResult orElse(),
   }) {
     if (resendOtp != null) {
@@ -1278,6 +1593,20 @@ class _$UpdateCountdownImpl implements _UpdateCountdown {
     required TResult Function(String mobile, String otp) verifyOtp,
     required TResult Function() clearOtpRequested,
     required TResult Function() getAllServiceRequested,
+    required TResult Function(
+            String vendorName,
+            int serviceId,
+            int? categoryId,
+            String ownerName,
+            String regMobileNo,
+            String email,
+            String? altNo,
+            int cityId,
+            int areaId,
+            double latitude,
+            double longitude,
+            File? logo)
+        registerVendor,
   }) {
     return updateCountdown(value);
   }
@@ -1296,6 +1625,20 @@ class _$UpdateCountdownImpl implements _UpdateCountdown {
     TResult? Function(String mobile, String otp)? verifyOtp,
     TResult? Function()? clearOtpRequested,
     TResult? Function()? getAllServiceRequested,
+    TResult? Function(
+            String vendorName,
+            int serviceId,
+            int? categoryId,
+            String ownerName,
+            String regMobileNo,
+            String email,
+            String? altNo,
+            int cityId,
+            int areaId,
+            double latitude,
+            double longitude,
+            File? logo)?
+        registerVendor,
   }) {
     return updateCountdown?.call(value);
   }
@@ -1314,6 +1657,20 @@ class _$UpdateCountdownImpl implements _UpdateCountdown {
     TResult Function(String mobile, String otp)? verifyOtp,
     TResult Function()? clearOtpRequested,
     TResult Function()? getAllServiceRequested,
+    TResult Function(
+            String vendorName,
+            int serviceId,
+            int? categoryId,
+            String ownerName,
+            String regMobileNo,
+            String email,
+            String? altNo,
+            int cityId,
+            int areaId,
+            double latitude,
+            double longitude,
+            File? logo)?
+        registerVendor,
     required TResult orElse(),
   }) {
     if (updateCountdown != null) {
@@ -1337,6 +1694,7 @@ class _$UpdateCountdownImpl implements _UpdateCountdown {
     required TResult Function(ClearOtpRequested value) clearOtpRequested,
     required TResult Function(GetAllServiceRequested value)
         getAllServiceRequested,
+    required TResult Function(RegisterVendor value) registerVendor,
   }) {
     return updateCountdown(this);
   }
@@ -1355,6 +1713,7 @@ class _$UpdateCountdownImpl implements _UpdateCountdown {
     TResult? Function(VerifyOtp value)? verifyOtp,
     TResult? Function(ClearOtpRequested value)? clearOtpRequested,
     TResult? Function(GetAllServiceRequested value)? getAllServiceRequested,
+    TResult? Function(RegisterVendor value)? registerVendor,
   }) {
     return updateCountdown?.call(this);
   }
@@ -1373,6 +1732,7 @@ class _$UpdateCountdownImpl implements _UpdateCountdown {
     TResult Function(VerifyOtp value)? verifyOtp,
     TResult Function(ClearOtpRequested value)? clearOtpRequested,
     TResult Function(GetAllServiceRequested value)? getAllServiceRequested,
+    TResult Function(RegisterVendor value)? registerVendor,
     required TResult orElse(),
   }) {
     if (updateCountdown != null) {
@@ -1473,6 +1833,20 @@ class _$GenerateOtpImpl implements GenerateOtp {
     required TResult Function(String mobile, String otp) verifyOtp,
     required TResult Function() clearOtpRequested,
     required TResult Function() getAllServiceRequested,
+    required TResult Function(
+            String vendorName,
+            int serviceId,
+            int? categoryId,
+            String ownerName,
+            String regMobileNo,
+            String email,
+            String? altNo,
+            int cityId,
+            int areaId,
+            double latitude,
+            double longitude,
+            File? logo)
+        registerVendor,
   }) {
     return generateOtp(mobile);
   }
@@ -1491,6 +1865,20 @@ class _$GenerateOtpImpl implements GenerateOtp {
     TResult? Function(String mobile, String otp)? verifyOtp,
     TResult? Function()? clearOtpRequested,
     TResult? Function()? getAllServiceRequested,
+    TResult? Function(
+            String vendorName,
+            int serviceId,
+            int? categoryId,
+            String ownerName,
+            String regMobileNo,
+            String email,
+            String? altNo,
+            int cityId,
+            int areaId,
+            double latitude,
+            double longitude,
+            File? logo)?
+        registerVendor,
   }) {
     return generateOtp?.call(mobile);
   }
@@ -1509,6 +1897,20 @@ class _$GenerateOtpImpl implements GenerateOtp {
     TResult Function(String mobile, String otp)? verifyOtp,
     TResult Function()? clearOtpRequested,
     TResult Function()? getAllServiceRequested,
+    TResult Function(
+            String vendorName,
+            int serviceId,
+            int? categoryId,
+            String ownerName,
+            String regMobileNo,
+            String email,
+            String? altNo,
+            int cityId,
+            int areaId,
+            double latitude,
+            double longitude,
+            File? logo)?
+        registerVendor,
     required TResult orElse(),
   }) {
     if (generateOtp != null) {
@@ -1532,6 +1934,7 @@ class _$GenerateOtpImpl implements GenerateOtp {
     required TResult Function(ClearOtpRequested value) clearOtpRequested,
     required TResult Function(GetAllServiceRequested value)
         getAllServiceRequested,
+    required TResult Function(RegisterVendor value) registerVendor,
   }) {
     return generateOtp(this);
   }
@@ -1550,6 +1953,7 @@ class _$GenerateOtpImpl implements GenerateOtp {
     TResult? Function(VerifyOtp value)? verifyOtp,
     TResult? Function(ClearOtpRequested value)? clearOtpRequested,
     TResult? Function(GetAllServiceRequested value)? getAllServiceRequested,
+    TResult? Function(RegisterVendor value)? registerVendor,
   }) {
     return generateOtp?.call(this);
   }
@@ -1568,6 +1972,7 @@ class _$GenerateOtpImpl implements GenerateOtp {
     TResult Function(VerifyOtp value)? verifyOtp,
     TResult Function(ClearOtpRequested value)? clearOtpRequested,
     TResult Function(GetAllServiceRequested value)? getAllServiceRequested,
+    TResult Function(RegisterVendor value)? registerVendor,
     required TResult orElse(),
   }) {
     if (generateOtp != null) {
@@ -1676,6 +2081,20 @@ class _$VerifyOtpImpl implements VerifyOtp {
     required TResult Function(String mobile, String otp) verifyOtp,
     required TResult Function() clearOtpRequested,
     required TResult Function() getAllServiceRequested,
+    required TResult Function(
+            String vendorName,
+            int serviceId,
+            int? categoryId,
+            String ownerName,
+            String regMobileNo,
+            String email,
+            String? altNo,
+            int cityId,
+            int areaId,
+            double latitude,
+            double longitude,
+            File? logo)
+        registerVendor,
   }) {
     return verifyOtp(mobile, otp);
   }
@@ -1694,6 +2113,20 @@ class _$VerifyOtpImpl implements VerifyOtp {
     TResult? Function(String mobile, String otp)? verifyOtp,
     TResult? Function()? clearOtpRequested,
     TResult? Function()? getAllServiceRequested,
+    TResult? Function(
+            String vendorName,
+            int serviceId,
+            int? categoryId,
+            String ownerName,
+            String regMobileNo,
+            String email,
+            String? altNo,
+            int cityId,
+            int areaId,
+            double latitude,
+            double longitude,
+            File? logo)?
+        registerVendor,
   }) {
     return verifyOtp?.call(mobile, otp);
   }
@@ -1712,6 +2145,20 @@ class _$VerifyOtpImpl implements VerifyOtp {
     TResult Function(String mobile, String otp)? verifyOtp,
     TResult Function()? clearOtpRequested,
     TResult Function()? getAllServiceRequested,
+    TResult Function(
+            String vendorName,
+            int serviceId,
+            int? categoryId,
+            String ownerName,
+            String regMobileNo,
+            String email,
+            String? altNo,
+            int cityId,
+            int areaId,
+            double latitude,
+            double longitude,
+            File? logo)?
+        registerVendor,
     required TResult orElse(),
   }) {
     if (verifyOtp != null) {
@@ -1735,6 +2182,7 @@ class _$VerifyOtpImpl implements VerifyOtp {
     required TResult Function(ClearOtpRequested value) clearOtpRequested,
     required TResult Function(GetAllServiceRequested value)
         getAllServiceRequested,
+    required TResult Function(RegisterVendor value) registerVendor,
   }) {
     return verifyOtp(this);
   }
@@ -1753,6 +2201,7 @@ class _$VerifyOtpImpl implements VerifyOtp {
     TResult? Function(VerifyOtp value)? verifyOtp,
     TResult? Function(ClearOtpRequested value)? clearOtpRequested,
     TResult? Function(GetAllServiceRequested value)? getAllServiceRequested,
+    TResult? Function(RegisterVendor value)? registerVendor,
   }) {
     return verifyOtp?.call(this);
   }
@@ -1771,6 +2220,7 @@ class _$VerifyOtpImpl implements VerifyOtp {
     TResult Function(VerifyOtp value)? verifyOtp,
     TResult Function(ClearOtpRequested value)? clearOtpRequested,
     TResult Function(GetAllServiceRequested value)? getAllServiceRequested,
+    TResult Function(RegisterVendor value)? registerVendor,
     required TResult orElse(),
   }) {
     if (verifyOtp != null) {
@@ -1847,6 +2297,20 @@ class _$ClearOtpRequestedImpl implements ClearOtpRequested {
     required TResult Function(String mobile, String otp) verifyOtp,
     required TResult Function() clearOtpRequested,
     required TResult Function() getAllServiceRequested,
+    required TResult Function(
+            String vendorName,
+            int serviceId,
+            int? categoryId,
+            String ownerName,
+            String regMobileNo,
+            String email,
+            String? altNo,
+            int cityId,
+            int areaId,
+            double latitude,
+            double longitude,
+            File? logo)
+        registerVendor,
   }) {
     return clearOtpRequested();
   }
@@ -1865,6 +2329,20 @@ class _$ClearOtpRequestedImpl implements ClearOtpRequested {
     TResult? Function(String mobile, String otp)? verifyOtp,
     TResult? Function()? clearOtpRequested,
     TResult? Function()? getAllServiceRequested,
+    TResult? Function(
+            String vendorName,
+            int serviceId,
+            int? categoryId,
+            String ownerName,
+            String regMobileNo,
+            String email,
+            String? altNo,
+            int cityId,
+            int areaId,
+            double latitude,
+            double longitude,
+            File? logo)?
+        registerVendor,
   }) {
     return clearOtpRequested?.call();
   }
@@ -1883,6 +2361,20 @@ class _$ClearOtpRequestedImpl implements ClearOtpRequested {
     TResult Function(String mobile, String otp)? verifyOtp,
     TResult Function()? clearOtpRequested,
     TResult Function()? getAllServiceRequested,
+    TResult Function(
+            String vendorName,
+            int serviceId,
+            int? categoryId,
+            String ownerName,
+            String regMobileNo,
+            String email,
+            String? altNo,
+            int cityId,
+            int areaId,
+            double latitude,
+            double longitude,
+            File? logo)?
+        registerVendor,
     required TResult orElse(),
   }) {
     if (clearOtpRequested != null) {
@@ -1906,6 +2398,7 @@ class _$ClearOtpRequestedImpl implements ClearOtpRequested {
     required TResult Function(ClearOtpRequested value) clearOtpRequested,
     required TResult Function(GetAllServiceRequested value)
         getAllServiceRequested,
+    required TResult Function(RegisterVendor value) registerVendor,
   }) {
     return clearOtpRequested(this);
   }
@@ -1924,6 +2417,7 @@ class _$ClearOtpRequestedImpl implements ClearOtpRequested {
     TResult? Function(VerifyOtp value)? verifyOtp,
     TResult? Function(ClearOtpRequested value)? clearOtpRequested,
     TResult? Function(GetAllServiceRequested value)? getAllServiceRequested,
+    TResult? Function(RegisterVendor value)? registerVendor,
   }) {
     return clearOtpRequested?.call(this);
   }
@@ -1942,6 +2436,7 @@ class _$ClearOtpRequestedImpl implements ClearOtpRequested {
     TResult Function(VerifyOtp value)? verifyOtp,
     TResult Function(ClearOtpRequested value)? clearOtpRequested,
     TResult Function(GetAllServiceRequested value)? getAllServiceRequested,
+    TResult Function(RegisterVendor value)? registerVendor,
     required TResult orElse(),
   }) {
     if (clearOtpRequested != null) {
@@ -2011,6 +2506,20 @@ class _$GetAllServiceRequestedImpl implements GetAllServiceRequested {
     required TResult Function(String mobile, String otp) verifyOtp,
     required TResult Function() clearOtpRequested,
     required TResult Function() getAllServiceRequested,
+    required TResult Function(
+            String vendorName,
+            int serviceId,
+            int? categoryId,
+            String ownerName,
+            String regMobileNo,
+            String email,
+            String? altNo,
+            int cityId,
+            int areaId,
+            double latitude,
+            double longitude,
+            File? logo)
+        registerVendor,
   }) {
     return getAllServiceRequested();
   }
@@ -2029,6 +2538,20 @@ class _$GetAllServiceRequestedImpl implements GetAllServiceRequested {
     TResult? Function(String mobile, String otp)? verifyOtp,
     TResult? Function()? clearOtpRequested,
     TResult? Function()? getAllServiceRequested,
+    TResult? Function(
+            String vendorName,
+            int serviceId,
+            int? categoryId,
+            String ownerName,
+            String regMobileNo,
+            String email,
+            String? altNo,
+            int cityId,
+            int areaId,
+            double latitude,
+            double longitude,
+            File? logo)?
+        registerVendor,
   }) {
     return getAllServiceRequested?.call();
   }
@@ -2047,6 +2570,20 @@ class _$GetAllServiceRequestedImpl implements GetAllServiceRequested {
     TResult Function(String mobile, String otp)? verifyOtp,
     TResult Function()? clearOtpRequested,
     TResult Function()? getAllServiceRequested,
+    TResult Function(
+            String vendorName,
+            int serviceId,
+            int? categoryId,
+            String ownerName,
+            String regMobileNo,
+            String email,
+            String? altNo,
+            int cityId,
+            int areaId,
+            double latitude,
+            double longitude,
+            File? logo)?
+        registerVendor,
     required TResult orElse(),
   }) {
     if (getAllServiceRequested != null) {
@@ -2070,6 +2607,7 @@ class _$GetAllServiceRequestedImpl implements GetAllServiceRequested {
     required TResult Function(ClearOtpRequested value) clearOtpRequested,
     required TResult Function(GetAllServiceRequested value)
         getAllServiceRequested,
+    required TResult Function(RegisterVendor value) registerVendor,
   }) {
     return getAllServiceRequested(this);
   }
@@ -2088,6 +2626,7 @@ class _$GetAllServiceRequestedImpl implements GetAllServiceRequested {
     TResult? Function(VerifyOtp value)? verifyOtp,
     TResult? Function(ClearOtpRequested value)? clearOtpRequested,
     TResult? Function(GetAllServiceRequested value)? getAllServiceRequested,
+    TResult? Function(RegisterVendor value)? registerVendor,
   }) {
     return getAllServiceRequested?.call(this);
   }
@@ -2106,6 +2645,7 @@ class _$GetAllServiceRequestedImpl implements GetAllServiceRequested {
     TResult Function(VerifyOtp value)? verifyOtp,
     TResult Function(ClearOtpRequested value)? clearOtpRequested,
     TResult Function(GetAllServiceRequested value)? getAllServiceRequested,
+    TResult Function(RegisterVendor value)? registerVendor,
     required TResult orElse(),
   }) {
     if (getAllServiceRequested != null) {
@@ -2117,6 +2657,405 @@ class _$GetAllServiceRequestedImpl implements GetAllServiceRequested {
 
 abstract class GetAllServiceRequested implements AuthenticationEvent {
   const factory GetAllServiceRequested() = _$GetAllServiceRequestedImpl;
+}
+
+/// @nodoc
+abstract class _$$RegisterVendorImplCopyWith<$Res> {
+  factory _$$RegisterVendorImplCopyWith(_$RegisterVendorImpl value,
+          $Res Function(_$RegisterVendorImpl) then) =
+      __$$RegisterVendorImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call(
+      {String vendorName,
+      int serviceId,
+      int? categoryId,
+      String ownerName,
+      String regMobileNo,
+      String email,
+      String? altNo,
+      int cityId,
+      int areaId,
+      double latitude,
+      double longitude,
+      File? logo});
+}
+
+/// @nodoc
+class __$$RegisterVendorImplCopyWithImpl<$Res>
+    extends _$AuthenticationEventCopyWithImpl<$Res, _$RegisterVendorImpl>
+    implements _$$RegisterVendorImplCopyWith<$Res> {
+  __$$RegisterVendorImplCopyWithImpl(
+      _$RegisterVendorImpl _value, $Res Function(_$RegisterVendorImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of AuthenticationEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? vendorName = null,
+    Object? serviceId = null,
+    Object? categoryId = freezed,
+    Object? ownerName = null,
+    Object? regMobileNo = null,
+    Object? email = null,
+    Object? altNo = freezed,
+    Object? cityId = null,
+    Object? areaId = null,
+    Object? latitude = null,
+    Object? longitude = null,
+    Object? logo = freezed,
+  }) {
+    return _then(_$RegisterVendorImpl(
+      vendorName: null == vendorName
+          ? _value.vendorName
+          : vendorName // ignore: cast_nullable_to_non_nullable
+              as String,
+      serviceId: null == serviceId
+          ? _value.serviceId
+          : serviceId // ignore: cast_nullable_to_non_nullable
+              as int,
+      categoryId: freezed == categoryId
+          ? _value.categoryId
+          : categoryId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      ownerName: null == ownerName
+          ? _value.ownerName
+          : ownerName // ignore: cast_nullable_to_non_nullable
+              as String,
+      regMobileNo: null == regMobileNo
+          ? _value.regMobileNo
+          : regMobileNo // ignore: cast_nullable_to_non_nullable
+              as String,
+      email: null == email
+          ? _value.email
+          : email // ignore: cast_nullable_to_non_nullable
+              as String,
+      altNo: freezed == altNo
+          ? _value.altNo
+          : altNo // ignore: cast_nullable_to_non_nullable
+              as String?,
+      cityId: null == cityId
+          ? _value.cityId
+          : cityId // ignore: cast_nullable_to_non_nullable
+              as int,
+      areaId: null == areaId
+          ? _value.areaId
+          : areaId // ignore: cast_nullable_to_non_nullable
+              as int,
+      latitude: null == latitude
+          ? _value.latitude
+          : latitude // ignore: cast_nullable_to_non_nullable
+              as double,
+      longitude: null == longitude
+          ? _value.longitude
+          : longitude // ignore: cast_nullable_to_non_nullable
+              as double,
+      logo: freezed == logo
+          ? _value.logo
+          : logo // ignore: cast_nullable_to_non_nullable
+              as File?,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$RegisterVendorImpl implements RegisterVendor {
+  const _$RegisterVendorImpl(
+      {required this.vendorName,
+      required this.serviceId,
+      this.categoryId,
+      required this.ownerName,
+      required this.regMobileNo,
+      required this.email,
+      this.altNo,
+      required this.cityId,
+      required this.areaId,
+      required this.latitude,
+      required this.longitude,
+      this.logo});
+
+  @override
+  final String vendorName;
+  @override
+  final int serviceId;
+  @override
+  final int? categoryId;
+  @override
+  final String ownerName;
+  @override
+  final String regMobileNo;
+  @override
+  final String email;
+  @override
+  final String? altNo;
+  @override
+  final int cityId;
+  @override
+  final int areaId;
+  @override
+  final double latitude;
+  @override
+  final double longitude;
+  @override
+  final File? logo;
+
+  @override
+  String toString() {
+    return 'AuthenticationEvent.registerVendor(vendorName: $vendorName, serviceId: $serviceId, categoryId: $categoryId, ownerName: $ownerName, regMobileNo: $regMobileNo, email: $email, altNo: $altNo, cityId: $cityId, areaId: $areaId, latitude: $latitude, longitude: $longitude, logo: $logo)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$RegisterVendorImpl &&
+            (identical(other.vendorName, vendorName) ||
+                other.vendorName == vendorName) &&
+            (identical(other.serviceId, serviceId) ||
+                other.serviceId == serviceId) &&
+            (identical(other.categoryId, categoryId) ||
+                other.categoryId == categoryId) &&
+            (identical(other.ownerName, ownerName) ||
+                other.ownerName == ownerName) &&
+            (identical(other.regMobileNo, regMobileNo) ||
+                other.regMobileNo == regMobileNo) &&
+            (identical(other.email, email) || other.email == email) &&
+            (identical(other.altNo, altNo) || other.altNo == altNo) &&
+            (identical(other.cityId, cityId) || other.cityId == cityId) &&
+            (identical(other.areaId, areaId) || other.areaId == areaId) &&
+            (identical(other.latitude, latitude) ||
+                other.latitude == latitude) &&
+            (identical(other.longitude, longitude) ||
+                other.longitude == longitude) &&
+            (identical(other.logo, logo) || other.logo == logo));
+  }
+
+  @override
+  int get hashCode => Object.hash(
+      runtimeType,
+      vendorName,
+      serviceId,
+      categoryId,
+      ownerName,
+      regMobileNo,
+      email,
+      altNo,
+      cityId,
+      areaId,
+      latitude,
+      longitude,
+      logo);
+
+  /// Create a copy of AuthenticationEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$RegisterVendorImplCopyWith<_$RegisterVendorImpl> get copyWith =>
+      __$$RegisterVendorImplCopyWithImpl<_$RegisterVendorImpl>(
+          this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(String value) emailChanged,
+    required TResult Function(String value) passwordChanged,
+    required TResult Function() emailLoginPressed,
+    required TResult Function() loader,
+    required TResult Function(String value) otpChanged,
+    required TResult Function() resendOtp,
+    required TResult Function(int value) updateCountdown,
+    required TResult Function(String mobile) generateOtp,
+    required TResult Function(String mobile, String otp) verifyOtp,
+    required TResult Function() clearOtpRequested,
+    required TResult Function() getAllServiceRequested,
+    required TResult Function(
+            String vendorName,
+            int serviceId,
+            int? categoryId,
+            String ownerName,
+            String regMobileNo,
+            String email,
+            String? altNo,
+            int cityId,
+            int areaId,
+            double latitude,
+            double longitude,
+            File? logo)
+        registerVendor,
+  }) {
+    return registerVendor(vendorName, serviceId, categoryId, ownerName,
+        regMobileNo, email, altNo, cityId, areaId, latitude, longitude, logo);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(String value)? emailChanged,
+    TResult? Function(String value)? passwordChanged,
+    TResult? Function()? emailLoginPressed,
+    TResult? Function()? loader,
+    TResult? Function(String value)? otpChanged,
+    TResult? Function()? resendOtp,
+    TResult? Function(int value)? updateCountdown,
+    TResult? Function(String mobile)? generateOtp,
+    TResult? Function(String mobile, String otp)? verifyOtp,
+    TResult? Function()? clearOtpRequested,
+    TResult? Function()? getAllServiceRequested,
+    TResult? Function(
+            String vendorName,
+            int serviceId,
+            int? categoryId,
+            String ownerName,
+            String regMobileNo,
+            String email,
+            String? altNo,
+            int cityId,
+            int areaId,
+            double latitude,
+            double longitude,
+            File? logo)?
+        registerVendor,
+  }) {
+    return registerVendor?.call(vendorName, serviceId, categoryId, ownerName,
+        regMobileNo, email, altNo, cityId, areaId, latitude, longitude, logo);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(String value)? emailChanged,
+    TResult Function(String value)? passwordChanged,
+    TResult Function()? emailLoginPressed,
+    TResult Function()? loader,
+    TResult Function(String value)? otpChanged,
+    TResult Function()? resendOtp,
+    TResult Function(int value)? updateCountdown,
+    TResult Function(String mobile)? generateOtp,
+    TResult Function(String mobile, String otp)? verifyOtp,
+    TResult Function()? clearOtpRequested,
+    TResult Function()? getAllServiceRequested,
+    TResult Function(
+            String vendorName,
+            int serviceId,
+            int? categoryId,
+            String ownerName,
+            String regMobileNo,
+            String email,
+            String? altNo,
+            int cityId,
+            int areaId,
+            double latitude,
+            double longitude,
+            File? logo)?
+        registerVendor,
+    required TResult orElse(),
+  }) {
+    if (registerVendor != null) {
+      return registerVendor(vendorName, serviceId, categoryId, ownerName,
+          regMobileNo, email, altNo, cityId, areaId, latitude, longitude, logo);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(EmailChanged value) emailChanged,
+    required TResult Function(PasswordChanged value) passwordChanged,
+    required TResult Function(EmailLoginPressed value) emailLoginPressed,
+    required TResult Function(Circle value) loader,
+    required TResult Function(OtpChanged value) otpChanged,
+    required TResult Function(ResendOtp value) resendOtp,
+    required TResult Function(_UpdateCountdown value) updateCountdown,
+    required TResult Function(GenerateOtp value) generateOtp,
+    required TResult Function(VerifyOtp value) verifyOtp,
+    required TResult Function(ClearOtpRequested value) clearOtpRequested,
+    required TResult Function(GetAllServiceRequested value)
+        getAllServiceRequested,
+    required TResult Function(RegisterVendor value) registerVendor,
+  }) {
+    return registerVendor(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(EmailChanged value)? emailChanged,
+    TResult? Function(PasswordChanged value)? passwordChanged,
+    TResult? Function(EmailLoginPressed value)? emailLoginPressed,
+    TResult? Function(Circle value)? loader,
+    TResult? Function(OtpChanged value)? otpChanged,
+    TResult? Function(ResendOtp value)? resendOtp,
+    TResult? Function(_UpdateCountdown value)? updateCountdown,
+    TResult? Function(GenerateOtp value)? generateOtp,
+    TResult? Function(VerifyOtp value)? verifyOtp,
+    TResult? Function(ClearOtpRequested value)? clearOtpRequested,
+    TResult? Function(GetAllServiceRequested value)? getAllServiceRequested,
+    TResult? Function(RegisterVendor value)? registerVendor,
+  }) {
+    return registerVendor?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(EmailChanged value)? emailChanged,
+    TResult Function(PasswordChanged value)? passwordChanged,
+    TResult Function(EmailLoginPressed value)? emailLoginPressed,
+    TResult Function(Circle value)? loader,
+    TResult Function(OtpChanged value)? otpChanged,
+    TResult Function(ResendOtp value)? resendOtp,
+    TResult Function(_UpdateCountdown value)? updateCountdown,
+    TResult Function(GenerateOtp value)? generateOtp,
+    TResult Function(VerifyOtp value)? verifyOtp,
+    TResult Function(ClearOtpRequested value)? clearOtpRequested,
+    TResult Function(GetAllServiceRequested value)? getAllServiceRequested,
+    TResult Function(RegisterVendor value)? registerVendor,
+    required TResult orElse(),
+  }) {
+    if (registerVendor != null) {
+      return registerVendor(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class RegisterVendor implements AuthenticationEvent {
+  const factory RegisterVendor(
+      {required final String vendorName,
+      required final int serviceId,
+      final int? categoryId,
+      required final String ownerName,
+      required final String regMobileNo,
+      required final String email,
+      final String? altNo,
+      required final int cityId,
+      required final int areaId,
+      required final double latitude,
+      required final double longitude,
+      final File? logo}) = _$RegisterVendorImpl;
+
+  String get vendorName;
+  int get serviceId;
+  int? get categoryId;
+  String get ownerName;
+  String get regMobileNo;
+  String get email;
+  String? get altNo;
+  int get cityId;
+  int get areaId;
+  double get latitude;
+  double get longitude;
+  File? get logo;
+
+  /// Create a copy of AuthenticationEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$RegisterVendorImplCopyWith<_$RegisterVendorImpl> get copyWith =>
+      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
@@ -2135,6 +3074,8 @@ mixin _$AuthenticationState {
   String? get errorMessage => throw _privateConstructorUsedError;
   List<Map<String, dynamic>>? get services =>
       throw _privateConstructorUsedError;
+  Option<Either<MainFailure, VendorRegistrationResponseModel>>
+      get vendorRegistrationResult => throw _privateConstructorUsedError;
 
   /// Create a copy of AuthenticationState
   /// with the given fields replaced by the non-null parameter values.
@@ -2161,7 +3102,9 @@ abstract class $AuthenticationStateCopyWith<$Res> {
       Option<Either<MainFailure, LoginResponseModel>> loginResult,
       bool otpRequested,
       String? errorMessage,
-      List<Map<String, dynamic>>? services});
+      List<Map<String, dynamic>>? services,
+      Option<Either<MainFailure, VendorRegistrationResponseModel>>
+          vendorRegistrationResult});
 }
 
 /// @nodoc
@@ -2191,6 +3134,7 @@ class _$AuthenticationStateCopyWithImpl<$Res, $Val extends AuthenticationState>
     Object? otpRequested = null,
     Object? errorMessage = freezed,
     Object? services = freezed,
+    Object? vendorRegistrationResult = null,
   }) {
     return _then(_value.copyWith(
       loading: null == loading
@@ -2241,6 +3185,10 @@ class _$AuthenticationStateCopyWithImpl<$Res, $Val extends AuthenticationState>
           ? _value.services
           : services // ignore: cast_nullable_to_non_nullable
               as List<Map<String, dynamic>>?,
+      vendorRegistrationResult: null == vendorRegistrationResult
+          ? _value.vendorRegistrationResult
+          : vendorRegistrationResult // ignore: cast_nullable_to_non_nullable
+              as Option<Either<MainFailure, VendorRegistrationResponseModel>>,
     ) as $Val);
   }
 }
@@ -2265,7 +3213,9 @@ abstract class _$$AuthenticationStateImplCopyWith<$Res>
       Option<Either<MainFailure, LoginResponseModel>> loginResult,
       bool otpRequested,
       String? errorMessage,
-      List<Map<String, dynamic>>? services});
+      List<Map<String, dynamic>>? services,
+      Option<Either<MainFailure, VendorRegistrationResponseModel>>
+          vendorRegistrationResult});
 }
 
 /// @nodoc
@@ -2293,6 +3243,7 @@ class __$$AuthenticationStateImplCopyWithImpl<$Res>
     Object? otpRequested = null,
     Object? errorMessage = freezed,
     Object? services = freezed,
+    Object? vendorRegistrationResult = null,
   }) {
     return _then(_$AuthenticationStateImpl(
       loading: null == loading
@@ -2343,6 +3294,10 @@ class __$$AuthenticationStateImplCopyWithImpl<$Res>
           ? _value._services
           : services // ignore: cast_nullable_to_non_nullable
               as List<Map<String, dynamic>>?,
+      vendorRegistrationResult: null == vendorRegistrationResult
+          ? _value.vendorRegistrationResult
+          : vendorRegistrationResult // ignore: cast_nullable_to_non_nullable
+              as Option<Either<MainFailure, VendorRegistrationResponseModel>>,
     ));
   }
 }
@@ -2362,7 +3317,8 @@ class _$AuthenticationStateImpl implements _AuthenticationState {
       required this.loginResult,
       required this.otpRequested,
       this.errorMessage,
-      final List<Map<String, dynamic>>? services})
+      final List<Map<String, dynamic>>? services,
+      required this.vendorRegistrationResult})
       : _services = services;
 
   @override
@@ -2398,8 +3354,12 @@ class _$AuthenticationStateImpl implements _AuthenticationState {
   }
 
   @override
+  final Option<Either<MainFailure, VendorRegistrationResponseModel>>
+      vendorRegistrationResult;
+
+  @override
   String toString() {
-    return 'AuthenticationState(loading: $loading, autovalidateMode: $autovalidateMode, otpValue: $otpValue, otpErrorText: $otpErrorText, countdownSeconds: $countdownSeconds, email: $email, password: $password, phone: $phone, loginResult: $loginResult, otpRequested: $otpRequested, errorMessage: $errorMessage, services: $services)';
+    return 'AuthenticationState(loading: $loading, autovalidateMode: $autovalidateMode, otpValue: $otpValue, otpErrorText: $otpErrorText, countdownSeconds: $countdownSeconds, email: $email, password: $password, phone: $phone, loginResult: $loginResult, otpRequested: $otpRequested, errorMessage: $errorMessage, services: $services, vendorRegistrationResult: $vendorRegistrationResult)';
   }
 
   @override
@@ -2426,7 +3386,10 @@ class _$AuthenticationStateImpl implements _AuthenticationState {
                 other.otpRequested == otpRequested) &&
             (identical(other.errorMessage, errorMessage) ||
                 other.errorMessage == errorMessage) &&
-            const DeepCollectionEquality().equals(other._services, _services));
+            const DeepCollectionEquality().equals(other._services, _services) &&
+            (identical(
+                    other.vendorRegistrationResult, vendorRegistrationResult) ||
+                other.vendorRegistrationResult == vendorRegistrationResult));
   }
 
   @override
@@ -2443,7 +3406,8 @@ class _$AuthenticationStateImpl implements _AuthenticationState {
       loginResult,
       otpRequested,
       errorMessage,
-      const DeepCollectionEquality().hash(_services));
+      const DeepCollectionEquality().hash(_services),
+      vendorRegistrationResult);
 
   /// Create a copy of AuthenticationState
   /// with the given fields replaced by the non-null parameter values.
@@ -2469,7 +3433,10 @@ abstract class _AuthenticationState implements AuthenticationState {
           loginResult,
       required final bool otpRequested,
       final String? errorMessage,
-      final List<Map<String, dynamic>>? services}) = _$AuthenticationStateImpl;
+      final List<Map<String, dynamic>>? services,
+      required final Option<
+              Either<MainFailure, VendorRegistrationResponseModel>>
+          vendorRegistrationResult}) = _$AuthenticationStateImpl;
 
   @override
   bool get loading;
@@ -2495,6 +3462,9 @@ abstract class _AuthenticationState implements AuthenticationState {
   String? get errorMessage;
   @override
   List<Map<String, dynamic>>? get services;
+  @override
+  Option<Either<MainFailure, VendorRegistrationResponseModel>>
+      get vendorRegistrationResult;
 
   /// Create a copy of AuthenticationState
   /// with the given fields replaced by the non-null parameter values.

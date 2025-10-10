@@ -23,4 +23,7 @@ class Urls {
   static const logout = 'logout';
   static const changeVendorStatus = 'change-vendor-status';
   static const getAllService = 'get-all-service';
+  static const registerVendor = 'register-vendor';
+  static const getVendorOrderNotifications =
+      'v2/get-vendor-order-notifications';
 }

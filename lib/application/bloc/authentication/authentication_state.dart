@@ -15,6 +15,7 @@ class AuthenticationState with _$AuthenticationState {
     required bool otpRequested,
     String? errorMessage,
     List<Map<String, dynamic>>? services,
+    required Option<Either<MainFailure, VendorRegistrationResponseModel>> vendorRegistrationResult,
   }) = _AuthenticationState;
   factory AuthenticationState.initial() => AuthenticationState(
         loading: false,
@@ -29,5 +30,6 @@ class AuthenticationState with _$AuthenticationState {
         errorMessage: null,
         services: null,
         phone: '',
+        vendorRegistrationResult: none(),
       );
 }

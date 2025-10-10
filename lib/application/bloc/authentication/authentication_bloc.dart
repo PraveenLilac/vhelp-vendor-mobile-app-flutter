@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:bloc/bloc.dart';
 import 'package:dartz/dartz.dart';
@@ -12,8 +13,10 @@ import '../../../domain/core/di/injection.dart';
 import '../../../domain/core/failures/failures.dart';
 import '../../../domain/models/login_request_model.dart';
 import '../../../domain/models/user_model.dart';
-import '../../../domain/repositories/i_authentication_repository.dart';
-import '../../../domain/repositories/i_profile_repository.dart';
+import '../../../domain/models/vendor_registration_request_model.dart';
+import '../../../domain/models/vendor_registration_response_model.dart';
+import '../../../domain/facade/i_authentication_facade.dart';
+import '../../../domain/facade/i_profile_facade.dart';
 
 part 'authentication_event.dart';
 part 'authentication_state.dart';
@@ -39,6 +42,7 @@ class AuthenticationBloc
     on<ClearOtpRequested>(
         (event, emit) => emit(state.copyWith(otpRequested: false)));
     on<GetAllServiceRequested>(_onGetAllServiceRequested);
+    on<RegisterVendor>(_onRegisterVendor);
   }
   void _loader(
     AuthenticationEvent event,
@@ -56,6 +60,55 @@ class AuthenticationBloc
     res.fold(
       (l) => emit(state.copyWith(loading: false, errorMessage: l.errorMsg)),
       (list) => emit(state.copyWith(loading: false, services: list)),
+    );
+  }
+
+  Future<void> _onRegisterVendor(
+      RegisterVendor event, Emitter<AuthenticationState> emit) async {
+    emit(state.copyWith(loading: true));
+    
+    final request = VendorRegistrationRequestModel(
+      vendorName: event.vendorName,
+      serviceId: event.serviceId,
+      categoryId: event.categoryId,
+      ownerName: event.ownerName,
+      regMobileNo: event.regMobileNo,
+      email: event.email,
+      altNo: event.altNo,
+      cityId: event.cityId,
+      areaId: event.areaId,
+      latitude: event.latitude,
+      longitude: event.longitude,
+      logo: event.logo,
+    );
+
+    final result = await _authenticationRepository.registerVendor(request);
+    
+    emit(state.copyWith(
+      loading: false,
+      vendorRegistrationResult: some(result),
+    ));
+
+    result.fold(
+      (failure) {
+        emit(state.copyWith(
+          errorMessage: failure.errorMsg,
+          vendorRegistrationResult: none(),
+        ));
+      },
+      (response) {
+        if (response.isSuccess) {
+          emit(state.copyWith(
+            errorMessage: null,
+            vendorRegistrationResult: none(),
+          ));
+        } else {
+          emit(state.copyWith(
+            errorMessage: response.errormessage,
+            vendorRegistrationResult: none(),
+          ));
+        }
+      },
     );
   }
 

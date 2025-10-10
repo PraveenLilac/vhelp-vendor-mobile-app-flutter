@@ -9,6 +9,7 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:uuid/uuid.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/application/core/utils/dimensions.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/colors.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/styles.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/images.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/spinkit_indicator.dart';
@@ -117,7 +118,7 @@ class SelectLocationFromMapState extends State<SelectLocationFromMap> {
     await showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text('Location Permission Required'),
+        title: const Text('Location Permission Required'),
         content: Text(
           'Location permissions are permanently denied. Please enable them in settings to use the full functionality.',
           style: poppinsRegular.copyWith(
@@ -411,9 +412,8 @@ class SelectLocationFromMapState extends State<SelectLocationFromMap> {
                                     MediaQuery.of(context).size.width * 0.10,
                               ),
                               height: 50,
-                              decoration: BoxDecoration(
-                                color: Theme.of(context).primaryColor,
-                                borderRadius: BorderRadius.circular(10),
+                              decoration: const BoxDecoration(
+                                color: AppColors.lightGreen,
                               ),
                               child: const Text(
                                 'Confirm',
@@ -520,7 +520,7 @@ class AddressSearch extends SearchDelegate<Suggestion> {
                 ),
                 itemCount: snapshot.data!.length,
               )
-            : SizedBox(
+            : const SizedBox(
                 height: 100,
                 child: Center(
                   child: SpinKitIndicator(type: SpinKitType.circle),
@@ -546,7 +546,7 @@ class AddressSearch extends SearchDelegate<Suggestion> {
                 ),
                 itemCount: snapshot.data!.length,
               )
-            : SizedBox(
+            : const SizedBox(
                 height: 100,
                 child: Center(
                   child: SpinKitIndicator(type: SpinKitType.circle),

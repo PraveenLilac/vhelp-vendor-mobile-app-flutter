@@ -93,7 +93,10 @@ class _ApprovalPendingPageState extends State<ApprovalPendingPage> {
                 delay: Duration(milliseconds: 500),
                 child: CustomButton(
                   onPress: () {
-                    CustomNavigator.navigate(const LoginScreen());
+                    Navigator.of(context).pushAndRemoveUntil(
+                      MaterialPageRoute(builder: (_) => const LoginScreen()),
+                      (Route<dynamic> route) => false,
+                    );
                   },
                   color: Colors.grey.shade300,
                   widget: Container(

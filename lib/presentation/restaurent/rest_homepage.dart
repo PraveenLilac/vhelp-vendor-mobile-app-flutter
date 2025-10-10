@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/application/bloc/home_bloc/home_bloc_bloc.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/application/bloc/home_data_bloc/home_data_bloc.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/application/bloc/profile/profile_bloc.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/home/models/drawer_model.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/home/models/rest_order_model.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/animation/entry_animation.dart';
@@ -46,6 +48,15 @@ class _RestHomePageState extends State<RestHomePage>
     super.initState();
     tabController = TabController(length: 4, vsync: this);
     homeBloc = HomeBlocBloc()..add(const HomeBlocEvent.loadHomeData());
+    // context.read<HomeDataBloc>().add(GetVendorNotifications(
+    //       serviceCode: context
+    //               .read<ProfileBloc>()
+    //               .state
+    //               .loggedVendorDetails
+    //               ?.service
+    //               ?.slug ??
+    //           '',
+    //     ));
   }
 
   @override
@@ -95,7 +106,7 @@ class _RestHomePageState extends State<RestHomePage>
                   DashCard(index: 2, title: "2", subtitle: 'Ready'),
                   DashCard(index: 3, title: "6", subtitle: 'Delivered'),
                 ],
-                bottomWidget: SizedBox(
+                bottomWidget: const SizedBox(
                   height: 23,
                 ),
                 pages: [

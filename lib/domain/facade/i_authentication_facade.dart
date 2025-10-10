@@ -3,6 +3,8 @@ import 'package:vhelp_vendor_mobile_app_flutter/domain/core/failures/failures.da
 
 import '../models/login_request_model.dart';
 import '../models/user_model.dart';
+import '../models/vendor_registration_request_model.dart';
+import '../models/vendor_registration_response_model.dart';
 
 abstract class IAuthenticationRepository {
   Future<Either<MainFailure, LoginResponseModel>> emailLogin(
@@ -19,4 +21,8 @@ abstract class IAuthenticationRepository {
   });
 
   Future<Either<MainFailure, List<Map<String, dynamic>>>> getAllService();
+
+  Future<Either<MainFailure, VendorRegistrationResponseModel>> registerVendor(
+    VendorRegistrationRequestModel request,
+  );
 }

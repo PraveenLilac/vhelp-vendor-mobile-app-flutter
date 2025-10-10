@@ -3,11 +3,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/application/bloc/home_bloc/home_bloc_bloc.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/application/bloc/home_data_bloc/home_data_bloc.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/application/core/app_details.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/core/di/injection.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/models/notification_models.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/models/review_models.dart';
-import 'package:vhelp_vendor_mobile_app_flutter/domain/repositories/i_profile_repository.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/domain/facade/i_profile_facade.dart';
 import 'dart:convert';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/models/vendor_details.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/models/transaction_report.dart';
@@ -104,6 +105,11 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
         AppDetails.globalNavigatorKey.currentContext!
             .read<HomeBlocBloc>()
             .add(ChangeVendorStatus(r.data?.status ?? 0));
+        AppDetails.globalNavigatorKey.currentContext!
+            .read<HomeDataBloc>()
+            .add(GetVendorNotifications(
+              serviceCode: r.data?.service?.slug ?? '',
+            ));
       },
     );
   }

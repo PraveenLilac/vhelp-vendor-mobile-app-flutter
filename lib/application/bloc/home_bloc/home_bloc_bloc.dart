@@ -1,7 +1,7 @@
 import 'package:bloc/bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/home/models/rest_order_model.dart';
-import 'package:vhelp_vendor_mobile_app_flutter/domain/repositories/i_profile_repository.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/domain/facade/i_profile_facade.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/core/di/injection.dart';
 
 part 'home_bloc_event.dart';

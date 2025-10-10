@@ -1,9 +1,12 @@
 import 'package:dartz/dartz.dart';
+import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/core/failures/failures.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/models/login_request_model.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/models/user_model.dart';
-import 'package:vhelp_vendor_mobile_app_flutter/domain/repositories/i_authentication_repository.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/domain/models/vendor_registration_request_model.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/domain/models/vendor_registration_response_model.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/domain/facade/i_authentication_facade.dart';
 import '../../application/core/serveice/dio_client.dart';
 import '../../application/core/utils/urls.dart';
 
@@ -135,6 +138,47 @@ class AuthenticationRepository implements IAuthenticationRepository {
       ));
     } catch (e) {
       return Left(MainFailure.serverFailure(errorMsg: e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<MainFailure, VendorRegistrationResponseModel>> registerVendor(
+    VendorRegistrationRequestModel request,
+  ) async {
+    try {
+      FormData formData;
+      
+      if (request.logo != null) {
+        // If there's a logo file, use FormData for multipart upload
+        formData = FormData.fromMap({
+          ...request.toFormFields(),
+          'logo': await MultipartFile.fromFile(
+            request.logo!.path,
+            filename: 'logo.${request.logo!.path.split('.').last}',
+          ),
+        });
+      } else {
+        // If no logo, use regular form data
+        formData = FormData.fromMap(request.toFormFields());
+      }
+
+      final response = await _dioClient.post(
+        Urls.registerVendor,
+        data: formData,
+      );
+
+      if (response.statusCode == 200) {
+        final vendorResponse = VendorRegistrationResponseModel.fromJson(response.data);
+        return Right(vendorResponse);
+      } else {
+        return Left(MainFailure.serverFailure(
+          errorMsg: 'Server error: ${response.statusCode}',
+        ));
+      }
+    } catch (e) {
+      return Left(MainFailure.serverFailure(
+        errorMsg: 'Network error: ${e.toString()}',
+      ));
     }
   }
 }

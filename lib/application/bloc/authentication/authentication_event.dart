@@ -20,4 +20,18 @@ class AuthenticationEvent with _$AuthenticationEvent {
   const factory AuthenticationEvent.clearOtpRequested() = ClearOtpRequested;
   const factory AuthenticationEvent.getAllServiceRequested() =
       GetAllServiceRequested;
+  const factory AuthenticationEvent.registerVendor({
+    required String vendorName,
+    required int serviceId,
+    int? categoryId,
+    required String ownerName,
+    required String regMobileNo,
+    required String email,
+    String? altNo,
+    required int cityId,
+    required int areaId,
+    required double latitude,
+    required double longitude,
+    File? logo,
+  }) = RegisterVendor;
 }

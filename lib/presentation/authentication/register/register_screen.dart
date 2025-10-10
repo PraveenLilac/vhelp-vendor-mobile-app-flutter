@@ -32,9 +32,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final _tradeNameController = TextEditingController();
   final _emailController = TextEditingController();
   final _locationController = TextEditingController();
+  final _phoneController = TextEditingController();
 
   String? _selectedService;
   String? _selectedCategory;
+  String? _phoneNumber;
+  double? _latitude;
+  double? _longitude;
   final String screenKey = "register-screen";
 
   // Error states
@@ -44,6 +48,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   String? _categoryError;
   String? _locationError;
   String? _emailError;
+  String? _phoneError;
 
   List<String> _services = [];
   final List<String> _categories = [
@@ -284,74 +289,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       ),
                       SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
 
-                      // Category (conditional)
-                      if (_selectedService != null &&
-                          _selectedService != 'Maid Service')
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            EntryAnimation(
-                              screenKey: screenKey,
-                              delay: const Duration(milliseconds: 600),
-                              child: Text(
-                                "Category",
-                                style: poppinsMedium.copyWith(
-                                  color: Theme.of(context).shadowColor,
-                                  fontSize: Dimensions.fontSizeDefault,
-                                ),
-                              ),
-                            ),
-                            SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
-                            EntryAnimation(
-                              screenKey: screenKey,
-                              delay: const Duration(milliseconds: 600),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  CustomDropdown(
-                                    items: _categories,
-                                    selectedItem: _selectedCategory,
-                                    onChanged: (value) {
-                                      setState(() {
-                                        _selectedCategory = value;
-                                        _categoryError = null;
-                                      });
-                                    },
-                                    hintText: Text(
-                                      'Select Category',
-                                      style: poppinsRegular.copyWith(
-                                        fontSize: Dimensions.fontSizeDefault,
-                                        color: Theme.of(context).shadowColor,
-                                      ),
-                                    ),
-                                    iconPath: Images.arrow,
-                                    textStyle: poppinsRegular.copyWith(
-                                      fontSize: Dimensions.fontSizeDefault,
-                                      color: Theme.of(context).shadowColor,
-                                    ),
-                                    focusNode: FocusNode(),
-                                    focusColor:
-                                        Theme.of(context).secondaryHeaderColor,
-                                  ),
-                                  if (_categoryError != null)
-                                    Padding(
-                                      padding: const EdgeInsets.only(
-                                          top: 8.0, left: 12.0),
-                                      child: Text(
-                                        _categoryError!,
-                                        style: poppinsRegular.copyWith(
-                                          color: Colors.red,
-                                          fontSize: Dimensions.fontSizeSmall,
-                                        ),
-                                      ),
-                                    ),
-                                ],
-                              ),
-                            ),
-                            SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
-                          ],
-                        ),
-
                       // Location
                       EntryAnimation(
                         screenKey: screenKey,
@@ -386,6 +323,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                   setState(() {
                                     _locationController.text = result.address ??
                                         '${result.latitude}, ${result.longitude}';
+                                    _latitude = result.latitude;
+                                    _longitude = result.longitude;
                                     _locationError = null;
                                   });
                                 }
@@ -433,7 +372,32 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       EntryAnimation(
                         screenKey: screenKey,
                         delay: const Duration(milliseconds: 800),
-                        child: MobTextField(),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            MobTextField(
+                              controller: _phoneController,
+                              onChanged: (value) {
+                                setState(() {
+                                  _phoneNumber = value;
+                                  _phoneError = null;
+                                });
+                              },
+                            ),
+                            if (_phoneError != null)
+                              Padding(
+                                padding:
+                                    const EdgeInsets.only(top: 8.0, left: 12.0),
+                                child: Text(
+                                  _phoneError!,
+                                  style: poppinsRegular.copyWith(
+                                    color: Colors.red,
+                                    fontSize: Dimensions.fontSizeSmall,
+                                  ),
+                                ),
+                              ),
+                          ],
+                        ),
                       ),
                       SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
 
@@ -489,15 +453,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         delay: const Duration(milliseconds: 1000),
                         child: CustomButton(
                           onPress: () {
-                            _validateForm();
-                            CustomNavigator.navigate(const LogoUploadPage());
+                            _validateAndNavigate(context);
                           },
                           color: AppColors.lightGreen,
                           widget: Container(
                             height: height * 0.063,
                             child: Center(
                               child: Text(
-                                "Register",
+                                "Continue",
                                 style: poppinsBold.copyWith(
                                   color: Colors.white,
                                   fontSize: Dimensions.fontSizeDefault,
@@ -519,7 +482,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     );
   }
 
-  void _validateForm() {
+  void _validateAndNavigate(BuildContext context) {
     setState(() {
       // Clear previous errors
       _fullNameError = null;
@@ -528,6 +491,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       _categoryError = null;
       _locationError = null;
       _emailError = null;
+      _phoneError = null;
     });
 
     bool isValid = true;
@@ -574,6 +538,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
       isValid = false;
     }
 
+    // Validate Phone
+    if (_phoneNumber == null || _phoneNumber!.trim().isEmpty) {
+      setState(() {
+        _phoneError = 'Please enter phone number';
+      });
+      isValid = false;
+    }
+
     // Validate Email
     if (_emailController.text.trim().isEmpty) {
       setState(() {
@@ -587,10 +559,46 @@ class _RegisterScreenState extends State<RegisterScreen> {
       isValid = false;
     }
 
+    // Validate coordinates
+    if (_latitude == null || _longitude == null) {
+      setState(() {
+        _locationError = 'Please select location from map';
+      });
+      isValid = false;
+    }
+
     if (isValid) {
-      // Handle registration
-      print('Registration form validated');
-      // TODO: Implement actual registration logic
+      // Get service ID from services list
+      final authState = context.read<AuthenticationBloc>().state;
+      final selectedServiceData = (authState.services ?? []).firstWhere(
+        (service) => service['title'] == _selectedService,
+        orElse: () => <String, dynamic>{},
+      );
+
+      final serviceId = selectedServiceData['id'] as int? ?? 1;
+
+      // Create registration data to pass to next screen
+      final registrationData = {
+        'vendorName': _vendorNameController.text.trim(),
+        'serviceId': serviceId,
+        'categoryId': _selectedCategory != null ? 1 : null,
+        'ownerName': _fullNameController.text.trim(),
+        'regMobileNo': _phoneNumber,
+        'email': _emailController.text.trim(),
+        'cityId': 1, // Dummy city ID
+        'areaId': 1, // Dummy area ID
+        'latitude': _latitude!,
+        'longitude': _longitude!,
+      };
+
+      // Navigate to logo upload page with registration data
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) =>
+              LogoUploadPage(registrationData: registrationData),
+        ),
+      );
     }
   }
 
@@ -603,6 +611,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     _tradeNameController.dispose();
     _emailController.dispose();
     _locationController.dispose();
+    _phoneController.dispose();
     super.dispose();
   }
 }

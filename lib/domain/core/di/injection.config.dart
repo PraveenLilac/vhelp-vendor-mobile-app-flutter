@@ -14,6 +14,7 @@ import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:shared_preferences/shared_preferences.dart' as _i460;
 
+import '../../../application/bloc/home_data_bloc/home_data_bloc.dart' as _i684;
 import '../../../application/core/serveice/cloud_messageing_service.dart'
     as _i79;
 import '../../../application/core/serveice/deep_link_serveice.dart' as _i431;
@@ -22,14 +23,16 @@ import '../../../application/core/serveice/location_serveice/location_serveice.d
     as _i220;
 import '../../../application/core/serveice/screenshot_scrveevice.dart'
     as _i1028;
-import '../../../application/repositories/authentication_repository.dart'
-    as _i778;
+import '../../../application/facade/homedata_facade_impl.dart' as _i602;
+import '../../../application/repositories/i_authentication_facade_impl.dart'
+    as _i956;
+import '../../../application/repositories/i_profile_facade_impl.dart' as _i212;
 import '../../../application/repositories/notification_repository.dart'
     as _i198;
-import '../../../application/repositories/profile_repository.dart' as _i995;
 import '../../../application/repositories/vendor_repository.dart' as _i890;
-import '../../repositories/i_authentication_repository.dart' as _i780;
-import '../../repositories/i_profile_repository.dart' as _i943;
+import '../../facade/i_authentication_facade.dart' as _i756;
+import '../../facade/i_homedata_facade.dart' as _i432;
+import '../../facade/i_profile_facade.dart' as _i469;
 import '../base/run_safely.dart' as _i530;
 import 'app_injection_module.dart' as _i975;
 import 'local_notification_serveice.dart' as _i793;
@@ -68,16 +71,20 @@ Future<_i174.GetIt> init(
   gh.lazySingleton<_i220.GetUserCurrentUserPosition>(
       () => _i220.GetUserCurrentUserPosition());
   gh.lazySingleton<_i90.DioClient>(() => _i90.DioClient(gh<_i361.Dio>()));
+  gh.lazySingleton<_i756.IAuthenticationRepository>(
+      () => _i956.AuthenticationRepository(gh<_i90.DioClient>()));
+  gh.lazySingleton<_i469.IVendorRepository>(
+      () => _i890.VendorRepository(gh<_i90.DioClient>()));
+  gh.lazySingleton<_i469.INotificationRepository>(
+      () => _i198.NotificationRepository(gh<_i90.DioClient>()));
   gh.lazySingleton<_i79.CloudMessageingService>(
       () => _i79.CloudMessageingService(gh<_i892.FirebaseMessaging>()));
-  gh.lazySingleton<_i943.INotificationRepository>(
-      () => _i198.NotificationRepository(gh<_i90.DioClient>()));
-  gh.lazySingleton<_i943.IProfileRepository>(
-      () => _i995.ProfileRepository(gh<_i90.DioClient>()));
-  gh.lazySingleton<_i780.IAuthenticationRepository>(
-      () => _i778.AuthenticationRepository(gh<_i90.DioClient>()));
-  gh.lazySingleton<_i943.IVendorRepository>(
-      () => _i890.VendorRepository(gh<_i90.DioClient>()));
+  gh.lazySingleton<_i469.IProfileRepository>(
+      () => _i212.ProfileRepository(gh<_i90.DioClient>()));
+  gh.lazySingleton<_i432.IHomedataFacade>(
+      () => _i602.HomedataFacadeImpl(gh<_i90.DioClient>()));
+  gh.factory<_i684.HomeDataBloc>(
+      () => _i684.HomeDataBloc(gh<_i432.IHomedataFacade>()));
   return getIt;
 }
 

@@ -1,5 +1,9 @@
 import 'package:vhelp_vendor_mobile_app_flutter/application/bloc/home_bloc/home_bloc_bloc.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/application/bloc/home_data_bloc/home_data_bloc.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/application/bloc/rest_history/rest_history_bloc.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/domain/facade/i_authentication_facade.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/domain/facade/i_homedata_facade.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/domain/facade/i_profile_facade.dart';
 
 import '../../presentation/splash/splash_screen.dart';
 import 'package:flutter/material.dart';
@@ -12,8 +16,7 @@ import 'application/core/app_details.dart';
 import 'application/core/theme/app_theme.dart';
 import 'domain/core/di/app_injection_module.dart';
 import 'domain/core/di/injection.dart';
-import 'domain/repositories/i_authentication_repository.dart';
-import 'domain/repositories/i_profile_repository.dart';
+
 import 'application/bloc/profile/profile_bloc.dart';
 
 Future<void> main() async {
@@ -58,6 +61,12 @@ class MyApp extends StatelessWidget {
                   create: (context) => ProfileBloc(
                     sl<IProfileRepository>(),
                     sl<INotificationRepository>(),
+                  ),
+                ),
+                BlocProvider(
+                  lazy: false,
+                  create: (context) => HomeDataBloc(
+                    sl<IHomedataFacade>(),
                   ),
                 ),
                 BlocProvider(
