@@ -1,8 +1,10 @@
 import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
 import 'package:dio/dio.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/application/core/serveice/dio_client.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/application/core/utils/urls.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/domain/core/di/injection.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/core/failures/failures.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/models/vendor_details.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/facade/i_profile_facade.dart';
@@ -26,7 +28,8 @@ class VendorRepository implements IVendorRepository {
       if (res.statusCode == 200) {
         final model = LoggedVendorDetailsResponse.fromJson(res.data);
         if (model.errorcode == 0) return Right(model);
-
+        await sl<SharedPreferences>()
+            .setString('slug', res.data?.service?.slug ?? '');
         return Left(MainFailure.serverFailure(
             errorMsg: model.errormessage ?? 'Unknown error'));
       }

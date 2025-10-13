@@ -7,4 +7,16 @@ class HomeDataEvent with _$HomeDataEvent {
     
     required String serviceCode,
   }) = GetVendorNotifications;
+    const factory HomeDataEvent.getOrderCounts({
+    
+    required String serviceCode,
+  }) = GetOrderCounts;
+    const factory HomeDataEvent.vendorAcceptOrRejectOrder({
+  required String orderNotificationId,
+  required String orderId,
+  required String action,
+}) = VendorAcceptOrRejectOrder;
+ const factory HomeDataEvent.getVendorMyOrders({
+    required String status,
+  }) = GetVendorMyOrders;
 }

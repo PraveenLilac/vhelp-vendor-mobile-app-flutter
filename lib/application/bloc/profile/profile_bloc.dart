@@ -101,6 +101,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
       },
       (r) {
         print("✅ Vendor details fetched: ${r.data}");
+
         emit(state.copyWith(loggedVendorDetails: r.data));
         AppDetails.globalNavigatorKey.currentContext!
             .read<HomeBlocBloc>()
@@ -108,6 +109,11 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
         AppDetails.globalNavigatorKey.currentContext!
             .read<HomeDataBloc>()
             .add(GetVendorNotifications(
+              serviceCode: r.data?.service?.slug ?? '',
+            ));
+        AppDetails.globalNavigatorKey.currentContext!
+            .read<HomeDataBloc>()
+            .add(GetOrderCounts(
               serviceCode: r.data?.service?.slug ?? '',
             ));
       },

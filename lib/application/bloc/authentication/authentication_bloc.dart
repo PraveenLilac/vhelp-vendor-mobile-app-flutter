@@ -161,6 +161,7 @@ class AuthenticationBloc
         await prefs.setString('user_name', loginResponse.data.name ?? '');
         await prefs.setString('user_mobile', loginResponse.data.mobile);
         await prefs.setString('user_type', loginResponse.data.type ?? 'vendor');
+        
 
         // Fetch and store logged vendor details immediately after login
         final vendorRes = await _vendorRepository.getLoggedVendorDetails();

@@ -1,18 +1,20 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/colors.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/images.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/domain/models/vendor_order_notification_model.dart' as notification_models;
 
 class NewCard extends StatefulWidget {
   const NewCard({
     super.key,
-    required this.booking,
+    required this.notification,
     required this.isExpanded,
     this.onAccept,
     this.onOutOfStock,
   });
 
-  final Map<String, dynamic> booking;
+  final notification_models.VendorOrderNotificationModel notification;
   final bool isExpanded;
   final VoidCallback? onAccept;
   final VoidCallback? onOutOfStock;
@@ -40,10 +42,18 @@ class _NewCardState extends State<NewCard> {
 
   @override
   Widget build(BuildContext context) {
-    final booking = widget.booking;
+    final notification = widget.notification;
+    final orderInfo = notification.orderInfo;
+    final orderable = orderInfo?.orderable;
+    final user = orderable?.user;
     final isExpanded = widget.isExpanded;
     final onAccept = widget.onAccept;
     final onOutOfStock = widget.onOutOfStock;
+    
+    // Format time from created date
+    final timeString = notification.createdAt != null 
+        ? DateFormat('hh:mm a').format(notification.createdAt!)
+        : 'N/A';
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -53,12 +63,12 @@ class _NewCardState extends State<NewCard> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              booking['name']!,
+              user?.name ?? 'Unknown Customer',
               style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
             ),
             Row(
               children: [
-                if (isExpanded && booking['phone'] != null)
+                if (isExpanded && user?.mobile != null)
                   Container(
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
@@ -73,7 +83,7 @@ class _NewCardState extends State<NewCard> {
                   ),
                 const SizedBox(width: 8),
                 Text(
-                  booking['time']!,
+                  timeString,
                   style: TextStyle(color: Colors.grey[600], fontSize: 14),
                 ),
               ],
@@ -82,7 +92,7 @@ class _NewCardState extends State<NewCard> {
         ),
         const SizedBox(height: 6),
         Text(
-          booking['orderNumber']!,
+          notification.orderNumber ?? 'N/A',
           style: TextStyle(color: Colors.grey[600], fontSize: 12),
         ),
 
@@ -125,7 +135,7 @@ class _NewCardState extends State<NewCard> {
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          booking['address'] ?? 'Address not provided',
+                          orderable?.shippingAddress ?? 'Address not provided',
                           style: TextStyle(
                             color: Colors.grey[600],
                             fontSize: 12,
@@ -185,7 +195,7 @@ class _NewCardState extends State<NewCard> {
               const SizedBox(height: 16),
 
               // Instructions
-              if (booking['instructions'] != null)
+              if (orderable?.cookingInstruction != null || orderable?.deliveryInstruction != null)
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -197,13 +207,22 @@ class _NewCardState extends State<NewCard> {
                       ),
                     ),
                     const SizedBox(height: 4),
-                    Text(
-                      booking['instructions'],
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: Colors.black87,
+                    if (orderable?.cookingInstruction != null)
+                      Text(
+                        'Cooking: ${orderable!.cookingInstruction}',
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: Colors.black87,
+                        ),
                       ),
-                    ),
+                    if (orderable?.deliveryInstruction != null)
+                      Text(
+                        'Delivery: ${orderable!.deliveryInstruction}',
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: Colors.black87,
+                        ),
+                      ),
                     const SizedBox(height: 16),
                   ],
                 ),
@@ -345,12 +364,25 @@ class _NewCardState extends State<NewCard> {
   List<Widget> _buildOrderItems() {
     List<Widget> items = [];
 
-    // Sample items - replace with actual data from booking
-    final orderItems = widget.booking['items'] as List<Map<String, dynamic>>? ??
-        [
-          {'name': 'Classic Burger', 'quantity': 'x4', 'price': '480'},
-          {'name': 'Fried Chicken', 'quantity': 'x1', 'price': '250'},
-        ];
+    // Get actual order items from the notification
+    final orderItems = widget.notification.orderInfo?.orderable?.orderItems ?? [];
+
+    if (orderItems.isEmpty) {
+      items.add(
+        const Padding(
+          padding: EdgeInsets.symmetric(vertical: 4),
+          child: Text(
+            'No items found',
+            style: TextStyle(
+              fontSize: 14,
+              color: Colors.grey,
+              fontStyle: FontStyle.italic,
+            ),
+          ),
+        ),
+      );
+      return items;
+    }
 
     for (var item in orderItems) {
       items.add(
@@ -361,7 +393,7 @@ class _NewCardState extends State<NewCard> {
               Expanded(
                 flex: 3,
                 child: Text(
-                  item['name'],
+                  item.productHead?.name ?? 'Unknown Item',
                   style: TextStyle(
                     fontSize: 14,
                     color: Colors.black87,
@@ -371,7 +403,7 @@ class _NewCardState extends State<NewCard> {
               Expanded(
                 flex: 1,
                 child: Text(
-                  item['quantity'],
+                  'x${item.qty ?? 1}',
                   style: TextStyle(
                     fontSize: 14,
                     color: Colors.black87,
@@ -382,7 +414,7 @@ class _NewCardState extends State<NewCard> {
               Expanded(
                 flex: 1,
                 child: Text(
-                  item['price'],
+                  '₹${item.totalPayable ?? '0'}',
                   style: TextStyle(
                     fontSize: 14,
                     color: Colors.black87,

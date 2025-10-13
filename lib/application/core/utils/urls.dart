@@ -26,4 +26,7 @@ class Urls {
   static const registerVendor = 'register-vendor';
   static const getVendorOrderNotifications =
       'v2/get-vendor-order-notifications';
+  static const getOrderCounts = 'v2/get-order-counts';
+  static const vendorAcceptOrder = 'v2/vendor-accept-order';
+  static const vendorMyOrders = 'v2/vendor-my-orders';
 }
