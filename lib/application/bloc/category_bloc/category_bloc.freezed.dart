@@ -21,6 +21,15 @@ mixin _$CategoryEvent {
     required TResult Function() started,
     required TResult Function() getCategoriesByVendor,
     required TResult Function() clearCategories,
+    required TResult Function(int? id, String title) storeCategory,
+    required TResult Function(
+            int? categoryId,
+            bool? isRecommended,
+            bool? isSpecialOffer,
+            bool? isMostBooked,
+            bool? isAddon,
+            int? addonProductHeadId)
+        getProducts,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -28,6 +37,15 @@ mixin _$CategoryEvent {
     TResult? Function()? started,
     TResult? Function()? getCategoriesByVendor,
     TResult? Function()? clearCategories,
+    TResult? Function(int? id, String title)? storeCategory,
+    TResult? Function(
+            int? categoryId,
+            bool? isRecommended,
+            bool? isSpecialOffer,
+            bool? isMostBooked,
+            bool? isAddon,
+            int? addonProductHeadId)?
+        getProducts,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -35,6 +53,10 @@ mixin _$CategoryEvent {
     TResult Function()? started,
     TResult Function()? getCategoriesByVendor,
     TResult Function()? clearCategories,
+    TResult Function(int? id, String title)? storeCategory,
+    TResult Function(int? categoryId, bool? isRecommended, bool? isSpecialOffer,
+            bool? isMostBooked, bool? isAddon, int? addonProductHeadId)?
+        getProducts,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -44,6 +66,8 @@ mixin _$CategoryEvent {
     required TResult Function(GetCategoriesByVendor value)
         getCategoriesByVendor,
     required TResult Function(ClearCategories value) clearCategories,
+    required TResult Function(StoreCategory value) storeCategory,
+    required TResult Function(GetProducts value) getProducts,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -51,6 +75,8 @@ mixin _$CategoryEvent {
     TResult? Function(_Started value)? started,
     TResult? Function(GetCategoriesByVendor value)? getCategoriesByVendor,
     TResult? Function(ClearCategories value)? clearCategories,
+    TResult? Function(StoreCategory value)? storeCategory,
+    TResult? Function(GetProducts value)? getProducts,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -58,6 +84,8 @@ mixin _$CategoryEvent {
     TResult Function(_Started value)? started,
     TResult Function(GetCategoriesByVendor value)? getCategoriesByVendor,
     TResult Function(ClearCategories value)? clearCategories,
+    TResult Function(StoreCategory value)? storeCategory,
+    TResult Function(GetProducts value)? getProducts,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -128,6 +156,15 @@ class _$StartedImpl implements _Started {
     required TResult Function() started,
     required TResult Function() getCategoriesByVendor,
     required TResult Function() clearCategories,
+    required TResult Function(int? id, String title) storeCategory,
+    required TResult Function(
+            int? categoryId,
+            bool? isRecommended,
+            bool? isSpecialOffer,
+            bool? isMostBooked,
+            bool? isAddon,
+            int? addonProductHeadId)
+        getProducts,
   }) {
     return started();
   }
@@ -138,6 +175,15 @@ class _$StartedImpl implements _Started {
     TResult? Function()? started,
     TResult? Function()? getCategoriesByVendor,
     TResult? Function()? clearCategories,
+    TResult? Function(int? id, String title)? storeCategory,
+    TResult? Function(
+            int? categoryId,
+            bool? isRecommended,
+            bool? isSpecialOffer,
+            bool? isMostBooked,
+            bool? isAddon,
+            int? addonProductHeadId)?
+        getProducts,
   }) {
     return started?.call();
   }
@@ -148,6 +194,10 @@ class _$StartedImpl implements _Started {
     TResult Function()? started,
     TResult Function()? getCategoriesByVendor,
     TResult Function()? clearCategories,
+    TResult Function(int? id, String title)? storeCategory,
+    TResult Function(int? categoryId, bool? isRecommended, bool? isSpecialOffer,
+            bool? isMostBooked, bool? isAddon, int? addonProductHeadId)?
+        getProducts,
     required TResult orElse(),
   }) {
     if (started != null) {
@@ -163,6 +213,8 @@ class _$StartedImpl implements _Started {
     required TResult Function(GetCategoriesByVendor value)
         getCategoriesByVendor,
     required TResult Function(ClearCategories value) clearCategories,
+    required TResult Function(StoreCategory value) storeCategory,
+    required TResult Function(GetProducts value) getProducts,
   }) {
     return started(this);
   }
@@ -173,6 +225,8 @@ class _$StartedImpl implements _Started {
     TResult? Function(_Started value)? started,
     TResult? Function(GetCategoriesByVendor value)? getCategoriesByVendor,
     TResult? Function(ClearCategories value)? clearCategories,
+    TResult? Function(StoreCategory value)? storeCategory,
+    TResult? Function(GetProducts value)? getProducts,
   }) {
     return started?.call(this);
   }
@@ -183,6 +237,8 @@ class _$StartedImpl implements _Started {
     TResult Function(_Started value)? started,
     TResult Function(GetCategoriesByVendor value)? getCategoriesByVendor,
     TResult Function(ClearCategories value)? clearCategories,
+    TResult Function(StoreCategory value)? storeCategory,
+    TResult Function(GetProducts value)? getProducts,
     required TResult orElse(),
   }) {
     if (started != null) {
@@ -242,6 +298,15 @@ class _$GetCategoriesByVendorImpl implements GetCategoriesByVendor {
     required TResult Function() started,
     required TResult Function() getCategoriesByVendor,
     required TResult Function() clearCategories,
+    required TResult Function(int? id, String title) storeCategory,
+    required TResult Function(
+            int? categoryId,
+            bool? isRecommended,
+            bool? isSpecialOffer,
+            bool? isMostBooked,
+            bool? isAddon,
+            int? addonProductHeadId)
+        getProducts,
   }) {
     return getCategoriesByVendor();
   }
@@ -252,6 +317,15 @@ class _$GetCategoriesByVendorImpl implements GetCategoriesByVendor {
     TResult? Function()? started,
     TResult? Function()? getCategoriesByVendor,
     TResult? Function()? clearCategories,
+    TResult? Function(int? id, String title)? storeCategory,
+    TResult? Function(
+            int? categoryId,
+            bool? isRecommended,
+            bool? isSpecialOffer,
+            bool? isMostBooked,
+            bool? isAddon,
+            int? addonProductHeadId)?
+        getProducts,
   }) {
     return getCategoriesByVendor?.call();
   }
@@ -262,6 +336,10 @@ class _$GetCategoriesByVendorImpl implements GetCategoriesByVendor {
     TResult Function()? started,
     TResult Function()? getCategoriesByVendor,
     TResult Function()? clearCategories,
+    TResult Function(int? id, String title)? storeCategory,
+    TResult Function(int? categoryId, bool? isRecommended, bool? isSpecialOffer,
+            bool? isMostBooked, bool? isAddon, int? addonProductHeadId)?
+        getProducts,
     required TResult orElse(),
   }) {
     if (getCategoriesByVendor != null) {
@@ -277,6 +355,8 @@ class _$GetCategoriesByVendorImpl implements GetCategoriesByVendor {
     required TResult Function(GetCategoriesByVendor value)
         getCategoriesByVendor,
     required TResult Function(ClearCategories value) clearCategories,
+    required TResult Function(StoreCategory value) storeCategory,
+    required TResult Function(GetProducts value) getProducts,
   }) {
     return getCategoriesByVendor(this);
   }
@@ -287,6 +367,8 @@ class _$GetCategoriesByVendorImpl implements GetCategoriesByVendor {
     TResult? Function(_Started value)? started,
     TResult? Function(GetCategoriesByVendor value)? getCategoriesByVendor,
     TResult? Function(ClearCategories value)? clearCategories,
+    TResult? Function(StoreCategory value)? storeCategory,
+    TResult? Function(GetProducts value)? getProducts,
   }) {
     return getCategoriesByVendor?.call(this);
   }
@@ -297,6 +379,8 @@ class _$GetCategoriesByVendorImpl implements GetCategoriesByVendor {
     TResult Function(_Started value)? started,
     TResult Function(GetCategoriesByVendor value)? getCategoriesByVendor,
     TResult Function(ClearCategories value)? clearCategories,
+    TResult Function(StoreCategory value)? storeCategory,
+    TResult Function(GetProducts value)? getProducts,
     required TResult orElse(),
   }) {
     if (getCategoriesByVendor != null) {
@@ -354,6 +438,15 @@ class _$ClearCategoriesImpl implements ClearCategories {
     required TResult Function() started,
     required TResult Function() getCategoriesByVendor,
     required TResult Function() clearCategories,
+    required TResult Function(int? id, String title) storeCategory,
+    required TResult Function(
+            int? categoryId,
+            bool? isRecommended,
+            bool? isSpecialOffer,
+            bool? isMostBooked,
+            bool? isAddon,
+            int? addonProductHeadId)
+        getProducts,
   }) {
     return clearCategories();
   }
@@ -364,6 +457,15 @@ class _$ClearCategoriesImpl implements ClearCategories {
     TResult? Function()? started,
     TResult? Function()? getCategoriesByVendor,
     TResult? Function()? clearCategories,
+    TResult? Function(int? id, String title)? storeCategory,
+    TResult? Function(
+            int? categoryId,
+            bool? isRecommended,
+            bool? isSpecialOffer,
+            bool? isMostBooked,
+            bool? isAddon,
+            int? addonProductHeadId)?
+        getProducts,
   }) {
     return clearCategories?.call();
   }
@@ -374,6 +476,10 @@ class _$ClearCategoriesImpl implements ClearCategories {
     TResult Function()? started,
     TResult Function()? getCategoriesByVendor,
     TResult Function()? clearCategories,
+    TResult Function(int? id, String title)? storeCategory,
+    TResult Function(int? categoryId, bool? isRecommended, bool? isSpecialOffer,
+            bool? isMostBooked, bool? isAddon, int? addonProductHeadId)?
+        getProducts,
     required TResult orElse(),
   }) {
     if (clearCategories != null) {
@@ -389,6 +495,8 @@ class _$ClearCategoriesImpl implements ClearCategories {
     required TResult Function(GetCategoriesByVendor value)
         getCategoriesByVendor,
     required TResult Function(ClearCategories value) clearCategories,
+    required TResult Function(StoreCategory value) storeCategory,
+    required TResult Function(GetProducts value) getProducts,
   }) {
     return clearCategories(this);
   }
@@ -399,6 +507,8 @@ class _$ClearCategoriesImpl implements ClearCategories {
     TResult? Function(_Started value)? started,
     TResult? Function(GetCategoriesByVendor value)? getCategoriesByVendor,
     TResult? Function(ClearCategories value)? clearCategories,
+    TResult? Function(StoreCategory value)? storeCategory,
+    TResult? Function(GetProducts value)? getProducts,
   }) {
     return clearCategories?.call(this);
   }
@@ -409,6 +519,8 @@ class _$ClearCategoriesImpl implements ClearCategories {
     TResult Function(_Started value)? started,
     TResult Function(GetCategoriesByVendor value)? getCategoriesByVendor,
     TResult Function(ClearCategories value)? clearCategories,
+    TResult Function(StoreCategory value)? storeCategory,
+    TResult Function(GetProducts value)? getProducts,
     required TResult orElse(),
   }) {
     if (clearCategories != null) {
@@ -423,12 +535,447 @@ abstract class ClearCategories implements CategoryEvent {
 }
 
 /// @nodoc
+abstract class _$$StoreCategoryImplCopyWith<$Res> {
+  factory _$$StoreCategoryImplCopyWith(
+          _$StoreCategoryImpl value, $Res Function(_$StoreCategoryImpl) then) =
+      __$$StoreCategoryImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({int? id, String title});
+}
+
+/// @nodoc
+class __$$StoreCategoryImplCopyWithImpl<$Res>
+    extends _$CategoryEventCopyWithImpl<$Res, _$StoreCategoryImpl>
+    implements _$$StoreCategoryImplCopyWith<$Res> {
+  __$$StoreCategoryImplCopyWithImpl(
+      _$StoreCategoryImpl _value, $Res Function(_$StoreCategoryImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of CategoryEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = freezed,
+    Object? title = null,
+  }) {
+    return _then(_$StoreCategoryImpl(
+      id: freezed == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as int?,
+      title: null == title
+          ? _value.title
+          : title // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$StoreCategoryImpl implements StoreCategory {
+  const _$StoreCategoryImpl({this.id, required this.title});
+
+  @override
+  final int? id;
+  @override
+  final String title;
+
+  @override
+  String toString() {
+    return 'CategoryEvent.storeCategory(id: $id, title: $title)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$StoreCategoryImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.title, title) || other.title == title));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, id, title);
+
+  /// Create a copy of CategoryEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$StoreCategoryImplCopyWith<_$StoreCategoryImpl> get copyWith =>
+      __$$StoreCategoryImplCopyWithImpl<_$StoreCategoryImpl>(this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() started,
+    required TResult Function() getCategoriesByVendor,
+    required TResult Function() clearCategories,
+    required TResult Function(int? id, String title) storeCategory,
+    required TResult Function(
+            int? categoryId,
+            bool? isRecommended,
+            bool? isSpecialOffer,
+            bool? isMostBooked,
+            bool? isAddon,
+            int? addonProductHeadId)
+        getProducts,
+  }) {
+    return storeCategory(id, title);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? started,
+    TResult? Function()? getCategoriesByVendor,
+    TResult? Function()? clearCategories,
+    TResult? Function(int? id, String title)? storeCategory,
+    TResult? Function(
+            int? categoryId,
+            bool? isRecommended,
+            bool? isSpecialOffer,
+            bool? isMostBooked,
+            bool? isAddon,
+            int? addonProductHeadId)?
+        getProducts,
+  }) {
+    return storeCategory?.call(id, title);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? started,
+    TResult Function()? getCategoriesByVendor,
+    TResult Function()? clearCategories,
+    TResult Function(int? id, String title)? storeCategory,
+    TResult Function(int? categoryId, bool? isRecommended, bool? isSpecialOffer,
+            bool? isMostBooked, bool? isAddon, int? addonProductHeadId)?
+        getProducts,
+    required TResult orElse(),
+  }) {
+    if (storeCategory != null) {
+      return storeCategory(id, title);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Started value) started,
+    required TResult Function(GetCategoriesByVendor value)
+        getCategoriesByVendor,
+    required TResult Function(ClearCategories value) clearCategories,
+    required TResult Function(StoreCategory value) storeCategory,
+    required TResult Function(GetProducts value) getProducts,
+  }) {
+    return storeCategory(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Started value)? started,
+    TResult? Function(GetCategoriesByVendor value)? getCategoriesByVendor,
+    TResult? Function(ClearCategories value)? clearCategories,
+    TResult? Function(StoreCategory value)? storeCategory,
+    TResult? Function(GetProducts value)? getProducts,
+  }) {
+    return storeCategory?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Started value)? started,
+    TResult Function(GetCategoriesByVendor value)? getCategoriesByVendor,
+    TResult Function(ClearCategories value)? clearCategories,
+    TResult Function(StoreCategory value)? storeCategory,
+    TResult Function(GetProducts value)? getProducts,
+    required TResult orElse(),
+  }) {
+    if (storeCategory != null) {
+      return storeCategory(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class StoreCategory implements CategoryEvent {
+  const factory StoreCategory({final int? id, required final String title}) =
+      _$StoreCategoryImpl;
+
+  int? get id;
+  String get title;
+
+  /// Create a copy of CategoryEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$StoreCategoryImplCopyWith<_$StoreCategoryImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$GetProductsImplCopyWith<$Res> {
+  factory _$$GetProductsImplCopyWith(
+          _$GetProductsImpl value, $Res Function(_$GetProductsImpl) then) =
+      __$$GetProductsImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call(
+      {int? categoryId,
+      bool? isRecommended,
+      bool? isSpecialOffer,
+      bool? isMostBooked,
+      bool? isAddon,
+      int? addonProductHeadId});
+}
+
+/// @nodoc
+class __$$GetProductsImplCopyWithImpl<$Res>
+    extends _$CategoryEventCopyWithImpl<$Res, _$GetProductsImpl>
+    implements _$$GetProductsImplCopyWith<$Res> {
+  __$$GetProductsImplCopyWithImpl(
+      _$GetProductsImpl _value, $Res Function(_$GetProductsImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of CategoryEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? categoryId = freezed,
+    Object? isRecommended = freezed,
+    Object? isSpecialOffer = freezed,
+    Object? isMostBooked = freezed,
+    Object? isAddon = freezed,
+    Object? addonProductHeadId = freezed,
+  }) {
+    return _then(_$GetProductsImpl(
+      categoryId: freezed == categoryId
+          ? _value.categoryId
+          : categoryId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      isRecommended: freezed == isRecommended
+          ? _value.isRecommended
+          : isRecommended // ignore: cast_nullable_to_non_nullable
+              as bool?,
+      isSpecialOffer: freezed == isSpecialOffer
+          ? _value.isSpecialOffer
+          : isSpecialOffer // ignore: cast_nullable_to_non_nullable
+              as bool?,
+      isMostBooked: freezed == isMostBooked
+          ? _value.isMostBooked
+          : isMostBooked // ignore: cast_nullable_to_non_nullable
+              as bool?,
+      isAddon: freezed == isAddon
+          ? _value.isAddon
+          : isAddon // ignore: cast_nullable_to_non_nullable
+              as bool?,
+      addonProductHeadId: freezed == addonProductHeadId
+          ? _value.addonProductHeadId
+          : addonProductHeadId // ignore: cast_nullable_to_non_nullable
+              as int?,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$GetProductsImpl implements GetProducts {
+  const _$GetProductsImpl(
+      {this.categoryId,
+      this.isRecommended,
+      this.isSpecialOffer,
+      this.isMostBooked,
+      this.isAddon,
+      this.addonProductHeadId});
+
+  @override
+  final int? categoryId;
+  @override
+  final bool? isRecommended;
+  @override
+  final bool? isSpecialOffer;
+  @override
+  final bool? isMostBooked;
+  @override
+  final bool? isAddon;
+  @override
+  final int? addonProductHeadId;
+
+  @override
+  String toString() {
+    return 'CategoryEvent.getProducts(categoryId: $categoryId, isRecommended: $isRecommended, isSpecialOffer: $isSpecialOffer, isMostBooked: $isMostBooked, isAddon: $isAddon, addonProductHeadId: $addonProductHeadId)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$GetProductsImpl &&
+            (identical(other.categoryId, categoryId) ||
+                other.categoryId == categoryId) &&
+            (identical(other.isRecommended, isRecommended) ||
+                other.isRecommended == isRecommended) &&
+            (identical(other.isSpecialOffer, isSpecialOffer) ||
+                other.isSpecialOffer == isSpecialOffer) &&
+            (identical(other.isMostBooked, isMostBooked) ||
+                other.isMostBooked == isMostBooked) &&
+            (identical(other.isAddon, isAddon) || other.isAddon == isAddon) &&
+            (identical(other.addonProductHeadId, addonProductHeadId) ||
+                other.addonProductHeadId == addonProductHeadId));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, categoryId, isRecommended,
+      isSpecialOffer, isMostBooked, isAddon, addonProductHeadId);
+
+  /// Create a copy of CategoryEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$GetProductsImplCopyWith<_$GetProductsImpl> get copyWith =>
+      __$$GetProductsImplCopyWithImpl<_$GetProductsImpl>(this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() started,
+    required TResult Function() getCategoriesByVendor,
+    required TResult Function() clearCategories,
+    required TResult Function(int? id, String title) storeCategory,
+    required TResult Function(
+            int? categoryId,
+            bool? isRecommended,
+            bool? isSpecialOffer,
+            bool? isMostBooked,
+            bool? isAddon,
+            int? addonProductHeadId)
+        getProducts,
+  }) {
+    return getProducts(categoryId, isRecommended, isSpecialOffer, isMostBooked,
+        isAddon, addonProductHeadId);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? started,
+    TResult? Function()? getCategoriesByVendor,
+    TResult? Function()? clearCategories,
+    TResult? Function(int? id, String title)? storeCategory,
+    TResult? Function(
+            int? categoryId,
+            bool? isRecommended,
+            bool? isSpecialOffer,
+            bool? isMostBooked,
+            bool? isAddon,
+            int? addonProductHeadId)?
+        getProducts,
+  }) {
+    return getProducts?.call(categoryId, isRecommended, isSpecialOffer,
+        isMostBooked, isAddon, addonProductHeadId);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? started,
+    TResult Function()? getCategoriesByVendor,
+    TResult Function()? clearCategories,
+    TResult Function(int? id, String title)? storeCategory,
+    TResult Function(int? categoryId, bool? isRecommended, bool? isSpecialOffer,
+            bool? isMostBooked, bool? isAddon, int? addonProductHeadId)?
+        getProducts,
+    required TResult orElse(),
+  }) {
+    if (getProducts != null) {
+      return getProducts(categoryId, isRecommended, isSpecialOffer,
+          isMostBooked, isAddon, addonProductHeadId);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Started value) started,
+    required TResult Function(GetCategoriesByVendor value)
+        getCategoriesByVendor,
+    required TResult Function(ClearCategories value) clearCategories,
+    required TResult Function(StoreCategory value) storeCategory,
+    required TResult Function(GetProducts value) getProducts,
+  }) {
+    return getProducts(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Started value)? started,
+    TResult? Function(GetCategoriesByVendor value)? getCategoriesByVendor,
+    TResult? Function(ClearCategories value)? clearCategories,
+    TResult? Function(StoreCategory value)? storeCategory,
+    TResult? Function(GetProducts value)? getProducts,
+  }) {
+    return getProducts?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Started value)? started,
+    TResult Function(GetCategoriesByVendor value)? getCategoriesByVendor,
+    TResult Function(ClearCategories value)? clearCategories,
+    TResult Function(StoreCategory value)? storeCategory,
+    TResult Function(GetProducts value)? getProducts,
+    required TResult orElse(),
+  }) {
+    if (getProducts != null) {
+      return getProducts(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class GetProducts implements CategoryEvent {
+  const factory GetProducts(
+      {final int? categoryId,
+      final bool? isRecommended,
+      final bool? isSpecialOffer,
+      final bool? isMostBooked,
+      final bool? isAddon,
+      final int? addonProductHeadId}) = _$GetProductsImpl;
+
+  int? get categoryId;
+  bool? get isRecommended;
+  bool? get isSpecialOffer;
+  bool? get isMostBooked;
+  bool? get isAddon;
+  int? get addonProductHeadId;
+
+  /// Create a copy of CategoryEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$GetProductsImplCopyWith<_$GetProductsImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
 mixin _$CategoryState {
   CategoryStatus get categoryStatus => throw _privateConstructorUsedError;
+  CategoryStatusInner get categoryStatusInner =>
+      throw _privateConstructorUsedError;
   List<CategoryModel> get categories => throw _privateConstructorUsedError;
   List<CategoryModel> get parentCategories =>
       throw _privateConstructorUsedError;
   List<CategoryModel> get childCategories => throw _privateConstructorUsedError;
+  List<ProductResponseModel> get products => throw _privateConstructorUsedError;
   String? get errorMessage => throw _privateConstructorUsedError;
   String? get currentServiceCode => throw _privateConstructorUsedError;
 
@@ -447,9 +994,11 @@ abstract class $CategoryStateCopyWith<$Res> {
   @useResult
   $Res call(
       {CategoryStatus categoryStatus,
+      CategoryStatusInner categoryStatusInner,
       List<CategoryModel> categories,
       List<CategoryModel> parentCategories,
       List<CategoryModel> childCategories,
+      List<ProductResponseModel> products,
       String? errorMessage,
       String? currentServiceCode});
 }
@@ -470,9 +1019,11 @@ class _$CategoryStateCopyWithImpl<$Res, $Val extends CategoryState>
   @override
   $Res call({
     Object? categoryStatus = null,
+    Object? categoryStatusInner = null,
     Object? categories = null,
     Object? parentCategories = null,
     Object? childCategories = null,
+    Object? products = null,
     Object? errorMessage = freezed,
     Object? currentServiceCode = freezed,
   }) {
@@ -481,6 +1032,10 @@ class _$CategoryStateCopyWithImpl<$Res, $Val extends CategoryState>
           ? _value.categoryStatus
           : categoryStatus // ignore: cast_nullable_to_non_nullable
               as CategoryStatus,
+      categoryStatusInner: null == categoryStatusInner
+          ? _value.categoryStatusInner
+          : categoryStatusInner // ignore: cast_nullable_to_non_nullable
+              as CategoryStatusInner,
       categories: null == categories
           ? _value.categories
           : categories // ignore: cast_nullable_to_non_nullable
@@ -493,6 +1048,10 @@ class _$CategoryStateCopyWithImpl<$Res, $Val extends CategoryState>
           ? _value.childCategories
           : childCategories // ignore: cast_nullable_to_non_nullable
               as List<CategoryModel>,
+      products: null == products
+          ? _value.products
+          : products // ignore: cast_nullable_to_non_nullable
+              as List<ProductResponseModel>,
       errorMessage: freezed == errorMessage
           ? _value.errorMessage
           : errorMessage // ignore: cast_nullable_to_non_nullable
@@ -515,9 +1074,11 @@ abstract class _$$CategoryStateImplCopyWith<$Res>
   @useResult
   $Res call(
       {CategoryStatus categoryStatus,
+      CategoryStatusInner categoryStatusInner,
       List<CategoryModel> categories,
       List<CategoryModel> parentCategories,
       List<CategoryModel> childCategories,
+      List<ProductResponseModel> products,
       String? errorMessage,
       String? currentServiceCode});
 }
@@ -536,9 +1097,11 @@ class __$$CategoryStateImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? categoryStatus = null,
+    Object? categoryStatusInner = null,
     Object? categories = null,
     Object? parentCategories = null,
     Object? childCategories = null,
+    Object? products = null,
     Object? errorMessage = freezed,
     Object? currentServiceCode = freezed,
   }) {
@@ -547,6 +1110,10 @@ class __$$CategoryStateImplCopyWithImpl<$Res>
           ? _value.categoryStatus
           : categoryStatus // ignore: cast_nullable_to_non_nullable
               as CategoryStatus,
+      categoryStatusInner: null == categoryStatusInner
+          ? _value.categoryStatusInner
+          : categoryStatusInner // ignore: cast_nullable_to_non_nullable
+              as CategoryStatusInner,
       categories: null == categories
           ? _value._categories
           : categories // ignore: cast_nullable_to_non_nullable
@@ -559,6 +1126,10 @@ class __$$CategoryStateImplCopyWithImpl<$Res>
           ? _value._childCategories
           : childCategories // ignore: cast_nullable_to_non_nullable
               as List<CategoryModel>,
+      products: null == products
+          ? _value._products
+          : products // ignore: cast_nullable_to_non_nullable
+              as List<ProductResponseModel>,
       errorMessage: freezed == errorMessage
           ? _value.errorMessage
           : errorMessage // ignore: cast_nullable_to_non_nullable
@@ -576,17 +1147,22 @@ class __$$CategoryStateImplCopyWithImpl<$Res>
 class _$CategoryStateImpl implements _CategoryState {
   const _$CategoryStateImpl(
       {required this.categoryStatus,
+      required this.categoryStatusInner,
       required final List<CategoryModel> categories,
       required final List<CategoryModel> parentCategories,
       required final List<CategoryModel> childCategories,
+      required final List<ProductResponseModel> products,
       this.errorMessage,
       this.currentServiceCode})
       : _categories = categories,
         _parentCategories = parentCategories,
-        _childCategories = childCategories;
+        _childCategories = childCategories,
+        _products = products;
 
   @override
   final CategoryStatus categoryStatus;
+  @override
+  final CategoryStatusInner categoryStatusInner;
   final List<CategoryModel> _categories;
   @override
   List<CategoryModel> get categories {
@@ -612,6 +1188,14 @@ class _$CategoryStateImpl implements _CategoryState {
     return EqualUnmodifiableListView(_childCategories);
   }
 
+  final List<ProductResponseModel> _products;
+  @override
+  List<ProductResponseModel> get products {
+    if (_products is EqualUnmodifiableListView) return _products;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_products);
+  }
+
   @override
   final String? errorMessage;
   @override
@@ -619,7 +1203,7 @@ class _$CategoryStateImpl implements _CategoryState {
 
   @override
   String toString() {
-    return 'CategoryState(categoryStatus: $categoryStatus, categories: $categories, parentCategories: $parentCategories, childCategories: $childCategories, errorMessage: $errorMessage, currentServiceCode: $currentServiceCode)';
+    return 'CategoryState(categoryStatus: $categoryStatus, categoryStatusInner: $categoryStatusInner, categories: $categories, parentCategories: $parentCategories, childCategories: $childCategories, products: $products, errorMessage: $errorMessage, currentServiceCode: $currentServiceCode)';
   }
 
   @override
@@ -629,12 +1213,15 @@ class _$CategoryStateImpl implements _CategoryState {
             other is _$CategoryStateImpl &&
             (identical(other.categoryStatus, categoryStatus) ||
                 other.categoryStatus == categoryStatus) &&
+            (identical(other.categoryStatusInner, categoryStatusInner) ||
+                other.categoryStatusInner == categoryStatusInner) &&
             const DeepCollectionEquality()
                 .equals(other._categories, _categories) &&
             const DeepCollectionEquality()
                 .equals(other._parentCategories, _parentCategories) &&
             const DeepCollectionEquality()
                 .equals(other._childCategories, _childCategories) &&
+            const DeepCollectionEquality().equals(other._products, _products) &&
             (identical(other.errorMessage, errorMessage) ||
                 other.errorMessage == errorMessage) &&
             (identical(other.currentServiceCode, currentServiceCode) ||
@@ -645,9 +1232,11 @@ class _$CategoryStateImpl implements _CategoryState {
   int get hashCode => Object.hash(
       runtimeType,
       categoryStatus,
+      categoryStatusInner,
       const DeepCollectionEquality().hash(_categories),
       const DeepCollectionEquality().hash(_parentCategories),
       const DeepCollectionEquality().hash(_childCategories),
+      const DeepCollectionEquality().hash(_products),
       errorMessage,
       currentServiceCode);
 
@@ -663,20 +1252,26 @@ class _$CategoryStateImpl implements _CategoryState {
 abstract class _CategoryState implements CategoryState {
   const factory _CategoryState(
       {required final CategoryStatus categoryStatus,
+      required final CategoryStatusInner categoryStatusInner,
       required final List<CategoryModel> categories,
       required final List<CategoryModel> parentCategories,
       required final List<CategoryModel> childCategories,
+      required final List<ProductResponseModel> products,
       final String? errorMessage,
       final String? currentServiceCode}) = _$CategoryStateImpl;
 
   @override
   CategoryStatus get categoryStatus;
   @override
+  CategoryStatusInner get categoryStatusInner;
+  @override
   List<CategoryModel> get categories;
   @override
   List<CategoryModel> get parentCategories;
   @override
   List<CategoryModel> get childCategories;
+  @override
+  List<ProductResponseModel> get products;
   @override
   String? get errorMessage;
   @override

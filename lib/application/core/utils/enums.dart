@@ -33,7 +33,7 @@ enum DeliveryPartnerStatus { initial, loading, success, error }
 enum FinishOrderStatus { initial, loading, success, error }
 
 enum CategoryStatus { initial, loading, success, error }
-
+enum CategoryStatusInner { initial, loading, success, error }
 enum UserType {
   guestUser,
   guestInfluencer,

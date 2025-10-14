@@ -32,4 +32,6 @@ class Urls {
   static const vendorFinishOrder = 'v2/vendor-finish-order';
   static const getDeliveryPartners = 'get-delivery-partners';
   static const getCategoriesByVendor = 'get-categories-by-vendor';
+    static const storeCategory = 'store-category';
+     static const getProducts = 'get-products';
 }

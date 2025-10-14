@@ -339,7 +339,7 @@ class _CategoryListScreenState extends State<CategoryListScreen> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
-                      category.displayTitle,
+                      category.displayTitle!,
                       style: poppinsMedium.copyWith(
                         fontSize: 14,
                         color: Colors.black87,
@@ -348,7 +348,7 @@ class _CategoryListScreenState extends State<CategoryListScreen> {
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    if (category.minCartValue > 0) ...[
+                    if (category.minCartValue! > 0) ...[
                       const SizedBox(height: 4),
                       Text(
                         'Min: ₹${category.minCartValue}',
@@ -373,7 +373,7 @@ class _CategoryListScreenState extends State<CategoryListScreen> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(category.displayTitle),
+        title: Text(category.displayTitle!),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -381,7 +381,7 @@ class _CategoryListScreenState extends State<CategoryListScreen> {
             Text('Category ID: ${category.id}'),
             Text('URL Slug: ${category.urlSlug}'),
             Text('Service ID: ${category.serviceId}'),
-            if (category.minCartValue > 0)
+            if (category.minCartValue! > 0)
               Text('Min Cart Value: ₹${category.minCartValue}'),
             Text('Status: ${category.isActive ? 'Active' : 'Inactive'}'),
             Text('Type: ${category.isParentCategory ? 'Parent' : 'Child'}'),

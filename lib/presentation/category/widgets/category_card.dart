@@ -93,7 +93,7 @@ class CategoryCard extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Text(
-          category.displayTitle,
+          category.displayTitle!,
           style: poppinsMedium.copyWith(
             fontSize: 14,
             color: Colors.black87,
@@ -102,7 +102,7 @@ class CategoryCard extends StatelessWidget {
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
         ),
-        if (showMinCartValue && category.minCartValue > 0) ...[
+        if (showMinCartValue && category.minCartValue! > 0) ...[
           const SizedBox(height: 4),
           Text(
             'Min: ₹${category.minCartValue}',

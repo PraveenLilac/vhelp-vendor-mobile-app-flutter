@@ -1,65 +1,165 @@
-import 'package:freezed_annotation/freezed_annotation.dart';
+class CategoryResponseModel {
+  final int? errorcode;
+  final String? errormessage;
+  final List<CategoryModel>? data;
 
-part 'category_model.freezed.dart';
-part 'category_model.g.dart';
+  CategoryResponseModel({
+     this.errorcode,
+     this.errormessage,
+     this.data,
+  });
 
-@freezed
-class CategoryResponseModel with _$CategoryResponseModel {
-  const factory CategoryResponseModel({
-    required int errorcode,
-    required String errormessage,
-    required List<CategoryModel> data,
-  }) = _CategoryResponseModel;
-
-  factory CategoryResponseModel.fromJson(Map<String, dynamic> json) =>
-      _$CategoryResponseModelFromJson(json);
-}
-
-extension CategoryResponseModelX on CategoryResponseModel {
   bool get isSuccess => errorcode == 0;
+
+  factory CategoryResponseModel.fromJson(Map<String, dynamic> json) {
+    return CategoryResponseModel(
+      errorcode: json['errorcode'] ?? -1,
+      errormessage: json['errormessage'] ?? '',
+      data: (json['data'] as List<dynamic>?)
+              ?.map((e) => CategoryModel.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          [],
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'errorcode': errorcode,
+      'errormessage': errormessage,
+      'data': data?.map((e) => e.toJson()).toList(),
+    };
+  }
 }
 
-@freezed
-class CategoryModel with _$CategoryModel {
-  const factory CategoryModel({
-    required int id,
-    required String title,
-    @JsonKey(name: 'service_id') required int serviceId,
-    String? type,
-    @JsonKey(name: 'url_slug') required String urlSlug,
-    @JsonKey(name: 'vendor_id') int? vendorId,
-    @JsonKey(name: 'is_parent') required int isParent,
-    @JsonKey(name: 'parent_id') int? parentId,
-    @JsonKey(name: 'app_icon') String? appIcon,
-    @JsonKey(name: 'web_icon') String? webIcon,
-    @JsonKey(name: 'image_alt') String? imageAlt,
-    @JsonKey(name: 'show_in_first_six') required int showInFirstSix,
-    @JsonKey(name: 'is_admin_approved') required int isAdminApproved,
-    @JsonKey(name: 'is_system_default') required int isSystemDefault,
-    @JsonKey(name: 'min_cart_value') required int minCartValue,
-    required int status,
-    @JsonKey(name: 'created_by') required int createdBy,
-    @JsonKey(name: 'updated_by') required int updatedBy,
-    @JsonKey(name: 'deleted_at') String? deletedAt,
-    @JsonKey(name: 'created_at') required String createdAt,
-    @JsonKey(name: 'updated_at') required String updatedAt,
-    @JsonKey(name: 'app_icon_url') String? appIconUrl,
-    @JsonKey(name: 'web_icon_url') String? webIconUrl,
-    @JsonKey(name: 'formatted_created_at') required String formattedCreatedAt,
-    @JsonKey(name: 'banner_image') String? bannerImage,
-    @JsonKey(name: 'icon_image') String? iconImage,
-  }) = _CategoryModel;
+class CategoryModel {
+  final int? id;
+  final String? title;
+  final int? serviceId;
+  final String? type;
+  final String? urlSlug;
+  final int? vendorId;
+  final int? isParent;
+  final int? parentId;
+  final String? appIcon;
+  final String? webIcon;
+  final String? imageAlt;
+  final int? showInFirstSix;
+  final int? isAdminApproved;
+  final int? isSystemDefault;
+  final int? minCartValue;
+  final int? status;
+  final int? createdBy;
+  final int? updatedBy;
+  final String? deletedAt;
+  final String? createdAt;
+  final String? updatedAt;
+  final String? appIconUrl;
+  final String? webIconUrl;
+  final String? formattedCreatedAt;
+  final String? bannerImage;
+  final String? iconImage;
 
-  factory CategoryModel.fromJson(Map<String, dynamic> json) =>
-      _$CategoryModelFromJson(json);
-}
+  CategoryModel({
+     this.id,
+     this.title,
+     this.serviceId,
+    this.type,
+     this.urlSlug,
+    this.vendorId,
+     this.isParent,
+    this.parentId,
+    this.appIcon,
+    this.webIcon,
+    this.imageAlt,
+     this.showInFirstSix,
+     this.isAdminApproved,
+     this.isSystemDefault,
+     this.minCartValue,
+     this.status,
+     this.createdBy,
+     this.updatedBy,
+    this.deletedAt,
+     this.createdAt,
+     this.updatedAt,
+    this.appIconUrl,
+    this.webIconUrl,
+     this.formattedCreatedAt,
+    this.bannerImage,
+    this.iconImage,
+  });
 
-extension CategoryModelX on CategoryModel {
+  factory CategoryModel.fromJson(Map<String, dynamic> json) {
+    return CategoryModel(
+      id: json['id'] ?? 0,
+      title: json['title'] ?? '',
+      serviceId: json['service_id'] ?? 0,
+      type: json['type'],
+      urlSlug: json['url_slug'] ?? '',
+      vendorId: json['vendor_id'],
+      isParent: json['is_parent'] ?? 0,
+      parentId: json['parent_id'],
+      appIcon: json['app_icon'],
+      webIcon: json['web_icon'],
+      imageAlt: json['image_alt'],
+      showInFirstSix: json['show_in_first_six'] ?? 0,
+      isAdminApproved: json['is_admin_approved'] is bool
+          ? (json['is_admin_approved'] ? 1 : 0)
+          : (json['is_admin_approved'] ?? 0),
+      isSystemDefault: json['is_system_default'] ?? 0,
+      minCartValue: json['min_cart_value'] ?? 0,
+      status: json['status'] ?? 0,
+      createdBy: json['created_by'] ?? 0,
+      updatedBy: json['updated_by'] ?? 0,
+      deletedAt: json['deleted_at'],
+      createdAt: json['created_at'] ?? '',
+      updatedAt: json['updated_at'] ?? '',
+      appIconUrl: json['app_icon_url'],
+      webIconUrl: json['web_icon_url'],
+      formattedCreatedAt: json['formatted_created_at'] ?? '',
+      bannerImage: json['banner_image'],
+      iconImage: json['icon_image'],
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'title': title,
+      'service_id': serviceId,
+      'type': type,
+      'url_slug': urlSlug,
+      'vendor_id': vendorId,
+      'is_parent': isParent,
+      'parent_id': parentId,
+      'app_icon': appIcon,
+      'web_icon': webIcon,
+      'image_alt': imageAlt,
+      'show_in_first_six': showInFirstSix,
+      'is_admin_approved': isAdminApproved,
+      'is_system_default': isSystemDefault,
+      'min_cart_value': minCartValue,
+      'status': status,
+      'created_by': createdBy,
+      'updated_by': updatedBy,
+      'deleted_at': deletedAt,
+      'created_at': createdAt,
+      'updated_at': updatedAt,
+      'app_icon_url': appIconUrl,
+      'web_icon_url': webIconUrl,
+      'formatted_created_at': formattedCreatedAt,
+      'banner_image': bannerImage,
+      'icon_image': iconImage,
+    };
+  }
+
+  // ---------- Computed helpers ----------
   bool get isActive => status == 1;
   bool get isParentCategory => isParent == 1;
   bool get isApproved => isAdminApproved == 1;
   bool get showInFirstSixCategories => showInFirstSix == 1;
-  
-  String get displayImage => appIconUrl ?? webIconUrl ?? bannerImage ?? iconImage ?? '';
-  String get displayTitle => title.isNotEmpty ? title : 'Unnamed Category';
+
+  String get displayImage =>
+      appIconUrl ?? webIconUrl ?? bannerImage ?? iconImage ?? '';
+
+  String? get displayTitle => title!.isNotEmpty ? title : 'Unnamed Category';
 }

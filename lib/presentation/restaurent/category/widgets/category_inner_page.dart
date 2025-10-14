@@ -12,8 +12,16 @@ import 'package:vhelp_vendor_mobile_app_flutter/presentation/common/image_view/i
 class RestaurantDetailPage extends StatefulWidget {
   final String? itemName;
   final String? itemId;
+  final bool? mostBooked;
+  final bool? isRecommended;
+  final bool? isSpecialOffer;
   const RestaurantDetailPage(
-      {super.key, required this.itemName, required this.itemId});
+      {super.key,
+      required this.itemName,
+      required this.itemId,
+      this.mostBooked,
+      this.isRecommended,
+      this.isSpecialOffer});
   @override
   State<RestaurantDetailPage> createState() => _RestaurantDetailPageState();
 }

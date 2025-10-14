@@ -14,6 +14,7 @@ import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/app_bar/
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/category/widgets/bottom_sheet.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/category/widgets/category_details_page.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/category/widgets/category_inner_page.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/category/widgets/filter_button.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/home_widgets/card/card_container.dart';
 
 class RestCategoryScreen extends StatefulWidget {
@@ -174,13 +175,13 @@ class _RestCategoryScreenState extends State<RestCategoryScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    category.displayTitle,
+                    category.displayTitle!,
                     style: poppinsMedium600.copyWith(
                       color: Theme.of(context).shadowColor,
                       fontSize: Dimensions.fontSizeDefault,
                     ),
                   ),
-                  if (category.minCartValue > 0) ...[
+                  if (category.minCartValue! > 0) ...[
                     const SizedBox(height: 4),
                     Text(
                       'Min Cart Value: ₹${category.minCartValue}',
@@ -225,6 +226,7 @@ class _RestCategoryScreenState extends State<RestCategoryScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: true,
       appBar: CustomAppBar(
         leading: SvgPicture.asset(Images.left),
         title: "Categories",
@@ -259,6 +261,26 @@ class _RestCategoryScreenState extends State<RestCategoryScreen> {
             child: SingleChildScrollView(
               child: Column(
                 children: [
+                  SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
+                      children: [
+                        FilterCard(
+                          title: "Recommended",
+                          onTap: () {},
+                        ),
+                        FilterCard(
+                          title: "Special Offer",
+                          onTap: () {},
+                        ),
+                        FilterCard(
+                          title: "Most Booked",
+                          onTap: () {},
+                        ),
+                      ],
+                    ),
+                  ),
+
                   // Show parent categories first
                   if (state.activeParentCategories.isNotEmpty) ...[
                     Padding(
