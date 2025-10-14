@@ -1,14 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/application/core/route/app_route.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/domain/models/vendor_order_response.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/colors.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/home_widgets/delivery_partner.dart';
 
 class ReadyCard extends StatefulWidget {
-  final Map<String, String> booking;
+  final VendorOrderListResponse order;
 
   const ReadyCard({
     super.key,
-    required this.booking,
+    required this.order,
   });
 
   @override
@@ -21,15 +23,15 @@ class _ReadyCardState extends State<ReadyCard> {
   void toggleCard() {
     setState(() {
       isExpanded = !isExpanded;
-      if (isExpanded) {
-        widget.booking['status'] = 'In Progress';
-      }
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    final booking = widget.booking;
+    final order = widget.order;
+    final orderable = order.orderable;
+    final user = orderable?.user;
+    final orderItems = orderable?.orderItems ?? [];
 
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
@@ -51,7 +53,7 @@ class _ReadyCardState extends State<ReadyCard> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        booking['name']!,
+                        user?.name ?? 'Unknown Customer',
                         style: const TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 16,
@@ -60,7 +62,7 @@ class _ReadyCardState extends State<ReadyCard> {
                       Row(
                         children: [
                           Text(
-                            "ID: ${booking['orderNumber']!}",
+                            "ID: ${order.orderNumber ?? 'N/A'}",
                             style: TextStyle(color: Colors.grey[600]),
                           ),
                           const SizedBox(width: 16),
@@ -85,7 +87,9 @@ class _ReadyCardState extends State<ReadyCard> {
                   Column(
                     children: [
                       Text(
-                        booking['time']!,
+                        order.createdAt != null
+                            ? DateFormat('hh:mm a').format(order.createdAt!)
+                            : 'N/A',
                         style: TextStyle(color: Colors.grey[600]),
                       ),
                       const SizedBox(height: 6),
@@ -121,7 +125,7 @@ class _ReadyCardState extends State<ReadyCard> {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    booking['address']!,
+                    orderable?.shippingAddress ?? 'Address not provided',
                     style: TextStyle(color: Colors.grey[700]),
                   ),
                   const SizedBox(height: 12),
@@ -148,12 +152,14 @@ class _ReadyCardState extends State<ReadyCard> {
                                   color: Colors.grey[600])),
                         ],
                       ),
-                      ...booking['items']!.split('\n').asMap().entries.map(
-                        (entry) {
-                          final parts = entry.value.split(' x');
-                          final name = parts[0];
-                          final qty = parts.length > 1 ? 'x${parts[1]}' : '';
-                          final prices = booking['price']!.split('\n');
+                      ...orderItems.map(
+                        (item) {
+                          final name = item.productHead?.name ??
+                              item.productVariant?.name ??
+                              'Unknown Item';
+                          final qty = 'x${item.qty ?? 1}';
+                          final price =
+                              '₹${item.totalPayable ?? item.totalSalePrice ?? '0'}';
                           return TableRow(
                             children: [
                               Padding(
@@ -162,9 +168,7 @@ class _ReadyCardState extends State<ReadyCard> {
                                 child: Text(name),
                               ),
                               Text(qty),
-                              Text(prices.length > entry.key
-                                  ? prices[entry.key]
-                                  : ''),
+                              Text(price),
                             ],
                           );
                         },
@@ -178,7 +182,9 @@ class _ReadyCardState extends State<ReadyCard> {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    booking['instructions']!,
+                    orderable?.cookingInstruction?.toString() ??
+                        orderable?.deliveryInstruction?.toString() ??
+                        'No special instructions',
                     style: TextStyle(color: Colors.grey[700]),
                   ),
                   const SizedBox(height: 12),
@@ -215,11 +221,11 @@ class _ReadyCardState extends State<ReadyCard> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            booking['contact']!.split('\n')[0],
+                            user?.name ?? 'Unknown Customer',
                             style: const TextStyle(fontWeight: FontWeight.bold),
                           ),
                           Text(
-                            booking['contact']!.split('\n')[1],
+                            user?.mobile ?? 'No contact',
                             style: TextStyle(color: Colors.grey[600]),
                           ),
                         ],

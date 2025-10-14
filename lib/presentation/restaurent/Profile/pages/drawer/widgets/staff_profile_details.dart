@@ -2,13 +2,13 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/application/core/utils/dimensions.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/domain/home/models/delivery_partner_model.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/styles.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/animation/entry_animation.dart';
-import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/Profile/pages/drawer/employee_screen.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/Profile/pages/drawer/models/staff_profile_model.dart';
 
 class StaffProfileDetails extends StatelessWidget {
-  final DummyStaff? staffdetails;
+  final DeliveryPartnerModel? staffdetails;
   const StaffProfileDetails({super.key, this.staffdetails});
   final String screenKey = "staff-profile-screen";
 
@@ -23,26 +23,37 @@ class StaffProfileDetails extends StatelessWidget {
             StaffProfileModel(
                 heading: "Gender",
                 text: staffdetails?.gender != null
-                    ? staffdetails?.gender == "m"
+                    ? staffdetails?.gender?.toLowerCase() == "male"
                         ? "Male"
-                        : "Female"
+                        : staffdetails?.gender?.toLowerCase() == "female"
+                            ? "Female"
+                            : staffdetails?.gender ?? "not available"
                     : "not available"),
             StaffProfileModel(
-                heading: "ID",
-                text: staffdetails?.staffCode.toString() ?? "not available"),
+                heading: "Partner Code",
+                text: staffdetails?.deliveryPartnerCode ?? "not available"),
             StaffProfileModel(
                 heading: "Email", text: staffdetails?.email ?? "not available"),
             StaffProfileModel(
                 heading: "Contact Number",
-                text: staffdetails?.mobileNumber ?? "not available"),
+                text: staffdetails?.mobile ?? "not available"),
             StaffProfileModel(
                 heading: "Date of Birth",
                 text: staffdetails?.dob != null
-                    ? DateFormat('yyyy-MM-dd').format(staffdetails!.dob!)
+                    ? DateFormat('yyyy-MM-dd').format(DateTime.parse(staffdetails!.dob.toString()))
                     : "not available"),
             StaffProfileModel(
-                heading: "City",
-                text: staffdetails?.cityName ?? "not available"),
+                heading: "City ID",
+                text: staffdetails?.cityId?.toString() ?? "not available"),
+            StaffProfileModel(
+                heading: "Available Status",
+                text: staffdetails?.availableStatus ?? "not available"),
+            StaffProfileModel(
+                heading: "Partner Type",
+                text: staffdetails?.deliveryPartnerType ?? "not available"),
+            StaffProfileModel(
+                heading: "Remarks",
+                text: staffdetails?.remarks ?? "not available"),
           ]
         : [];
     return SingleChildScrollView(

@@ -19,4 +19,10 @@ class HomeDataEvent with _$HomeDataEvent {
  const factory HomeDataEvent.getVendorMyOrders({
     required String status,
   }) = GetVendorMyOrders;
+   const factory HomeDataEvent.finishVendorOrder({
+    required String orderNumber,
+    required String workEndTime,
+   
+  }) = FinishVendorOrder;
+  const factory HomeDataEvent.getDeliveryPartners() = GetDeliveryPartners;
 }

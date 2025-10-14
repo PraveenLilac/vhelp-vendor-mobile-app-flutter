@@ -170,7 +170,7 @@ class _RestHomePageState extends State<RestHomePage>
                         context
                             .read<HomeDataBloc>()
                             .add(const GetVendorMyOrders(
-                              status: 'progress',
+                              status: 'ready_for_pickup',
                             ));
                       } else if (value == 3) {
                         context

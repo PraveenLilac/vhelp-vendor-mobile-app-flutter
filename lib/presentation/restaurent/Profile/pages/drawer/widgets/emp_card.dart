@@ -5,13 +5,13 @@ import 'package:flutter_dropdown_alert/alert_controller.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/application/core/route/app_route.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/application/core/utils/dimensions.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/domain/home/models/delivery_partner_model.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/styles.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/animation/entry_animation.dart';
-import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/Profile/pages/drawer/employee_screen.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/Profile/pages/drawer/staff_profile_screen.dart';
 
 class EmpCard extends StatelessWidget {
-  final List<DummyStaff>? staff;
+  final List<DeliveryPartnerModel>? staff;
   final VoidCallBack? onRefresh;
   EmpCard({super.key, this.staff, this.onRefresh});
   // final statuses = ["Available", "On Working", "Not Available", "Inactive"];
@@ -42,7 +42,7 @@ class EmpCard extends StatelessWidget {
       scrollDirection: Axis.vertical,
       itemBuilder: (context, index) {
         final staffList = staff?[index];
-        final color = getColorForStatus(staffList?.empStatus);
+        final color = getColorForStatus(staffList?.availableStatus);
         return EntryAnimation(
           screenKey: screenKey,
           delay: Duration(milliseconds: index * 100),
@@ -81,11 +81,22 @@ class EmpCard extends StatelessWidget {
                                 CircleAvatar(
                                   radius: MediaQuery.of(context).size.width /
                                       14, // Half of image height/width
-                                  backgroundImage: CachedNetworkImageProvider(
-                                    staffList?.imageUrl ?? "",
-                                  ),
-                                  backgroundColor: Colors
-                                      .grey[200], // Fallback background color
+                                  backgroundImage: staffList?.imageUrl != null && staffList!.imageUrl!.isNotEmpty
+                                      ? CachedNetworkImageProvider(staffList!.imageUrl!)
+                                      : null,
+                                  backgroundColor: Colors.grey[200],
+                                  child: staffList?.imageUrl == null || staffList!.imageUrl!.isEmpty
+                                      ? Text(
+                                          staffList?.name?.isNotEmpty == true
+                                              ? staffList!.name!.substring(0, 1).toUpperCase()
+                                              : 'E',
+                                          style: const TextStyle(
+                                            color: Colors.white,
+                                            fontWeight: FontWeight.w600,
+                                            fontSize: 16,
+                                          ),
+                                        )
+                                      : null,
                                 ),
 
                                 SizedBox(
@@ -114,7 +125,7 @@ class EmpCard extends StatelessWidget {
                                       padding: const EdgeInsets.symmetric(
                                           horizontal: 5, vertical: 2),
                                       child: Text(
-                                          staffList?.staffCode ?? "Staff code",
+                                          staffList?.deliveryPartnerCode ?? "Staff code",
                                           style: poppinsRegular.copyWith(
                                               color:
                                                   Theme.of(context).hintColor,
@@ -133,8 +144,8 @@ class EmpCard extends StatelessWidget {
                                   horizontal: 5, vertical: 3),
                               child: Center(
                                 child: Text(
-                                    staffList?.availableStatusText ??
-                                        "Available status",
+                                    staffList?.availableStatus?.toUpperCase() ??
+                                        "UNKNOWN",
                                     style: poppinsRegular.copyWith(
                                       color: Theme.of(context).cardColor,
                                       fontSize: Dimensions.fontSizeSmall,
@@ -152,9 +163,9 @@ class EmpCard extends StatelessWidget {
                                 borderRadius: BorderRadius.circular(4)),
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 5, vertical: 3),
-                            child: staffList?.cityName == null
+                            child: staffList?.cityId != null
                                 ? Text(
-                                    "${staffList?.cityName ?? ""}${staffList?.area ?? ""}",
+                                    "City ID: ${staffList?.cityId ?? ""}",
                                     style: poppinsRegular.copyWith(
                                       color: Theme.of(context).hintColor,
                                       fontSize: Dimensions.fontSizeSmall,

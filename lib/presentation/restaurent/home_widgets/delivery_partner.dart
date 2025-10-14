@@ -1,5 +1,9 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:shimmer/shimmer.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/application/bloc/home_data_bloc/home_data_bloc.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/application/core/utils/enums.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/home/models/delivery_partner_model.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/colors.dart';
 
@@ -17,30 +21,82 @@ class _AssignDeliveryPartnerPageState extends State<AssignDeliveryPartnerPage> {
   // Track selected partners
   Set<String> selectedPartners = {};
 
-  // Sample data for delivery partners
-  final List<DeliveryPartner> deliveryPartners = [
-    DeliveryPartner(
-        id: "1", name: "Thomas Doe", status: "Available", avatar: "T"),
-    DeliveryPartner(
-        id: "2", name: "Thomas Doe", status: "Available", avatar: "T"),
-    DeliveryPartner(
-        id: "3", name: "Thomas Doe", status: "On Delivery", avatar: "T"),
-    DeliveryPartner(
-        id: "4", name: "Thomas Doe", status: "On Delivery", avatar: "T"),
-    DeliveryPartner(
-        id: "5", name: "Thomas Doe", status: "Not Available", avatar: "T"),
-  ];
+  @override
+  void initState() {
+    super.initState();
+    // Fetch delivery partners when widget initializes
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      context.read<HomeDataBloc>().add(
+            const HomeDataEvent.getDeliveryPartners(),
+          );
+    });
+  }
 
-  final List<DeliveryPartner> vehiclePartners = [
-    DeliveryPartner(
-        id: "6", name: "Thomas Doe", status: "Available", avatar: "T"),
-    DeliveryPartner(
-        id: "7", name: "Thomas Doe", status: "Available", avatar: "T"),
-    DeliveryPartner(
-        id: "8", name: "Thomas Doe", status: "On Delivery", avatar: "T"),
-    DeliveryPartner(
-        id: "9", name: "Thomas Doe", status: "On Delivery", avatar: "T"),
-  ];
+  Widget _buildShimmerLoading() {
+    return ListView.builder(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      itemCount: 5,
+      itemBuilder: (context, index) {
+        return Container(
+          color: Colors.white,
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          child: Shimmer.fromColors(
+            baseColor: Colors.grey[300]!,
+            highlightColor: Colors.grey[100]!,
+            child: Row(
+              children: [
+                // Avatar placeholder
+                const CircleAvatar(
+                  radius: 20,
+                  backgroundColor: Colors.white,
+                ),
+                const SizedBox(width: 12),
+                // Name and details placeholder
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        width: 120,
+                        height: 16,
+                        color: Colors.white,
+                      ),
+                      const SizedBox(height: 4),
+                      Container(
+                        width: 80,
+                        height: 12,
+                        color: Colors.white,
+                      ),
+                    ],
+                  ),
+                ),
+                // Status placeholder
+                Container(
+                  width: 80,
+                  height: 24,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                // Checkbox placeholder
+                Container(
+                  width: 20,
+                  height: 20,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -50,10 +106,10 @@ class _AssignDeliveryPartnerPageState extends State<AssignDeliveryPartnerPage> {
         backgroundColor: Colors.white,
         elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back, color: Colors.black87),
+          icon: const Icon(Icons.arrow_back, color: Colors.black87),
           onPressed: () => Navigator.pop(context),
         ),
-        title: Text(
+        title: const Text(
           "Assign Delivery Partner",
           style: TextStyle(
             color: Colors.black87,
@@ -68,7 +124,7 @@ class _AssignDeliveryPartnerPageState extends State<AssignDeliveryPartnerPage> {
           // Search bar
           Container(
             color: Colors.white,
-            padding: EdgeInsets.all(16),
+            padding: const EdgeInsets.all(16),
             child: TextField(
               controller: searchController,
               decoration: InputDecoration(
@@ -82,7 +138,7 @@ class _AssignDeliveryPartnerPageState extends State<AssignDeliveryPartnerPage> {
                   borderSide: BorderSide.none,
                 ),
                 contentPadding:
-                    EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
               ),
             ),
           ),
@@ -91,29 +147,142 @@ class _AssignDeliveryPartnerPageState extends State<AssignDeliveryPartnerPage> {
             child: SingleChildScrollView(
               child: Column(
                 children: [
-                  SizedBox(height: 8),
+                  const SizedBox(height: 8),
 
                   // Delivery Partners Section
-                  _buildPartnersList(deliveryPartners, showTitle: false),
+                  BlocBuilder<HomeDataBloc, HomeDataState>(
+                    builder: (context, state) {
+                      // Loading state
+                      if (state.deliveryPartnerStatus == DeliveryPartnerStatus.loading) {
+                        return _buildShimmerLoading();
+                      }
 
-                  // Assign to Vehicle Section
-                  Container(
-                    width: double.infinity,
-                    color: Colors.grey[100],
-                    padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                    child: Text(
-                      "Assign to Vhelp",
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
-                        color: Colors.black87,
-                      ),
-                    ),
+                      // Error state
+                      if (state.deliveryPartnerStatus == DeliveryPartnerStatus.error) {
+                        return Container(
+                          color: Colors.white,
+                          padding: const EdgeInsets.all(32),
+                          child: Center(
+                            child: Column(
+                              children: [
+                                const Icon(
+                                  Icons.error_outline,
+                                  size: 48,
+                                  color: Colors.grey,
+                                ),
+                                const SizedBox(height: 16),
+                                Text(
+                                  'Failed to load delivery partners',
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    color: Colors.grey[600],
+                                  ),
+                                ),
+                                const SizedBox(height: 16),
+                                ElevatedButton(
+                                  onPressed: () {
+                                    context.read<HomeDataBloc>().add(
+                                          const HomeDataEvent.getDeliveryPartners(),
+                                        );
+                                  },
+                                  child: const Text('Retry'),
+                                ),
+                              ],
+                            ),
+                          ),
+                        );
+                      }
+
+                      // Success state with data
+                      final deliveryPartners = state.deliveryPartners;
+                      
+                      if (deliveryPartners.isEmpty) {
+                        return Container(
+                          color: Colors.white,
+                          padding: const EdgeInsets.all(32),
+                          child: Center(
+                            child: Column(
+                              children: [
+                                const Icon(
+                                  Icons.delivery_dining,
+                                  size: 48,
+                                  color: Colors.grey,
+                                ),
+                                const SizedBox(height: 16),
+                                Text(
+                                  'No delivery partners available',
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    color: Colors.grey[600],
+                                  ),
+                                ),
+                                const SizedBox(height: 8),
+                                Text(
+                                  'Please add delivery partners to assign orders',
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    color: Colors.grey[500],
+                                  ),
+                                  textAlign: TextAlign.center,
+                                ),
+                              ],
+                            ),
+                          ),
+                        );
+                      }
+
+                      // Sort and filter partners by type
+                      final collabPartners = deliveryPartners.where(
+                        (partner) => partner.deliveryPartnerType == 'Collab delivery partners'
+                      ).toList();
+                      
+                      final vendorPartners = deliveryPartners.where(
+                        (partner) => partner.deliveryPartnerType == 'Vendor delivery partners'
+                      ).toList();
+
+                      return Column(
+                        children: [
+                          // Collab delivery partners section (first)
+                          if (collabPartners.isNotEmpty) ...[
+                            Container(
+                              width: double.infinity,
+                              color: Colors.grey[100],
+                              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                              child: const Text(
+                                "Collab Delivery Partners",
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w600,
+                                  color: Colors.black87,
+                                ),
+                              ),
+                            ),
+                            _buildPartnersList(collabPartners, showTitle: false),
+                          ],
+
+                          // Vendor delivery partners section (second)
+                          if (vendorPartners.isNotEmpty) ...[
+                            Container(
+                              width: double.infinity,
+                              color: Colors.grey[100],
+                              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                              child: const Text(
+                                "Vendor Delivery Partners",
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w600,
+                                  color: Colors.black87,
+                                ),
+                              ),
+                            ),
+                            _buildPartnersList(vendorPartners, showTitle: false),
+                          ],
+                        ],
+                      );
+                    },
                   ),
 
-                  _buildPartnersList(vehiclePartners, showTitle: false),
-
-                  SizedBox(height: 100), // Space for bottom button
+                  const SizedBox(height: 100), // Space for bottom button
                 ],
               ),
             ),
@@ -121,7 +290,7 @@ class _AssignDeliveryPartnerPageState extends State<AssignDeliveryPartnerPage> {
         ],
       ),
       bottomSheet: Container(
-        padding: EdgeInsets.all(16),
+        padding: const EdgeInsets.all(16),
         child: SafeArea(
           child: SizedBox(
             width: double.infinity,
@@ -136,7 +305,7 @@ class _AssignDeliveryPartnerPageState extends State<AssignDeliveryPartnerPage> {
                     ? AppColors.lightGreen
                     : Colors.grey[300],
                 foregroundColor: Colors.white,
-                padding: EdgeInsets.symmetric(vertical: 16),
+                padding: const EdgeInsets.symmetric(vertical: 16),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(8),
                 ),
@@ -146,7 +315,7 @@ class _AssignDeliveryPartnerPageState extends State<AssignDeliveryPartnerPage> {
                 selectedPartners.isNotEmpty
                     ? "Assign Delivery Partner (${selectedPartners.length})"
                     : "Assign Delivery Partner",
-                style: TextStyle(
+                style: const TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
                 ),
@@ -158,13 +327,13 @@ class _AssignDeliveryPartnerPageState extends State<AssignDeliveryPartnerPage> {
     );
   }
 
-  Widget _buildPartnersList(List<DeliveryPartner> partners,
+  Widget _buildPartnersList(List<DeliveryPartnerModel> partners,
       {bool showTitle = true}) {
     return Container(
       color: Colors.white,
       child: ListView.separated(
         shrinkWrap: true,
-        physics: NeverScrollableScrollPhysics(),
+        physics: const NeverScrollableScrollPhysics(),
         itemCount: partners.length,
         separatorBuilder: (context, index) =>
             Divider(height: 1, color: Colors.grey[200]),
@@ -176,26 +345,27 @@ class _AssignDeliveryPartnerPageState extends State<AssignDeliveryPartnerPage> {
     );
   }
 
-  Widget _buildPartnerTile(DeliveryPartner partner) {
-    Color statusColor = _getStatusColor(partner.status);
-    Color statusBgColor = _getStatusBackgroundColor(partner.status);
-    bool isSelected = selectedPartners.contains(partner.id);
-    bool isSelectable = partner.status == "Available";
+  Widget _buildPartnerTile(DeliveryPartnerModel partner) {
+    final status = _getPartnerStatus(partner);
+    Color statusColor = _getStatusColor(status);
+    Color statusBgColor = _getStatusBackgroundColor(status);
+    bool isSelected = selectedPartners.contains(partner.id.toString());
+    bool isSelectable = status == "Available";
 
     return InkWell(
       onTap: isSelectable
           ? () {
               setState(() {
                 if (isSelected) {
-                  selectedPartners.remove(partner.id);
+                  selectedPartners.remove(partner.id.toString());
                 } else {
-                  selectedPartners.add(partner.id);
+                  selectedPartners.add(partner.id.toString());
                 }
               });
             }
           : null,
       child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         color: isSelected
             ? AppColors.lightGreen.withOpacity(0.05)
             : Colors.transparent,
@@ -205,17 +375,24 @@ class _AssignDeliveryPartnerPageState extends State<AssignDeliveryPartnerPage> {
             CircleAvatar(
               radius: 20,
               backgroundColor: AppColors.lightGreen,
-              child: Text(
-                partner.avatar,
-                style: TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w600,
-                  fontSize: 16,
-                ),
-              ),
+              backgroundImage: partner.imageUrl != null && partner.imageUrl!.isNotEmpty
+                  ? NetworkImage(partner.imageUrl!)
+                  : null,
+              child: partner.imageUrl == null || partner.imageUrl!.isEmpty
+                  ? Text(
+                      partner.name?.isNotEmpty == true
+                          ? partner.name!.substring(0, 1).toUpperCase()
+                          : 'D',
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w600,
+                        fontSize: 16,
+                      ),
+                    )
+                  : null,
             ),
 
-            SizedBox(width: 12),
+            const SizedBox(width: 12),
 
             // Name and details
             Expanded(
@@ -223,16 +400,16 @@ class _AssignDeliveryPartnerPageState extends State<AssignDeliveryPartnerPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    partner.name,
-                    style: TextStyle(
+                    partner.name ?? 'Unknown Partner',
+                    style: const TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w500,
                       color: Colors.black87,
                     ),
                   ),
-                  SizedBox(height: 2),
+                  const SizedBox(height: 2),
                   Text(
-                    partner.name,
+                    partner.mobile ?? 'No contact',
                     style: TextStyle(
                       fontSize: 12,
                       color: Colors.grey[500],
@@ -244,13 +421,13 @@ class _AssignDeliveryPartnerPageState extends State<AssignDeliveryPartnerPage> {
 
             // Status badge
             Container(
-              padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
               decoration: BoxDecoration(
                 color: statusBgColor,
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Text(
-                partner.status,
+                status,
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w500,
@@ -259,7 +436,7 @@ class _AssignDeliveryPartnerPageState extends State<AssignDeliveryPartnerPage> {
               ),
             ),
 
-            SizedBox(width: 8),
+            const SizedBox(width: 8),
 
             // Checkbox (only for available partners) - Right side
             if (isSelectable)
@@ -277,7 +454,7 @@ class _AssignDeliveryPartnerPageState extends State<AssignDeliveryPartnerPage> {
                   color: isSelected ? AppColors.lightGreen : Colors.transparent,
                 ),
                 child: isSelected
-                    ? Icon(
+                    ? const Icon(
                         Icons.check,
                         size: 14,
                         color: Colors.white,
@@ -285,11 +462,27 @@ class _AssignDeliveryPartnerPageState extends State<AssignDeliveryPartnerPage> {
                     : null,
               )
             else
-              SizedBox(width: 20), // Space for alignment when no checkbox
+              const SizedBox(width: 20), // Space for alignment when no checkbox
           ],
         ),
       ),
     );
+  }
+
+  String _getPartnerStatus(DeliveryPartnerModel partner) {
+    // Map API status to display status
+    final availableStatus = partner.availableStatus?.toLowerCase();
+    final status = partner.status?.toLowerCase();
+    
+    if (availableStatus == 'available' && status == 'active') {
+      return 'Available';
+    } else if (availableStatus == 'busy') {
+      return 'On Delivery';
+    } else if (availableStatus == 'not available' || status == 'inactive') {
+      return 'Not Available';
+    } else {
+      return 'Not Available'; // Default fallback
+    }
   }
 
   Color _getStatusColor(String status) {

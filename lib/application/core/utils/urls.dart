@@ -29,4 +29,7 @@ class Urls {
   static const getOrderCounts = 'v2/get-order-counts';
   static const vendorAcceptOrder = 'v2/vendor-accept-order';
   static const vendorMyOrders = 'v2/vendor-my-orders';
+  static const vendorFinishOrder = 'v2/vendor-finish-order';
+  static const getDeliveryPartners = 'get-delivery-partners';
+  static const getCategoriesByVendor = 'get-categories-by-vendor';
 }

@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:vhelp_vendor_mobile_app_flutter/application/core/utils/logger.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/core/di/injection.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/domain/home/models/delivery_partner_model.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/models/order_counts.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/models/vendor_accept_reject_model.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/models/vendor_order_response.dart';
@@ -167,6 +168,80 @@ class HomedataFacadeImpl implements IHomedataFacade {
             .toList();
 
         return Right(orders);
+      } else {
+        return Left(MainFailure.serverFailure(
+            errorMsg: 'Server error: ${response.statusCode}'));
+      }
+    } catch (e) {
+      return Left(MainFailure.serverFailure(errorMsg: e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<MainFailure, String>> finishVendorOrder({
+    required String orderNumber,
+    required String workEndTime,
+  }) async {
+    try {
+      final serviceCode = await sl<SharedPreferences>().getString('slug');
+      final data = {
+        "order_number": orderNumber,
+        "work_end_time": workEndTime,
+      };
+
+      final response = await _dioClient.post(
+        Urls.vendorFinishOrder,
+        data: data,
+        options: Options(
+          headers: {
+            'service-code': serviceCode ?? '',
+          },
+        ),
+      );
+
+      if (response.statusCode == 200) {
+        final errorCode = response.data['errorcode'] ?? 1;
+        final message = response.data['errormessage'] ?? 'Unknown error';
+
+        if (errorCode == 0) {
+          return Right(message); // Success message
+        } else {
+          return Left(MainFailure.serverFailure(errorMsg: message));
+        }
+      } else {
+        return Left(MainFailure.serverFailure(
+            errorMsg: 'Server error: ${response.statusCode}'));
+      }
+    } catch (e) {
+      return Left(MainFailure.serverFailure(errorMsg: e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<MainFailure, List<DeliveryPartnerModel>>>
+      getDeliveryPartners() async {
+    try {
+      final serviceCode = await sl<SharedPreferences>().getString('slug');
+      final response = await _dioClient.get(
+        Urls.getDeliveryPartners,
+        options: Options(
+          headers: {
+            'service-code': serviceCode ?? '',
+          },
+        ),
+      );
+
+      if (response.statusCode == 200) {
+        final data = response.data;
+        if (data['errorcode'] == 0) {
+          final List<dynamic> partnerList = data['data'] ?? [];
+          final partners =
+              partnerList.map((e) => DeliveryPartnerModel.fromJson(e)).toList();
+          return Right(partners);
+        } else {
+          return Left(
+              MainFailure.serverFailure(errorMsg: data['errormessage']));
+        }
       } else {
         return Left(MainFailure.serverFailure(
             errorMsg: 'Server error: ${response.statusCode}'));

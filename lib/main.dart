@@ -1,9 +1,11 @@
 import 'package:vhelp_vendor_mobile_app_flutter/application/bloc/home_bloc/home_bloc_bloc.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/application/bloc/home_data_bloc/home_data_bloc.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/application/bloc/category_bloc/category_bloc.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/application/bloc/rest_history/rest_history_bloc.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/facade/i_authentication_facade.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/facade/i_homedata_facade.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/facade/i_profile_facade.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/domain/facade/i_category_facade.dart';
 
 import '../../presentation/splash/splash_screen.dart';
 import 'package:flutter/material.dart';
@@ -67,6 +69,12 @@ class MyApp extends StatelessWidget {
                   lazy: false,
                   create: (context) => HomeDataBloc(
                     sl<IHomedataFacade>(),
+                  ),
+                ),
+                BlocProvider(
+                  lazy: false,
+                  create: (context) => CategoryBloc(
+                    sl<ICategoryFacade>(),
                   ),
                 ),
                 BlocProvider(

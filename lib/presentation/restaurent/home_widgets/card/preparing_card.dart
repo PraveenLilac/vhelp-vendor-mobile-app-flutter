@@ -1,12 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:intl/intl.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/application/bloc/home_bloc/home_bloc_bloc.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/application/bloc/home_data_bloc/home_data_bloc.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/application/core/utils/enums.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/domain/models/vendor_order_response.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/colors.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/presentation/snackbar/custom_snackbar.dart';
 
 class BookingCard extends StatefulWidget {
-  final Map<String, String> booking;
+  final VendorOrderListResponse order;
 
   const BookingCard({
     super.key,
-    required this.booking,
+    required this.order,
   });
 
   @override
@@ -19,15 +26,15 @@ class _BookingCardState extends State<BookingCard> {
   void toggleCard() {
     setState(() {
       isExpanded = !isExpanded;
-      if (isExpanded) {
-        widget.booking['status'] = 'In Progress';
-      }
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    final booking = widget.booking;
+    final order = widget.order;
+    final orderable = order.orderable;
+    final user = orderable?.user;
+    final orderItems = orderable?.orderItems ?? [];
 
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
@@ -49,7 +56,7 @@ class _BookingCardState extends State<BookingCard> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        booking['name']!,
+                        user?.name ?? 'Unknown Customer',
                         style: const TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 16,
@@ -59,7 +66,7 @@ class _BookingCardState extends State<BookingCard> {
                       Row(
                         children: [
                           Text(
-                            "ID: ${booking['orderNumber']!}",
+                            "ID: ${order.orderNumber ?? 'N/A'}",
                             style: TextStyle(color: Colors.grey[600]),
                           ),
                           const SizedBox(width: 16),
@@ -84,7 +91,9 @@ class _BookingCardState extends State<BookingCard> {
                   Column(
                     children: [
                       Text(
-                        booking['time']!,
+                        order.createdAt != null
+                            ? DateFormat('hh:mm a').format(order.createdAt!)
+                            : 'N/A',
                         style: TextStyle(color: Colors.grey[600]),
                       ),
                       const SizedBox(height: 6),
@@ -120,7 +129,7 @@ class _BookingCardState extends State<BookingCard> {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    booking['address']!,
+                    orderable?.shippingAddress ?? 'Address not provided',
                     style: TextStyle(color: Colors.grey[700]),
                   ),
                   const SizedBox(height: 12),
@@ -147,12 +156,14 @@ class _BookingCardState extends State<BookingCard> {
                                   color: Colors.grey[600])),
                         ],
                       ),
-                      ...booking['items']!.split('\n').asMap().entries.map(
-                        (entry) {
-                          final parts = entry.value.split(' x');
-                          final name = parts[0];
-                          final qty = parts.length > 1 ? 'x${parts[1]}' : '';
-                          final prices = booking['price']!.split('\n');
+                      ...orderItems.map(
+                        (item) {
+                          final name = item.productHead?.name ??
+                              item.productVariant?.name ??
+                              'Unknown Item';
+                          final qty = 'x${item.qty ?? 1}';
+                          final price =
+                              '₹${item.totalPayable ?? item.totalSalePrice ?? '0'}';
                           return TableRow(
                             children: [
                               Padding(
@@ -161,9 +172,7 @@ class _BookingCardState extends State<BookingCard> {
                                 child: Text(name),
                               ),
                               Text(qty),
-                              Text(prices.length > entry.key
-                                  ? prices[entry.key]
-                                  : ''),
+                              Text(price),
                             ],
                           );
                         },
@@ -177,70 +186,98 @@ class _BookingCardState extends State<BookingCard> {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    booking['instructions']!,
+                    orderable?.cookingInstruction?.toString() ??
+                        orderable?.deliveryInstruction?.toString() ??
+                        'No special instructions',
                     style: TextStyle(color: Colors.grey[700]),
                   ),
                   const SizedBox(height: 12),
-                  SizedBox(
-                    width: double.infinity,
-                    child: ElevatedButton(
-                      onPressed: () {},
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.anotherGreen,
-                        foregroundColor: Colors.white,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8),
+                  BlocConsumer<HomeDataBloc, HomeDataState>(
+                    listener: (context, state) {
+                      // Success
+                      if (state.finishOrderStatus ==
+                          FinishOrderStatus.success) {
+                        showCustomSnackBar(
+                          context: context,
+                          text: state.finishOrderMessage ??
+                              'Order moved successfully',
+                          isError: false,
+                        );
+
+                        context.read<HomeDataBloc>().add(
+                              const HomeDataEvent.getVendorMyOrders(
+                                  status: 'pending'),
+                            );
+
+                        context.read<HomeBlocBloc>().add(
+                              HomeBlocEvent.changeTabIndex(2),
+                            );
+                      }
+
+                      if (state.finishOrderStatus == FinishOrderStatus.error) {
+                        showCustomSnackBar(
+                          context: context,
+                          text:
+                              state.errorMessageOrder ?? 'Something went wrong',
+                          isError: true,
+                        );
+                      }
+                    },
+                    builder: (context, state) {
+                      final isLoading =
+                          state.finishOrderStatus == FinishOrderStatus.loading;
+
+                      return SizedBox(
+                        width: double.infinity,
+                        child: ElevatedButton(
+                          onPressed: isLoading
+                              ? null
+                              : () {
+                                  if (order.orderNumber == null ||
+                                      order.orderNumber!.isEmpty) {
+                                    showCustomSnackBar(
+                                      context: context,
+                                      text: 'Order number is missing',
+                                      isError: true,
+                                    );
+                                    return;
+                                  }
+
+                                  context.read<HomeDataBloc>().add(
+                                        HomeDataEvent.finishVendorOrder(
+                                          orderNumber: order.orderNumber!,
+                                          workEndTime:
+                                              DateTime.now().toString(),
+                                        ),
+                                      );
+                                },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: AppColors.anotherGreen,
+                            foregroundColor: Colors.white,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            padding: const EdgeInsets.symmetric(
+                                vertical: 14, horizontal: 0),
+                          ),
+                          child: isLoading
+                              ? const SizedBox(
+                                  height: 20,
+                                  width: 20,
+                                  child: CircularProgressIndicator(
+                                    color: Colors.white,
+                                    strokeWidth: 2,
+                                  ),
+                                )
+                              : const Text(
+                                  'Move to Ready',
+                                  style: TextStyle(fontWeight: FontWeight.bold),
+                                ),
                         ),
-                        padding: const EdgeInsets.symmetric(
-                            vertical: 14, horizontal: 0),
-                      ),
-                      child: Text(booking['status']!),
-                    ),
+                      );
+                    },
                   ),
                   const SizedBox(height: 12),
-                  Row(
-                    children: [
-                      const CircleAvatar(
-                        radius: 20,
-                        backgroundColor: Colors.grey,
-                        child: Icon(Icons.person, color: Colors.white),
-                      ),
-                      const SizedBox(width: 12),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            booking['contact']!.split('\n')[0],
-                            style: const TextStyle(fontWeight: FontWeight.bold),
-                          ),
-                          Text(
-                            booking['contact']!.split('\n')[1],
-                            style: TextStyle(color: Colors.grey[600]),
-                          ),
-                        ],
-                      ),
-                      const Spacer(),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 12, vertical: 6),
-                        decoration: BoxDecoration(
-                          border: Border.all(color: AppColors.anotherGreen),
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Row(
-                          children: const [
-                            Icon(Icons.call,
-                                size: 16, color: AppColors.anotherGreen),
-                            SizedBox(width: 6),
-                            Text(
-                              'Call',
-                              style: TextStyle(color: AppColors.anotherGreen),
-                            ),
-                          ],
-                        ),
-                      )
-                    ],
-                  )
                 ],
               ),
             ),

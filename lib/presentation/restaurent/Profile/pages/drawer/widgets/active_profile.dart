@@ -1,13 +1,13 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/application/core/utils/dimensions.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/domain/home/models/delivery_partner_model.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/colors.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/styles.dart';
-import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/Profile/pages/drawer/employee_screen.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/home_widgets/card/card_container.dart';
 
 class ActiveProfile extends StatefulWidget {
-  final DummyStaff staffdetails;
+  final DeliveryPartnerModel staffdetails;
   ActiveProfile({super.key, required this.staffdetails});
 
   @override
@@ -21,7 +21,7 @@ class _ActiveProfileState extends State<ActiveProfile> {
   void initState() {
     super.initState();
     // Initialize switch state based on staff availability status
-    isSwitchedOn = true;
+    isSwitchedOn = widget.staffdetails.availableStatus?.toLowerCase() == 'available';
   }
 
   void toggleSwitch(bool value) {

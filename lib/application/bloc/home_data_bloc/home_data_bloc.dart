@@ -2,6 +2,7 @@ import 'package:bloc/bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:injectable/injectable.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/application/core/utils/enums.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/domain/home/models/delivery_partner_model.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/models/order_counts.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/models/vendor_accept_reject_model.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/models/vendor_order_response.dart';
@@ -21,6 +22,8 @@ class HomeDataBloc extends Bloc<HomeDataEvent, HomeDataState> {
     on<GetOrderCounts>(_onGetOrderCounts);
     on<VendorAcceptOrRejectOrder>(_onVendorAcceptOrRejectOrder);
     on<GetVendorMyOrders>(_onGetVendorMyOrders);
+    on<FinishVendorOrder>(_onFinishVendorOrder);
+     on<GetDeliveryPartners>(_onGetDeliveryPartners);
   }
 
   Future<void> _onGetOrderCounts(
@@ -37,7 +40,6 @@ class HomeDataBloc extends Bloc<HomeDataEvent, HomeDataState> {
       (failure) => emit(state.copyWith(
         orderCountsStatus: OrderCount.error,
         errorMessage: failure.errorMsg,
-        
       )),
       (response) => emit(state.copyWith(
         orderCountsStatus: OrderCount.success,
@@ -67,46 +69,88 @@ class HomeDataBloc extends Bloc<HomeDataEvent, HomeDataState> {
       )),
     );
   }
+
   Future<void> _onVendorAcceptOrRejectOrder(
-  VendorAcceptOrRejectOrder event,
+    VendorAcceptOrRejectOrder event,
+    Emitter<HomeDataState> emit,
+  ) async {
+    emit(state.copyWith(acceptOrder: AcceptOrder.loading));
+
+    final result = await _homedataFacade.vendorAcceptOrRejectOrder(
+      orderNotificationId: event.orderNotificationId,
+      orderId: event.orderId,
+      action: event.action,
+    );
+
+    result.fold(
+      (failure) => emit(state.copyWith(
+        acceptOrder: AcceptOrder.error,
+        errorMessage: failure.errorMsg,
+      )),
+      (response) => emit(state.copyWith(
+        acceptOrder: AcceptOrder.success,
+        acceptOrderResponse: response,
+      )),
+    );
+  }
+
+  Future<void> _onGetVendorMyOrders(
+    GetVendorMyOrders event,
+    Emitter<HomeDataState> emit,
+  ) async {
+    emit(state.copyWith(vendorMyOrdersStatus: VendorMyOrdersStatus.loading));
+
+    final result =
+        await _homedataFacade.getVendorMyOrders(status: event.status);
+
+    result.fold(
+      (failure) => emit(state.copyWith(
+        vendorMyOrdersStatus: VendorMyOrdersStatus.error,
+      )),
+      (response) => emit(state.copyWith(
+        vendorMyOrdersStatus: VendorMyOrdersStatus.success,
+        vendorMyOrders: response,
+      )),
+    );
+  }
+
+  Future<void> _onFinishVendorOrder(
+      FinishVendorOrder event, Emitter<HomeDataState> emit) async {
+    emit(state.copyWith(finishOrderStatus: FinishOrderStatus.loading));
+
+    final result = await _homedataFacade.finishVendorOrder(
+      orderNumber: event.orderNumber,
+      workEndTime: event.workEndTime,
+    );
+
+    result.fold(
+      (failure) => emit(state.copyWith(
+        finishOrderStatus: FinishOrderStatus.error,
+        errorMessageOrder: failure.errorMsg,
+      )),
+      (message) => emit(state.copyWith(
+        finishOrderStatus: FinishOrderStatus.success,
+        finishOrderMessage: message,
+      )),
+    );
+  }
+
+  Future<void> _onGetDeliveryPartners(
+  GetDeliveryPartners event,
   Emitter<HomeDataState> emit,
 ) async {
-  emit(state.copyWith(acceptOrder: AcceptOrder.loading));
+  emit(state.copyWith(deliveryPartnerStatus: DeliveryPartnerStatus.loading));
 
-  final result = await _homedataFacade.vendorAcceptOrRejectOrder(
-    orderNotificationId: event.orderNotificationId,
-    orderId: event.orderId,
-    action: event.action,
-  );
+  final result = await _homedataFacade.getDeliveryPartners();
 
   result.fold(
     (failure) => emit(state.copyWith(
-      acceptOrder: AcceptOrder.error,
-      errorMessage: failure.errorMsg,
+      deliveryPartnerStatus: DeliveryPartnerStatus.error,
+      deliveryPartnerErrorMessage: failure.errorMsg,
     )),
-    (response) => emit(state.copyWith(
-      acceptOrder: AcceptOrder.success,
-      acceptOrderResponse: response,
-    )),
-  );
-}
-
-Future<void> _onGetVendorMyOrders(
-  GetVendorMyOrders event,
-  Emitter<HomeDataState> emit,
-) async {
-  emit(state.copyWith(vendorMyOrdersStatus: VendorMyOrdersStatus.loading));
-
-  final result = await _homedataFacade.getVendorMyOrders(status: event.status);
-
-  result.fold(
-    (failure) => emit(state.copyWith(
-      vendorMyOrdersStatus: VendorMyOrdersStatus.error,
-    
-    )),
-    (response) => emit(state.copyWith(
-      vendorMyOrdersStatus: VendorMyOrdersStatus.success,
-      vendorMyOrders: response,
+    (partners) => emit(state.copyWith(
+      deliveryPartnerStatus: DeliveryPartnerStatus.success,
+      deliveryPartners: partners,
     )),
   );
 }

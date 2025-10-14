@@ -1,0 +1,54 @@
+import 'package:dartz/dartz.dart';
+import 'package:dio/dio.dart';
+import 'package:injectable/injectable.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:vhelp_vendor_mobile_app_flutter/domain/core/di/injection.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/domain/category/models/category_model.dart';
+import '../../application/core/serveice/dio_client.dart';
+import '../../application/core/utils/urls.dart';
+import '../../domain/core/failures/failures.dart';
+import '../../domain/facade/i_category_facade.dart';
+
+@LazySingleton(as: ICategoryFacade)
+class CategoryFacadeImpl implements ICategoryFacade {
+  final DioClient _dioClient;
+
+  CategoryFacadeImpl(this._dioClient);
+
+  @override
+  Future<Either<MainFailure, CategoryResponseModel>> getCategoriesByVendor() async {
+    try {
+      final serviceCode = await sl<SharedPreferences>().getString('slug');
+      final response = await _dioClient.get(
+        Urls.getCategoriesByVendor,
+        options: Options(
+          headers: {
+            'service-code': serviceCode,
+          },
+        ),
+      );
+
+      if (response.statusCode == 200) {
+        
+        final categoryResponse = CategoryResponseModel.fromJson(response.data);
+
+        if (categoryResponse.isSuccess) {
+          return Right(categoryResponse);
+        } else {
+          return Left(MainFailure.serverFailure(
+            errorMsg: categoryResponse.errormessage,
+          ));
+        }
+      } else {
+        return Left(MainFailure.serverFailure(
+          errorMsg: 'Server error: ${response.statusCode}',
+        ));
+      }
+    } catch (e) {
+      return Left(MainFailure.serverFailure(
+        errorMsg: 'Network error: ${e.toString()}',
+      ));
+    }
+  }
+}

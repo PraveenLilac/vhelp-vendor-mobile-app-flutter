@@ -21,9 +21,19 @@ enum GiveawayType {
 }
 
 enum HomeDataStatus { initial, loading, success, error }
+
 enum OrderCount { initial, loading, success, error }
+
 enum AcceptOrder { initial, loading, success, error }
+
 enum VendorMyOrdersStatus { initial, loading, success, error }
+
+enum DeliveryPartnerStatus { initial, loading, success, error }
+
+enum FinishOrderStatus { initial, loading, success, error }
+
+enum CategoryStatus { initial, loading, success, error }
+
 enum UserType {
   guestUser,
   guestInfluencer,
