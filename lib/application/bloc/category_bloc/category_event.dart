@@ -3,20 +3,30 @@ part of 'category_bloc.dart';
 @freezed
 class CategoryEvent with _$CategoryEvent {
   const factory CategoryEvent.started() = _Started;
-  
+
   const factory CategoryEvent.getCategoriesByVendor() = GetCategoriesByVendor;
-  
+
   const factory CategoryEvent.clearCategories() = ClearCategories;
   const factory CategoryEvent.storeCategory({
-   int? id,
-  required String title,
-}) = StoreCategory;
-const factory CategoryEvent.getProducts({
-  int? categoryId,
-  bool? isRecommended,
-  bool? isSpecialOffer,
-  bool? isMostBooked,
-  bool? isAddon,
-  int? addonProductHeadId,
-}) = GetProducts;
+    int? id,
+    required String title,
+  }) = StoreCategory;
+  const factory CategoryEvent.getProducts({
+    int? categoryId,
+    bool? isRecommended,
+    bool? isSpecialOffer,
+    bool? isMostBooked,
+    bool? isAddon,
+    int? addonProductHeadId,
+  }) = GetProducts;
+  const factory CategoryEvent.markOutOfStockProduct({
+    required int productHeadId,
+  }) = MarkOutOfStockProduct;
+
+  const factory CategoryEvent.changeStatusProduct({
+    required int productHeadId,
+  }) = ChangeStatusProduct;
+  const factory CategoryEvent.getAProduct({
+  required int id,
+}) = GetAProduct;
 }

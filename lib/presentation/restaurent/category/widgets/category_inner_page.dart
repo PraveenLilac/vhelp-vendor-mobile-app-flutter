@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:carousel_slider/carousel_slider.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import 'package:shimmer/shimmer.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/application/bloc/category_bloc/category_bloc.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/application/core/route/app_route.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/application/core/utils/dimensions.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/application/core/utils/enums.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/sizedbox_util.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/styles.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/common/image_view/image_view.dart';
@@ -53,13 +56,33 @@ class _RestaurantDetailPageState extends State<RestaurantDetailPage> {
   ];
 
   @override
+  void initState() {
+    super.initState();
+    context.read<CategoryBloc>().add(
+          CategoryEvent.getAProduct(id: int.parse(widget.itemId!)),
+        );
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
+      extendBodyBehindAppBar: true,
       appBar: AppBar(
         surfaceTintColor: Colors.transparent,
-        title: Text('${widget.itemName}'),
         backgroundColor: Colors.transparent,
         elevation: 0,
+        title: BlocBuilder<CategoryBloc, CategoryState>(
+          builder: (context, state) {
+            final product = state.selectedProduct;
+            return Text(
+              product?.name ?? widget.itemName ?? '',
+              style: poppinsBold.copyWith(
+                fontSize: 22,
+                color: Theme.of(context).primaryColor,
+              ),
+            );
+          },
+        ),
         leading: GestureDetector(
           onTap: () => Navigator.of(context).pop(),
           child: Container(
@@ -68,175 +91,220 @@ class _RestaurantDetailPageState extends State<RestaurantDetailPage> {
             margin: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: Colors.white24,
+              color: Colors.white.withOpacity(0.7),
             ),
             child: Center(
-              child: Icon(Icons.arrow_back, color: Theme.of(context).cardColor),
+              child:
+                  Icon(Icons.arrow_back, color: Theme.of(context).primaryColor),
             ),
           ),
         ),
       ),
-      extendBodyBehindAppBar: true,
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            Stack(
-              clipBehavior: Clip.none,
+      body: BlocBuilder<CategoryBloc, CategoryState>(
+        builder: (context, state) {
+          final product = state.selectedProduct;
+          if (state.productDetailStatus == IsProductDetailStatus.loading) {
+            return const Center(child: CircularProgressIndicator());
+          }
+          if (product == null) {
+            return const Center(child: Text("No product found"));
+          }
+          return SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                CarouselSlider.builder(
-                  itemCount: images.length,
-                  options: CarouselOptions(
-                    height: 300.0,
-                    autoPlay: true,
-                    viewportFraction: 1.0,
-                    onPageChanged: (index, reason) {
-                      setState(() {
-                        currentIndex = index;
-                      });
-                    },
-                  ),
-                  itemBuilder: (context, index, realIndex) {
-                    return GestureDetector(
-                      onTap: () => CustomNavigator.navigate(
-                          FullScreenImagePage(singleImagePath: images[index])),
-                      child: Image.network(
-                        images[index],
-                        fit: BoxFit.cover,
-                        width: double.infinity,
-                        errorBuilder: (context, error, stackTrace) =>
-                            Icon(Icons.error),
+                // Product Image
+                if (product.imageUrl != null)
+                  ClipRRect(
+                    borderRadius: BorderRadius.only(
+                      bottomLeft: Radius.circular(32),
+                      bottomRight: Radius.circular(32),
+                    ),
+                    child: Image.network(
+                      product.imageUrl!,
+                      height: 260,
+                      width: double.infinity,
+                      fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) => Container(
+                        height: 260,
+                        color: Colors.grey.shade200,
+                        child: Icon(Icons.error, size: 48),
                       ),
-                    );
-                  },
-                ),
-                Positioned(
-                  bottom: 10,
-                  left: 0,
-                  right: 0,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: List.generate(images.length, (index) {
-                      return Container(
-                        width: 8.0,
-                        height: 8.0,
-                        margin: EdgeInsets.symmetric(horizontal: 4),
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: currentIndex == index
-                              ? Theme.of(context).primaryColor
-                              : Colors.grey,
+                    ),
+                  ),
+                Container(
+                  width: double.infinity,
+                  padding: EdgeInsets.symmetric(
+                    horizontal: Dimensions.PADDING_SIZE_DEFAULT,
+                    vertical: Dimensions.PADDING_SIZE_DEFAULT,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Product Name
+                      Text(
+                        product.name ?? "",
+                        style: poppinsBold.copyWith(
+                          fontSize: 26,
+                          color: Theme.of(context).primaryColor,
                         ),
-                      );
-                    }),
+                      ),
+                      SizedboxUtil.SizeH(Dimensions.SIZEDBOX_HEIGHT_SMALL),
+                      // Description
+                      if (product.description != null &&
+                          product.description!.isNotEmpty)
+                        Text(
+                          product.description!,
+                          style: poppinsRegular.copyWith(
+                            fontSize: Dimensions.fontSizeDefault,
+                            color: Theme.of(context).shadowColor,
+                          ),
+                        ),
+                      SizedboxUtil.SizeH(Dimensions.SIZEDBOX_HEIGHT_SMALL),
+                      // Price & Veg/Non-Veg
+                      Row(
+                        children: [
+                          Text(
+                            'Price: AED ${product.baseActualPrice ?? ""}',
+                            style: poppinsMedium.copyWith(
+                              fontSize: 18,
+                              color: Colors.black,
+                            ),
+                          ),
+                          SizedBox(width: 16),
+                          Container(
+                            padding: EdgeInsets.symmetric(
+                                horizontal: 12, vertical: 4),
+                            decoration: BoxDecoration(
+                              color: product.isVeg == 1
+                                  ? Colors.green.shade100
+                                  : Colors.red.shade100,
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: Text(
+                              product.isVeg == 1 ? "Veg" : "Non Veg",
+                              style: poppinsMedium600.copyWith(
+                                fontSize: 16,
+                                color: product.isVeg == 1
+                                    ? Colors.green
+                                    : Colors.red,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      // SizedboxUtil.SizeH(Dimensions.MESSAGE_INPUT_LENGTH),
+                      // Variants
+                      if (product.variants != null &&
+                          product.variants!.isNotEmpty)
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Variants',
+                              style: poppinsMedium600.copyWith(
+                                fontSize: 20,
+                                color: Theme.of(context).shadowColor,
+                              ),
+                            ),
+                            SizedBox(height: 8),
+                            ...product.variants!.map((variant) => Card(
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(16),
+                                  ),
+                                  elevation: 2,
+                                  margin: EdgeInsets.symmetric(vertical: 6),
+                                  child: ListTile(
+                                    leading: variant.imageUrl != null
+                                        ? ClipRRect(
+                                            borderRadius:
+                                                BorderRadius.circular(8),
+                                            child: Image.network(
+                                              variant.imageUrl!,
+                                              width: 48,
+                                              height: 48,
+                                              fit: BoxFit.cover,
+                                              errorBuilder: (context, error,
+                                                      stackTrace) =>
+                                                  Icon(Icons.broken_image),
+                                            ),
+                                          )
+                                        : Container(
+                                            width: 48,
+                                            height: 48,
+                                            decoration: BoxDecoration(
+                                              color: Colors.grey.shade300,
+                                              borderRadius:
+                                                  BorderRadius.circular(8),
+                                            ),
+                                            child: Icon(Icons.fastfood),
+                                          ),
+                                    title: Text(variant.name ?? ""),
+                                    subtitle: Text(
+                                        'AED ${variant.actualPrice ?? ""}'),
+                                  ),
+                                )),
+                          ],
+                        ),
+                      // Addons
+                      if (product.addons != null && product.addons!.isNotEmpty)
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            SizedBox(height: 18),
+                            Text(
+                              'Addons',
+                              style: poppinsMedium600.copyWith(
+                                fontSize: 20,
+                                color: Theme.of(context).shadowColor,
+                              ),
+                            ),
+                            SizedBox(height: 8),
+                            ...product.addons!.map((addon) => Card(
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(16),
+                                  ),
+                                  elevation: 2,
+                                  margin: EdgeInsets.symmetric(vertical: 6),
+                                  child: ListTile(
+                                    leading: addon.imageUrl != null
+                                        ? ClipRRect(
+                                            borderRadius:
+                                                BorderRadius.circular(8),
+                                            child: Image.network(
+                                              addon.imageUrl!,
+                                              width: 48,
+                                              height: 48,
+                                              fit: BoxFit.cover,
+                                              errorBuilder: (context, error,
+                                                      stackTrace) =>
+                                                  Icon(Icons.broken_image),
+                                            ),
+                                          )
+                                        : Container(
+                                            width: 48,
+                                            height: 48,
+                                            decoration: BoxDecoration(
+                                              color: Colors.grey.shade300,
+                                              borderRadius:
+                                                  BorderRadius.circular(8),
+                                            ),
+                                            child: Icon(Icons.fastfood),
+                                          ),
+                                    title: Text(addon.name ?? ""),
+                                    subtitle: Text(
+                                        'AED ${addon.baseActualPrice ?? ""}'),
+                                  ),
+                                )),
+                          ],
+                        ),
+                    ],
                   ),
                 ),
               ],
             ),
-            Container(
-              padding: EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    restaurantName,
-                    style: poppinsBold.copyWith(
-                      fontSize: 24,
-                      color: Theme.of(context).shadowColor,
-                    ),
-                  ),
-                  SizedboxUtil.SizeH(Dimensions.SIZEDBOX_HEIGHT_SMALL),
-                  Text(
-                    restaurantDescription,
-                    style: poppinsRegular.copyWith(
-                      fontSize: Dimensions.fontSizeDefault,
-                      color: Theme.of(context).shadowColor,
-                    ),
-                  ),
-                  SizedboxUtil.SizeH(Dimensions.SIZEDBOX_HEIGHT_SMALL),
-                  Text(
-                    'Ratings: $restaurantRating / 5.0',
-                    style: poppinsMedium.copyWith(
-                      fontSize: Dimensions.fontSizeLarge,
-                      color: Theme.of(context).primaryColor,
-                    ),
-                  ),
-                  SizedboxUtil.SizeH(Dimensions.SIZEDBOX_HEIGHT_SMALL),
-                  Text(
-                    'Offers',
-                    style: poppinsMedium600.copyWith(
-                      fontSize: Dimensions.fontSizeLarge,
-                      color: Theme.of(context).shadowColor,
-                    ),
-                  ),
-                  ...offers.map((offer) {
-                    return ListTile(
-                      leading: Icon(Icons.local_offer,
-                          color: Theme.of(context).primaryColor),
-                      title: Text(offer['title']!),
-                      subtitle: Text(offer['description']!),
-                    );
-                  }).toList(),
-                  SizedboxUtil.SizeH(Dimensions.SIZEDBOX_HEIGHT_SMALL),
-                  Text(
-                    'Menu',
-                    style: poppinsMedium600.copyWith(
-                      fontSize: Dimensions.fontSizeLarge,
-                      color: Theme.of(context).shadowColor,
-                    ),
-                  ),
-                  SizedboxUtil.SizeH(Dimensions.SIZEDBOX_HEIGHT_SMALL),
-                  GridView.builder(
-                    padding: EdgeInsets.zero,
-                    shrinkWrap: true,
-                    physics: NeverScrollableScrollPhysics(),
-                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 2,
-                      childAspectRatio: 3,
-                      mainAxisSpacing: Dimensions.PADDING_SIZE_SMALL,
-                      crossAxisSpacing: Dimensions.PADDING_SIZE_SMALL,
-                    ),
-                    itemCount: menuItems.length,
-                    itemBuilder: (context, index) {
-                      final menuItem = menuItems[index];
-                      return Container(
-                        decoration: BoxDecoration(
-                          color: Theme.of(context).scaffoldBackgroundColor,
-                          borderRadius: BorderRadius.circular(
-                              Dimensions.RADIUS_EXTRA_LARGE),
-                        ),
-                        padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            Text(
-                              menuItem['name'].toString(),
-                              style: poppinsMedium.copyWith(
-                                fontSize: Dimensions.fontSizeSmall,
-                                color: Theme.of(context).shadowColor,
-                              ),
-                            ),
-                            SizedboxUtil.SizeH(
-                                Dimensions.PADDING_SIZE_EXTRA_SMALL),
-                            Text(
-                              'AED ${menuItem['price']!}',
-                              style: poppinsRegular.copyWith(
-                                fontSize: Dimensions.fontSizeExtraSmall,
-                                color: Theme.of(context).primaryColor,
-                              ),
-                            ),
-                            SizedboxUtil.SizeH(
-                                Dimensions.PADDING_SIZE_EXTRA_SMALL),
-                          ],
-                        ),
-                      );
-                    },
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
+          );
+        },
       ),
     );
   }

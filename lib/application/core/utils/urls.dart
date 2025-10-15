@@ -34,4 +34,7 @@ class Urls {
   static const getCategoriesByVendor = 'get-categories-by-vendor';
     static const storeCategory = 'store-category';
      static const getProducts = 'get-products';
+   static const markOutOfStockProduct = 'mark-out-of-stock-product';
+   static const changeStatusProduct = 'change-product-status';
+   static const getAProduct = 'get-a-product';
 }

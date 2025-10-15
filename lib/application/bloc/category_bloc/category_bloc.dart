@@ -1,12 +1,14 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:injectable/injectable.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/application/core/serveice/location_serveice/location_model.dart';
 
 import 'package:vhelp_vendor_mobile_app_flutter/application/core/utils/enums.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/application/core/utils/logger.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/category/models/category_inner_model.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/category/models/category_model.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/facade/i_category_facade.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/domain/home/models/product_detail_model.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/snackbar/custom_snackbar.dart';
 
 part 'category_event.dart';
@@ -22,7 +24,107 @@ class CategoryBloc extends Bloc<CategoryEvent, CategoryState> {
     on<ClearCategories>(_onClearCategories);
     on<StoreCategory>(_onStoreCategory);
     on<GetProducts>(_onGetProducts);
+    on<MarkOutOfStockProduct>(_onMarkOutOfStockProduct);
+    on<ChangeStatusProduct>(_onChangeStatusProduct);
+    on<GetAProduct>(_onGetAProduct);
+
   }
+  Future<void> _onGetAProduct(
+  GetAProduct event,
+  Emitter<CategoryState> emit,
+) async {
+  emit(state.copyWith(
+    productDetailStatus: IsProductDetailStatus.loading,
+    errorMessage: null,
+  ));
+
+  final result = await _categoryFacade.getAProduct(id: event.id);
+
+  result.fold(
+    (failure) {
+      emit(state.copyWith(
+        productDetailStatus: IsProductDetailStatus.error,
+        errorMessage: failure.errorMsg,
+      ));
+      showCustomSnackBar(text: failure.errorMsg, isError: true);
+    },
+    (product) {
+      emit(state.copyWith(
+        selectedProduct: product,
+        productDetailStatus: IsProductDetailStatus.success,
+      ));
+    },
+  );
+}
+  Future<void> _onChangeStatusProduct(
+    ChangeStatusProduct event,
+    Emitter<CategoryState> emit,
+  ) async {
+    emit(state.copyWith(
+        isChangeStatusProduct: IsChangeStatusProduct.loading,
+        errorMessage: null));
+
+    final failure = await _categoryFacade.changeStatusProduct(
+      productHeadId: event.productHeadId,
+    );
+
+    failure.fold(
+      (failure) {
+        Logger.logError(
+            'CategoryBloc: Failed to change product status - ${failure?.errorMsg}');
+        showCustomSnackBar(
+            text: failure?.errorMsg ?? "Something went wrong", isError: true);
+        emit(state.copyWith(
+          isChangeStatusProduct: IsChangeStatusProduct.error,
+          errorMessage: failure?.errorMsg ?? "Something went wrong",
+        ));
+      },
+      (message) {
+        Logger.logInfo(
+            'CategoryBloc: Product status changed successfully: $message');
+        showCustomSnackBar(text: message);
+        emit(state.copyWith(
+          isChangeStatusProduct: IsChangeStatusProduct.success,
+          errorMessage: null,
+        ));
+      },
+    );
+  }
+
+  Future<void> _onMarkOutOfStockProduct(
+    MarkOutOfStockProduct event,
+    Emitter<CategoryState> emit,
+  ) async {
+    emit(state.copyWith(
+        isMarkingOutOfStock: IsMarkingOutOfStock.loading, errorMessage: null));
+
+    final failure = await _categoryFacade.markOutOfStockProduct(
+      productHeadId: event.productHeadId,
+    );
+
+    failure.fold(
+      (failure) {
+        Logger.logError(
+            'CategoryBloc: Failed to mark product as out of stock - ${failure?.errorMsg}');
+        showCustomSnackBar(
+            text: failure?.errorMsg ?? "Something went wrong", isError: true);
+        emit(state.copyWith(
+          isMarkingOutOfStock: IsMarkingOutOfStock.error,
+          errorMessage: failure?.errorMsg ?? "Something went wrong",
+        ));
+      },
+      (message) {
+        Logger.logInfo(
+            'CategoryBloc: Product marked as out of stock successfully: $message');
+        showCustomSnackBar(text: message);
+        emit(state.copyWith(
+          isMarkingOutOfStock: IsMarkingOutOfStock.success,
+          errorMessage: null,
+        ));
+      },
+    );
+  }
+
   Future<void> _onGetProducts(
     GetProducts event,
     Emitter<CategoryState> emit,

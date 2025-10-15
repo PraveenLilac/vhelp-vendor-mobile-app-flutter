@@ -204,7 +204,7 @@ class _RestCategoryScreenState extends State<RestCategoryScreen> {
                       color: Colors.red.withOpacity(0.1),
                       borderRadius: BorderRadius.circular(12),
                     ),
-                    child: Text(
+                    child: const Text(
                       'Inactive',
                       style: TextStyle(
                         color: Colors.red,
@@ -267,15 +267,33 @@ class _RestCategoryScreenState extends State<RestCategoryScreen> {
                       children: [
                         FilterCard(
                           title: "Recommended",
-                          onTap: () {},
+                          onTap: () {
+                            CustomNavigator.navigate(
+                                const RestaurantItemListScreen(
+                              isRecommended: true,
+                              catName: "Recommended",
+                            ));
+                          },
                         ),
                         FilterCard(
                           title: "Special Offer",
-                          onTap: () {},
+                          onTap: () {
+                            CustomNavigator.navigate(
+                                const RestaurantItemListScreen(
+                              isSpecialOffer: true,
+                              catName: "Special Offer",
+                            ));
+                          },
                         ),
                         FilterCard(
                           title: "Most Booked",
-                          onTap: () {},
+                          onTap: () {
+                            CustomNavigator.navigate(
+                                const RestaurantItemListScreen(
+                              isMostBooked: true,
+                              catName: "Most Booked",
+                            ));
+                          },
                         ),
                       ],
                     ),
@@ -319,14 +337,14 @@ class _RestCategoryScreenState extends State<RestCategoryScreen> {
                         .map((category) => _buildCategoryItem(category)),
                   ],
 
-                  // Show all categories if no parent/child distinction
+          
                   if (state.activeParentCategories.isEmpty &&
                       state.activeChildCategories.isEmpty) ...[
                     ...state.activeCategories
                         .map((category) => _buildCategoryItem(category)),
                   ],
 
-                  // Add some bottom padding
+        
                   const SizedBox(height: 100),
                 ],
               ),

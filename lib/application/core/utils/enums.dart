@@ -34,6 +34,9 @@ enum FinishOrderStatus { initial, loading, success, error }
 
 enum CategoryStatus { initial, loading, success, error }
 enum CategoryStatusInner { initial, loading, success, error }
+enum IsMarkingOutOfStock { initial, loading, success, error }
+enum IsProductDetailStatus { initial, loading, success, error }
+enum IsChangeStatusProduct { initial, loading, success, error }
 enum UserType {
   guestUser,
   guestInfluencer,
