@@ -9,6 +9,8 @@ class CategoryState with _$CategoryState {
     required List<CategoryModel> parentCategories,
     required List<CategoryModel> childCategories,
     required List<ProductResponseModel> products,
+    required List<ProductResponseModel> addons,
+    required List<int> selectedAddonIds,
     required IsMarkingOutOfStock isMarkingOutOfStock,
     required IsChangeStatusProduct isChangeStatusProduct,
     String? errorMessage,
@@ -18,15 +20,18 @@ class CategoryState with _$CategoryState {
   }) = _CategoryState;
 
   factory CategoryState.initial() => const CategoryState(
-      isChangeStatusProduct: IsChangeStatusProduct.initial,
-      categoryStatus: CategoryStatus.initial,
-      isMarkingOutOfStock: IsMarkingOutOfStock.initial,
-      errorMessage: null,
-      currentServiceCode: null,
-      categories: [],
-      categoryStatusInner: CategoryStatusInner.initial,
-      products: [],
-      parentCategories: [],
-      childCategories: [],
-      productDetailStatus: IsProductDetailStatus.initial);
+        isChangeStatusProduct: IsChangeStatusProduct.initial,
+        categoryStatus: CategoryStatus.initial,
+        isMarkingOutOfStock: IsMarkingOutOfStock.initial,
+        errorMessage: null,
+        currentServiceCode: null,
+        categories: [],
+        categoryStatusInner: CategoryStatusInner.initial,
+        products: [],
+        parentCategories: [],
+        childCategories: [],
+        productDetailStatus: IsProductDetailStatus.initial,
+        addons: [],
+        selectedAddonIds: [],
+      );
 }

@@ -30,6 +30,15 @@ mixin _$CategoryEvent {
             bool? isAddon,
             int? addonProductHeadId)
         getProducts,
+    required TResult Function(
+            int? categoryId,
+            bool? isRecommended,
+            bool? isSpecialOffer,
+            bool? isMostBooked,
+            bool? isAddon,
+            int? addonProductHeadId)
+        getAddons,
+    required TResult Function(List<int> ids) setSelectedAddonIds,
     required TResult Function(int productHeadId) markOutOfStockProduct,
     required TResult Function(int productHeadId) changeStatusProduct,
     required TResult Function(int id) getAProduct,
@@ -49,6 +58,15 @@ mixin _$CategoryEvent {
             bool? isAddon,
             int? addonProductHeadId)?
         getProducts,
+    TResult? Function(
+            int? categoryId,
+            bool? isRecommended,
+            bool? isSpecialOffer,
+            bool? isMostBooked,
+            bool? isAddon,
+            int? addonProductHeadId)?
+        getAddons,
+    TResult? Function(List<int> ids)? setSelectedAddonIds,
     TResult? Function(int productHeadId)? markOutOfStockProduct,
     TResult? Function(int productHeadId)? changeStatusProduct,
     TResult? Function(int id)? getAProduct,
@@ -63,6 +81,10 @@ mixin _$CategoryEvent {
     TResult Function(int? categoryId, bool? isRecommended, bool? isSpecialOffer,
             bool? isMostBooked, bool? isAddon, int? addonProductHeadId)?
         getProducts,
+    TResult Function(int? categoryId, bool? isRecommended, bool? isSpecialOffer,
+            bool? isMostBooked, bool? isAddon, int? addonProductHeadId)?
+        getAddons,
+    TResult Function(List<int> ids)? setSelectedAddonIds,
     TResult Function(int productHeadId)? markOutOfStockProduct,
     TResult Function(int productHeadId)? changeStatusProduct,
     TResult Function(int id)? getAProduct,
@@ -77,6 +99,8 @@ mixin _$CategoryEvent {
     required TResult Function(ClearCategories value) clearCategories,
     required TResult Function(StoreCategory value) storeCategory,
     required TResult Function(GetProducts value) getProducts,
+    required TResult Function(GetAddons value) getAddons,
+    required TResult Function(SetSelectedAddonIds value) setSelectedAddonIds,
     required TResult Function(MarkOutOfStockProduct value)
         markOutOfStockProduct,
     required TResult Function(ChangeStatusProduct value) changeStatusProduct,
@@ -90,6 +114,8 @@ mixin _$CategoryEvent {
     TResult? Function(ClearCategories value)? clearCategories,
     TResult? Function(StoreCategory value)? storeCategory,
     TResult? Function(GetProducts value)? getProducts,
+    TResult? Function(GetAddons value)? getAddons,
+    TResult? Function(SetSelectedAddonIds value)? setSelectedAddonIds,
     TResult? Function(MarkOutOfStockProduct value)? markOutOfStockProduct,
     TResult? Function(ChangeStatusProduct value)? changeStatusProduct,
     TResult? Function(GetAProduct value)? getAProduct,
@@ -102,6 +128,8 @@ mixin _$CategoryEvent {
     TResult Function(ClearCategories value)? clearCategories,
     TResult Function(StoreCategory value)? storeCategory,
     TResult Function(GetProducts value)? getProducts,
+    TResult Function(GetAddons value)? getAddons,
+    TResult Function(SetSelectedAddonIds value)? setSelectedAddonIds,
     TResult Function(MarkOutOfStockProduct value)? markOutOfStockProduct,
     TResult Function(ChangeStatusProduct value)? changeStatusProduct,
     TResult Function(GetAProduct value)? getAProduct,
@@ -184,6 +212,15 @@ class _$StartedImpl implements _Started {
             bool? isAddon,
             int? addonProductHeadId)
         getProducts,
+    required TResult Function(
+            int? categoryId,
+            bool? isRecommended,
+            bool? isSpecialOffer,
+            bool? isMostBooked,
+            bool? isAddon,
+            int? addonProductHeadId)
+        getAddons,
+    required TResult Function(List<int> ids) setSelectedAddonIds,
     required TResult Function(int productHeadId) markOutOfStockProduct,
     required TResult Function(int productHeadId) changeStatusProduct,
     required TResult Function(int id) getAProduct,
@@ -206,6 +243,15 @@ class _$StartedImpl implements _Started {
             bool? isAddon,
             int? addonProductHeadId)?
         getProducts,
+    TResult? Function(
+            int? categoryId,
+            bool? isRecommended,
+            bool? isSpecialOffer,
+            bool? isMostBooked,
+            bool? isAddon,
+            int? addonProductHeadId)?
+        getAddons,
+    TResult? Function(List<int> ids)? setSelectedAddonIds,
     TResult? Function(int productHeadId)? markOutOfStockProduct,
     TResult? Function(int productHeadId)? changeStatusProduct,
     TResult? Function(int id)? getAProduct,
@@ -223,6 +269,10 @@ class _$StartedImpl implements _Started {
     TResult Function(int? categoryId, bool? isRecommended, bool? isSpecialOffer,
             bool? isMostBooked, bool? isAddon, int? addonProductHeadId)?
         getProducts,
+    TResult Function(int? categoryId, bool? isRecommended, bool? isSpecialOffer,
+            bool? isMostBooked, bool? isAddon, int? addonProductHeadId)?
+        getAddons,
+    TResult Function(List<int> ids)? setSelectedAddonIds,
     TResult Function(int productHeadId)? markOutOfStockProduct,
     TResult Function(int productHeadId)? changeStatusProduct,
     TResult Function(int id)? getAProduct,
@@ -243,6 +293,8 @@ class _$StartedImpl implements _Started {
     required TResult Function(ClearCategories value) clearCategories,
     required TResult Function(StoreCategory value) storeCategory,
     required TResult Function(GetProducts value) getProducts,
+    required TResult Function(GetAddons value) getAddons,
+    required TResult Function(SetSelectedAddonIds value) setSelectedAddonIds,
     required TResult Function(MarkOutOfStockProduct value)
         markOutOfStockProduct,
     required TResult Function(ChangeStatusProduct value) changeStatusProduct,
@@ -259,6 +311,8 @@ class _$StartedImpl implements _Started {
     TResult? Function(ClearCategories value)? clearCategories,
     TResult? Function(StoreCategory value)? storeCategory,
     TResult? Function(GetProducts value)? getProducts,
+    TResult? Function(GetAddons value)? getAddons,
+    TResult? Function(SetSelectedAddonIds value)? setSelectedAddonIds,
     TResult? Function(MarkOutOfStockProduct value)? markOutOfStockProduct,
     TResult? Function(ChangeStatusProduct value)? changeStatusProduct,
     TResult? Function(GetAProduct value)? getAProduct,
@@ -274,6 +328,8 @@ class _$StartedImpl implements _Started {
     TResult Function(ClearCategories value)? clearCategories,
     TResult Function(StoreCategory value)? storeCategory,
     TResult Function(GetProducts value)? getProducts,
+    TResult Function(GetAddons value)? getAddons,
+    TResult Function(SetSelectedAddonIds value)? setSelectedAddonIds,
     TResult Function(MarkOutOfStockProduct value)? markOutOfStockProduct,
     TResult Function(ChangeStatusProduct value)? changeStatusProduct,
     TResult Function(GetAProduct value)? getAProduct,
@@ -345,6 +401,15 @@ class _$GetCategoriesByVendorImpl implements GetCategoriesByVendor {
             bool? isAddon,
             int? addonProductHeadId)
         getProducts,
+    required TResult Function(
+            int? categoryId,
+            bool? isRecommended,
+            bool? isSpecialOffer,
+            bool? isMostBooked,
+            bool? isAddon,
+            int? addonProductHeadId)
+        getAddons,
+    required TResult Function(List<int> ids) setSelectedAddonIds,
     required TResult Function(int productHeadId) markOutOfStockProduct,
     required TResult Function(int productHeadId) changeStatusProduct,
     required TResult Function(int id) getAProduct,
@@ -367,6 +432,15 @@ class _$GetCategoriesByVendorImpl implements GetCategoriesByVendor {
             bool? isAddon,
             int? addonProductHeadId)?
         getProducts,
+    TResult? Function(
+            int? categoryId,
+            bool? isRecommended,
+            bool? isSpecialOffer,
+            bool? isMostBooked,
+            bool? isAddon,
+            int? addonProductHeadId)?
+        getAddons,
+    TResult? Function(List<int> ids)? setSelectedAddonIds,
     TResult? Function(int productHeadId)? markOutOfStockProduct,
     TResult? Function(int productHeadId)? changeStatusProduct,
     TResult? Function(int id)? getAProduct,
@@ -384,6 +458,10 @@ class _$GetCategoriesByVendorImpl implements GetCategoriesByVendor {
     TResult Function(int? categoryId, bool? isRecommended, bool? isSpecialOffer,
             bool? isMostBooked, bool? isAddon, int? addonProductHeadId)?
         getProducts,
+    TResult Function(int? categoryId, bool? isRecommended, bool? isSpecialOffer,
+            bool? isMostBooked, bool? isAddon, int? addonProductHeadId)?
+        getAddons,
+    TResult Function(List<int> ids)? setSelectedAddonIds,
     TResult Function(int productHeadId)? markOutOfStockProduct,
     TResult Function(int productHeadId)? changeStatusProduct,
     TResult Function(int id)? getAProduct,
@@ -404,6 +482,8 @@ class _$GetCategoriesByVendorImpl implements GetCategoriesByVendor {
     required TResult Function(ClearCategories value) clearCategories,
     required TResult Function(StoreCategory value) storeCategory,
     required TResult Function(GetProducts value) getProducts,
+    required TResult Function(GetAddons value) getAddons,
+    required TResult Function(SetSelectedAddonIds value) setSelectedAddonIds,
     required TResult Function(MarkOutOfStockProduct value)
         markOutOfStockProduct,
     required TResult Function(ChangeStatusProduct value) changeStatusProduct,
@@ -420,6 +500,8 @@ class _$GetCategoriesByVendorImpl implements GetCategoriesByVendor {
     TResult? Function(ClearCategories value)? clearCategories,
     TResult? Function(StoreCategory value)? storeCategory,
     TResult? Function(GetProducts value)? getProducts,
+    TResult? Function(GetAddons value)? getAddons,
+    TResult? Function(SetSelectedAddonIds value)? setSelectedAddonIds,
     TResult? Function(MarkOutOfStockProduct value)? markOutOfStockProduct,
     TResult? Function(ChangeStatusProduct value)? changeStatusProduct,
     TResult? Function(GetAProduct value)? getAProduct,
@@ -435,6 +517,8 @@ class _$GetCategoriesByVendorImpl implements GetCategoriesByVendor {
     TResult Function(ClearCategories value)? clearCategories,
     TResult Function(StoreCategory value)? storeCategory,
     TResult Function(GetProducts value)? getProducts,
+    TResult Function(GetAddons value)? getAddons,
+    TResult Function(SetSelectedAddonIds value)? setSelectedAddonIds,
     TResult Function(MarkOutOfStockProduct value)? markOutOfStockProduct,
     TResult Function(ChangeStatusProduct value)? changeStatusProduct,
     TResult Function(GetAProduct value)? getAProduct,
@@ -504,6 +588,15 @@ class _$ClearCategoriesImpl implements ClearCategories {
             bool? isAddon,
             int? addonProductHeadId)
         getProducts,
+    required TResult Function(
+            int? categoryId,
+            bool? isRecommended,
+            bool? isSpecialOffer,
+            bool? isMostBooked,
+            bool? isAddon,
+            int? addonProductHeadId)
+        getAddons,
+    required TResult Function(List<int> ids) setSelectedAddonIds,
     required TResult Function(int productHeadId) markOutOfStockProduct,
     required TResult Function(int productHeadId) changeStatusProduct,
     required TResult Function(int id) getAProduct,
@@ -526,6 +619,15 @@ class _$ClearCategoriesImpl implements ClearCategories {
             bool? isAddon,
             int? addonProductHeadId)?
         getProducts,
+    TResult? Function(
+            int? categoryId,
+            bool? isRecommended,
+            bool? isSpecialOffer,
+            bool? isMostBooked,
+            bool? isAddon,
+            int? addonProductHeadId)?
+        getAddons,
+    TResult? Function(List<int> ids)? setSelectedAddonIds,
     TResult? Function(int productHeadId)? markOutOfStockProduct,
     TResult? Function(int productHeadId)? changeStatusProduct,
     TResult? Function(int id)? getAProduct,
@@ -543,6 +645,10 @@ class _$ClearCategoriesImpl implements ClearCategories {
     TResult Function(int? categoryId, bool? isRecommended, bool? isSpecialOffer,
             bool? isMostBooked, bool? isAddon, int? addonProductHeadId)?
         getProducts,
+    TResult Function(int? categoryId, bool? isRecommended, bool? isSpecialOffer,
+            bool? isMostBooked, bool? isAddon, int? addonProductHeadId)?
+        getAddons,
+    TResult Function(List<int> ids)? setSelectedAddonIds,
     TResult Function(int productHeadId)? markOutOfStockProduct,
     TResult Function(int productHeadId)? changeStatusProduct,
     TResult Function(int id)? getAProduct,
@@ -563,6 +669,8 @@ class _$ClearCategoriesImpl implements ClearCategories {
     required TResult Function(ClearCategories value) clearCategories,
     required TResult Function(StoreCategory value) storeCategory,
     required TResult Function(GetProducts value) getProducts,
+    required TResult Function(GetAddons value) getAddons,
+    required TResult Function(SetSelectedAddonIds value) setSelectedAddonIds,
     required TResult Function(MarkOutOfStockProduct value)
         markOutOfStockProduct,
     required TResult Function(ChangeStatusProduct value) changeStatusProduct,
@@ -579,6 +687,8 @@ class _$ClearCategoriesImpl implements ClearCategories {
     TResult? Function(ClearCategories value)? clearCategories,
     TResult? Function(StoreCategory value)? storeCategory,
     TResult? Function(GetProducts value)? getProducts,
+    TResult? Function(GetAddons value)? getAddons,
+    TResult? Function(SetSelectedAddonIds value)? setSelectedAddonIds,
     TResult? Function(MarkOutOfStockProduct value)? markOutOfStockProduct,
     TResult? Function(ChangeStatusProduct value)? changeStatusProduct,
     TResult? Function(GetAProduct value)? getAProduct,
@@ -594,6 +704,8 @@ class _$ClearCategoriesImpl implements ClearCategories {
     TResult Function(ClearCategories value)? clearCategories,
     TResult Function(StoreCategory value)? storeCategory,
     TResult Function(GetProducts value)? getProducts,
+    TResult Function(GetAddons value)? getAddons,
+    TResult Function(SetSelectedAddonIds value)? setSelectedAddonIds,
     TResult Function(MarkOutOfStockProduct value)? markOutOfStockProduct,
     TResult Function(ChangeStatusProduct value)? changeStatusProduct,
     TResult Function(GetAProduct value)? getAProduct,
@@ -698,6 +810,15 @@ class _$StoreCategoryImpl implements StoreCategory {
             bool? isAddon,
             int? addonProductHeadId)
         getProducts,
+    required TResult Function(
+            int? categoryId,
+            bool? isRecommended,
+            bool? isSpecialOffer,
+            bool? isMostBooked,
+            bool? isAddon,
+            int? addonProductHeadId)
+        getAddons,
+    required TResult Function(List<int> ids) setSelectedAddonIds,
     required TResult Function(int productHeadId) markOutOfStockProduct,
     required TResult Function(int productHeadId) changeStatusProduct,
     required TResult Function(int id) getAProduct,
@@ -720,6 +841,15 @@ class _$StoreCategoryImpl implements StoreCategory {
             bool? isAddon,
             int? addonProductHeadId)?
         getProducts,
+    TResult? Function(
+            int? categoryId,
+            bool? isRecommended,
+            bool? isSpecialOffer,
+            bool? isMostBooked,
+            bool? isAddon,
+            int? addonProductHeadId)?
+        getAddons,
+    TResult? Function(List<int> ids)? setSelectedAddonIds,
     TResult? Function(int productHeadId)? markOutOfStockProduct,
     TResult? Function(int productHeadId)? changeStatusProduct,
     TResult? Function(int id)? getAProduct,
@@ -737,6 +867,10 @@ class _$StoreCategoryImpl implements StoreCategory {
     TResult Function(int? categoryId, bool? isRecommended, bool? isSpecialOffer,
             bool? isMostBooked, bool? isAddon, int? addonProductHeadId)?
         getProducts,
+    TResult Function(int? categoryId, bool? isRecommended, bool? isSpecialOffer,
+            bool? isMostBooked, bool? isAddon, int? addonProductHeadId)?
+        getAddons,
+    TResult Function(List<int> ids)? setSelectedAddonIds,
     TResult Function(int productHeadId)? markOutOfStockProduct,
     TResult Function(int productHeadId)? changeStatusProduct,
     TResult Function(int id)? getAProduct,
@@ -757,6 +891,8 @@ class _$StoreCategoryImpl implements StoreCategory {
     required TResult Function(ClearCategories value) clearCategories,
     required TResult Function(StoreCategory value) storeCategory,
     required TResult Function(GetProducts value) getProducts,
+    required TResult Function(GetAddons value) getAddons,
+    required TResult Function(SetSelectedAddonIds value) setSelectedAddonIds,
     required TResult Function(MarkOutOfStockProduct value)
         markOutOfStockProduct,
     required TResult Function(ChangeStatusProduct value) changeStatusProduct,
@@ -773,6 +909,8 @@ class _$StoreCategoryImpl implements StoreCategory {
     TResult? Function(ClearCategories value)? clearCategories,
     TResult? Function(StoreCategory value)? storeCategory,
     TResult? Function(GetProducts value)? getProducts,
+    TResult? Function(GetAddons value)? getAddons,
+    TResult? Function(SetSelectedAddonIds value)? setSelectedAddonIds,
     TResult? Function(MarkOutOfStockProduct value)? markOutOfStockProduct,
     TResult? Function(ChangeStatusProduct value)? changeStatusProduct,
     TResult? Function(GetAProduct value)? getAProduct,
@@ -788,6 +926,8 @@ class _$StoreCategoryImpl implements StoreCategory {
     TResult Function(ClearCategories value)? clearCategories,
     TResult Function(StoreCategory value)? storeCategory,
     TResult Function(GetProducts value)? getProducts,
+    TResult Function(GetAddons value)? getAddons,
+    TResult Function(SetSelectedAddonIds value)? setSelectedAddonIds,
     TResult Function(MarkOutOfStockProduct value)? markOutOfStockProduct,
     TResult Function(ChangeStatusProduct value)? changeStatusProduct,
     TResult Function(GetAProduct value)? getAProduct,
@@ -952,6 +1092,15 @@ class _$GetProductsImpl implements GetProducts {
             bool? isAddon,
             int? addonProductHeadId)
         getProducts,
+    required TResult Function(
+            int? categoryId,
+            bool? isRecommended,
+            bool? isSpecialOffer,
+            bool? isMostBooked,
+            bool? isAddon,
+            int? addonProductHeadId)
+        getAddons,
+    required TResult Function(List<int> ids) setSelectedAddonIds,
     required TResult Function(int productHeadId) markOutOfStockProduct,
     required TResult Function(int productHeadId) changeStatusProduct,
     required TResult Function(int id) getAProduct,
@@ -975,6 +1124,15 @@ class _$GetProductsImpl implements GetProducts {
             bool? isAddon,
             int? addonProductHeadId)?
         getProducts,
+    TResult? Function(
+            int? categoryId,
+            bool? isRecommended,
+            bool? isSpecialOffer,
+            bool? isMostBooked,
+            bool? isAddon,
+            int? addonProductHeadId)?
+        getAddons,
+    TResult? Function(List<int> ids)? setSelectedAddonIds,
     TResult? Function(int productHeadId)? markOutOfStockProduct,
     TResult? Function(int productHeadId)? changeStatusProduct,
     TResult? Function(int id)? getAProduct,
@@ -993,6 +1151,10 @@ class _$GetProductsImpl implements GetProducts {
     TResult Function(int? categoryId, bool? isRecommended, bool? isSpecialOffer,
             bool? isMostBooked, bool? isAddon, int? addonProductHeadId)?
         getProducts,
+    TResult Function(int? categoryId, bool? isRecommended, bool? isSpecialOffer,
+            bool? isMostBooked, bool? isAddon, int? addonProductHeadId)?
+        getAddons,
+    TResult Function(List<int> ids)? setSelectedAddonIds,
     TResult Function(int productHeadId)? markOutOfStockProduct,
     TResult Function(int productHeadId)? changeStatusProduct,
     TResult Function(int id)? getAProduct,
@@ -1014,6 +1176,8 @@ class _$GetProductsImpl implements GetProducts {
     required TResult Function(ClearCategories value) clearCategories,
     required TResult Function(StoreCategory value) storeCategory,
     required TResult Function(GetProducts value) getProducts,
+    required TResult Function(GetAddons value) getAddons,
+    required TResult Function(SetSelectedAddonIds value) setSelectedAddonIds,
     required TResult Function(MarkOutOfStockProduct value)
         markOutOfStockProduct,
     required TResult Function(ChangeStatusProduct value) changeStatusProduct,
@@ -1030,6 +1194,8 @@ class _$GetProductsImpl implements GetProducts {
     TResult? Function(ClearCategories value)? clearCategories,
     TResult? Function(StoreCategory value)? storeCategory,
     TResult? Function(GetProducts value)? getProducts,
+    TResult? Function(GetAddons value)? getAddons,
+    TResult? Function(SetSelectedAddonIds value)? setSelectedAddonIds,
     TResult? Function(MarkOutOfStockProduct value)? markOutOfStockProduct,
     TResult? Function(ChangeStatusProduct value)? changeStatusProduct,
     TResult? Function(GetAProduct value)? getAProduct,
@@ -1045,6 +1211,8 @@ class _$GetProductsImpl implements GetProducts {
     TResult Function(ClearCategories value)? clearCategories,
     TResult Function(StoreCategory value)? storeCategory,
     TResult Function(GetProducts value)? getProducts,
+    TResult Function(GetAddons value)? getAddons,
+    TResult Function(SetSelectedAddonIds value)? setSelectedAddonIds,
     TResult Function(MarkOutOfStockProduct value)? markOutOfStockProduct,
     TResult Function(ChangeStatusProduct value)? changeStatusProduct,
     TResult Function(GetAProduct value)? getAProduct,
@@ -1077,6 +1245,530 @@ abstract class GetProducts implements CategoryEvent {
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$GetProductsImplCopyWith<_$GetProductsImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$GetAddonsImplCopyWith<$Res> {
+  factory _$$GetAddonsImplCopyWith(
+          _$GetAddonsImpl value, $Res Function(_$GetAddonsImpl) then) =
+      __$$GetAddonsImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call(
+      {int? categoryId,
+      bool? isRecommended,
+      bool? isSpecialOffer,
+      bool? isMostBooked,
+      bool? isAddon,
+      int? addonProductHeadId});
+}
+
+/// @nodoc
+class __$$GetAddonsImplCopyWithImpl<$Res>
+    extends _$CategoryEventCopyWithImpl<$Res, _$GetAddonsImpl>
+    implements _$$GetAddonsImplCopyWith<$Res> {
+  __$$GetAddonsImplCopyWithImpl(
+      _$GetAddonsImpl _value, $Res Function(_$GetAddonsImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of CategoryEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? categoryId = freezed,
+    Object? isRecommended = freezed,
+    Object? isSpecialOffer = freezed,
+    Object? isMostBooked = freezed,
+    Object? isAddon = freezed,
+    Object? addonProductHeadId = freezed,
+  }) {
+    return _then(_$GetAddonsImpl(
+      categoryId: freezed == categoryId
+          ? _value.categoryId
+          : categoryId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      isRecommended: freezed == isRecommended
+          ? _value.isRecommended
+          : isRecommended // ignore: cast_nullable_to_non_nullable
+              as bool?,
+      isSpecialOffer: freezed == isSpecialOffer
+          ? _value.isSpecialOffer
+          : isSpecialOffer // ignore: cast_nullable_to_non_nullable
+              as bool?,
+      isMostBooked: freezed == isMostBooked
+          ? _value.isMostBooked
+          : isMostBooked // ignore: cast_nullable_to_non_nullable
+              as bool?,
+      isAddon: freezed == isAddon
+          ? _value.isAddon
+          : isAddon // ignore: cast_nullable_to_non_nullable
+              as bool?,
+      addonProductHeadId: freezed == addonProductHeadId
+          ? _value.addonProductHeadId
+          : addonProductHeadId // ignore: cast_nullable_to_non_nullable
+              as int?,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$GetAddonsImpl implements GetAddons {
+  const _$GetAddonsImpl(
+      {this.categoryId,
+      this.isRecommended,
+      this.isSpecialOffer,
+      this.isMostBooked,
+      this.isAddon,
+      this.addonProductHeadId});
+
+  @override
+  final int? categoryId;
+  @override
+  final bool? isRecommended;
+  @override
+  final bool? isSpecialOffer;
+  @override
+  final bool? isMostBooked;
+  @override
+  final bool? isAddon;
+  @override
+  final int? addonProductHeadId;
+
+  @override
+  String toString() {
+    return 'CategoryEvent.getAddons(categoryId: $categoryId, isRecommended: $isRecommended, isSpecialOffer: $isSpecialOffer, isMostBooked: $isMostBooked, isAddon: $isAddon, addonProductHeadId: $addonProductHeadId)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$GetAddonsImpl &&
+            (identical(other.categoryId, categoryId) ||
+                other.categoryId == categoryId) &&
+            (identical(other.isRecommended, isRecommended) ||
+                other.isRecommended == isRecommended) &&
+            (identical(other.isSpecialOffer, isSpecialOffer) ||
+                other.isSpecialOffer == isSpecialOffer) &&
+            (identical(other.isMostBooked, isMostBooked) ||
+                other.isMostBooked == isMostBooked) &&
+            (identical(other.isAddon, isAddon) || other.isAddon == isAddon) &&
+            (identical(other.addonProductHeadId, addonProductHeadId) ||
+                other.addonProductHeadId == addonProductHeadId));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, categoryId, isRecommended,
+      isSpecialOffer, isMostBooked, isAddon, addonProductHeadId);
+
+  /// Create a copy of CategoryEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$GetAddonsImplCopyWith<_$GetAddonsImpl> get copyWith =>
+      __$$GetAddonsImplCopyWithImpl<_$GetAddonsImpl>(this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() started,
+    required TResult Function() getCategoriesByVendor,
+    required TResult Function() clearCategories,
+    required TResult Function(int? id, String title) storeCategory,
+    required TResult Function(
+            int? categoryId,
+            bool? isRecommended,
+            bool? isSpecialOffer,
+            bool? isMostBooked,
+            bool? isAddon,
+            int? addonProductHeadId)
+        getProducts,
+    required TResult Function(
+            int? categoryId,
+            bool? isRecommended,
+            bool? isSpecialOffer,
+            bool? isMostBooked,
+            bool? isAddon,
+            int? addonProductHeadId)
+        getAddons,
+    required TResult Function(List<int> ids) setSelectedAddonIds,
+    required TResult Function(int productHeadId) markOutOfStockProduct,
+    required TResult Function(int productHeadId) changeStatusProduct,
+    required TResult Function(int id) getAProduct,
+  }) {
+    return getAddons(categoryId, isRecommended, isSpecialOffer, isMostBooked,
+        isAddon, addonProductHeadId);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? started,
+    TResult? Function()? getCategoriesByVendor,
+    TResult? Function()? clearCategories,
+    TResult? Function(int? id, String title)? storeCategory,
+    TResult? Function(
+            int? categoryId,
+            bool? isRecommended,
+            bool? isSpecialOffer,
+            bool? isMostBooked,
+            bool? isAddon,
+            int? addonProductHeadId)?
+        getProducts,
+    TResult? Function(
+            int? categoryId,
+            bool? isRecommended,
+            bool? isSpecialOffer,
+            bool? isMostBooked,
+            bool? isAddon,
+            int? addonProductHeadId)?
+        getAddons,
+    TResult? Function(List<int> ids)? setSelectedAddonIds,
+    TResult? Function(int productHeadId)? markOutOfStockProduct,
+    TResult? Function(int productHeadId)? changeStatusProduct,
+    TResult? Function(int id)? getAProduct,
+  }) {
+    return getAddons?.call(categoryId, isRecommended, isSpecialOffer,
+        isMostBooked, isAddon, addonProductHeadId);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? started,
+    TResult Function()? getCategoriesByVendor,
+    TResult Function()? clearCategories,
+    TResult Function(int? id, String title)? storeCategory,
+    TResult Function(int? categoryId, bool? isRecommended, bool? isSpecialOffer,
+            bool? isMostBooked, bool? isAddon, int? addonProductHeadId)?
+        getProducts,
+    TResult Function(int? categoryId, bool? isRecommended, bool? isSpecialOffer,
+            bool? isMostBooked, bool? isAddon, int? addonProductHeadId)?
+        getAddons,
+    TResult Function(List<int> ids)? setSelectedAddonIds,
+    TResult Function(int productHeadId)? markOutOfStockProduct,
+    TResult Function(int productHeadId)? changeStatusProduct,
+    TResult Function(int id)? getAProduct,
+    required TResult orElse(),
+  }) {
+    if (getAddons != null) {
+      return getAddons(categoryId, isRecommended, isSpecialOffer, isMostBooked,
+          isAddon, addonProductHeadId);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Started value) started,
+    required TResult Function(GetCategoriesByVendor value)
+        getCategoriesByVendor,
+    required TResult Function(ClearCategories value) clearCategories,
+    required TResult Function(StoreCategory value) storeCategory,
+    required TResult Function(GetProducts value) getProducts,
+    required TResult Function(GetAddons value) getAddons,
+    required TResult Function(SetSelectedAddonIds value) setSelectedAddonIds,
+    required TResult Function(MarkOutOfStockProduct value)
+        markOutOfStockProduct,
+    required TResult Function(ChangeStatusProduct value) changeStatusProduct,
+    required TResult Function(GetAProduct value) getAProduct,
+  }) {
+    return getAddons(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Started value)? started,
+    TResult? Function(GetCategoriesByVendor value)? getCategoriesByVendor,
+    TResult? Function(ClearCategories value)? clearCategories,
+    TResult? Function(StoreCategory value)? storeCategory,
+    TResult? Function(GetProducts value)? getProducts,
+    TResult? Function(GetAddons value)? getAddons,
+    TResult? Function(SetSelectedAddonIds value)? setSelectedAddonIds,
+    TResult? Function(MarkOutOfStockProduct value)? markOutOfStockProduct,
+    TResult? Function(ChangeStatusProduct value)? changeStatusProduct,
+    TResult? Function(GetAProduct value)? getAProduct,
+  }) {
+    return getAddons?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Started value)? started,
+    TResult Function(GetCategoriesByVendor value)? getCategoriesByVendor,
+    TResult Function(ClearCategories value)? clearCategories,
+    TResult Function(StoreCategory value)? storeCategory,
+    TResult Function(GetProducts value)? getProducts,
+    TResult Function(GetAddons value)? getAddons,
+    TResult Function(SetSelectedAddonIds value)? setSelectedAddonIds,
+    TResult Function(MarkOutOfStockProduct value)? markOutOfStockProduct,
+    TResult Function(ChangeStatusProduct value)? changeStatusProduct,
+    TResult Function(GetAProduct value)? getAProduct,
+    required TResult orElse(),
+  }) {
+    if (getAddons != null) {
+      return getAddons(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class GetAddons implements CategoryEvent {
+  const factory GetAddons(
+      {final int? categoryId,
+      final bool? isRecommended,
+      final bool? isSpecialOffer,
+      final bool? isMostBooked,
+      final bool? isAddon,
+      final int? addonProductHeadId}) = _$GetAddonsImpl;
+
+  int? get categoryId;
+  bool? get isRecommended;
+  bool? get isSpecialOffer;
+  bool? get isMostBooked;
+  bool? get isAddon;
+  int? get addonProductHeadId;
+
+  /// Create a copy of CategoryEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$GetAddonsImplCopyWith<_$GetAddonsImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$SetSelectedAddonIdsImplCopyWith<$Res> {
+  factory _$$SetSelectedAddonIdsImplCopyWith(_$SetSelectedAddonIdsImpl value,
+          $Res Function(_$SetSelectedAddonIdsImpl) then) =
+      __$$SetSelectedAddonIdsImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({List<int> ids});
+}
+
+/// @nodoc
+class __$$SetSelectedAddonIdsImplCopyWithImpl<$Res>
+    extends _$CategoryEventCopyWithImpl<$Res, _$SetSelectedAddonIdsImpl>
+    implements _$$SetSelectedAddonIdsImplCopyWith<$Res> {
+  __$$SetSelectedAddonIdsImplCopyWithImpl(_$SetSelectedAddonIdsImpl _value,
+      $Res Function(_$SetSelectedAddonIdsImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of CategoryEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? ids = null,
+  }) {
+    return _then(_$SetSelectedAddonIdsImpl(
+      ids: null == ids
+          ? _value._ids
+          : ids // ignore: cast_nullable_to_non_nullable
+              as List<int>,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$SetSelectedAddonIdsImpl implements SetSelectedAddonIds {
+  const _$SetSelectedAddonIdsImpl({required final List<int> ids}) : _ids = ids;
+
+  final List<int> _ids;
+  @override
+  List<int> get ids {
+    if (_ids is EqualUnmodifiableListView) return _ids;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_ids);
+  }
+
+  @override
+  String toString() {
+    return 'CategoryEvent.setSelectedAddonIds(ids: $ids)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$SetSelectedAddonIdsImpl &&
+            const DeepCollectionEquality().equals(other._ids, _ids));
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, const DeepCollectionEquality().hash(_ids));
+
+  /// Create a copy of CategoryEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$SetSelectedAddonIdsImplCopyWith<_$SetSelectedAddonIdsImpl> get copyWith =>
+      __$$SetSelectedAddonIdsImplCopyWithImpl<_$SetSelectedAddonIdsImpl>(
+          this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() started,
+    required TResult Function() getCategoriesByVendor,
+    required TResult Function() clearCategories,
+    required TResult Function(int? id, String title) storeCategory,
+    required TResult Function(
+            int? categoryId,
+            bool? isRecommended,
+            bool? isSpecialOffer,
+            bool? isMostBooked,
+            bool? isAddon,
+            int? addonProductHeadId)
+        getProducts,
+    required TResult Function(
+            int? categoryId,
+            bool? isRecommended,
+            bool? isSpecialOffer,
+            bool? isMostBooked,
+            bool? isAddon,
+            int? addonProductHeadId)
+        getAddons,
+    required TResult Function(List<int> ids) setSelectedAddonIds,
+    required TResult Function(int productHeadId) markOutOfStockProduct,
+    required TResult Function(int productHeadId) changeStatusProduct,
+    required TResult Function(int id) getAProduct,
+  }) {
+    return setSelectedAddonIds(ids);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? started,
+    TResult? Function()? getCategoriesByVendor,
+    TResult? Function()? clearCategories,
+    TResult? Function(int? id, String title)? storeCategory,
+    TResult? Function(
+            int? categoryId,
+            bool? isRecommended,
+            bool? isSpecialOffer,
+            bool? isMostBooked,
+            bool? isAddon,
+            int? addonProductHeadId)?
+        getProducts,
+    TResult? Function(
+            int? categoryId,
+            bool? isRecommended,
+            bool? isSpecialOffer,
+            bool? isMostBooked,
+            bool? isAddon,
+            int? addonProductHeadId)?
+        getAddons,
+    TResult? Function(List<int> ids)? setSelectedAddonIds,
+    TResult? Function(int productHeadId)? markOutOfStockProduct,
+    TResult? Function(int productHeadId)? changeStatusProduct,
+    TResult? Function(int id)? getAProduct,
+  }) {
+    return setSelectedAddonIds?.call(ids);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? started,
+    TResult Function()? getCategoriesByVendor,
+    TResult Function()? clearCategories,
+    TResult Function(int? id, String title)? storeCategory,
+    TResult Function(int? categoryId, bool? isRecommended, bool? isSpecialOffer,
+            bool? isMostBooked, bool? isAddon, int? addonProductHeadId)?
+        getProducts,
+    TResult Function(int? categoryId, bool? isRecommended, bool? isSpecialOffer,
+            bool? isMostBooked, bool? isAddon, int? addonProductHeadId)?
+        getAddons,
+    TResult Function(List<int> ids)? setSelectedAddonIds,
+    TResult Function(int productHeadId)? markOutOfStockProduct,
+    TResult Function(int productHeadId)? changeStatusProduct,
+    TResult Function(int id)? getAProduct,
+    required TResult orElse(),
+  }) {
+    if (setSelectedAddonIds != null) {
+      return setSelectedAddonIds(ids);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Started value) started,
+    required TResult Function(GetCategoriesByVendor value)
+        getCategoriesByVendor,
+    required TResult Function(ClearCategories value) clearCategories,
+    required TResult Function(StoreCategory value) storeCategory,
+    required TResult Function(GetProducts value) getProducts,
+    required TResult Function(GetAddons value) getAddons,
+    required TResult Function(SetSelectedAddonIds value) setSelectedAddonIds,
+    required TResult Function(MarkOutOfStockProduct value)
+        markOutOfStockProduct,
+    required TResult Function(ChangeStatusProduct value) changeStatusProduct,
+    required TResult Function(GetAProduct value) getAProduct,
+  }) {
+    return setSelectedAddonIds(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Started value)? started,
+    TResult? Function(GetCategoriesByVendor value)? getCategoriesByVendor,
+    TResult? Function(ClearCategories value)? clearCategories,
+    TResult? Function(StoreCategory value)? storeCategory,
+    TResult? Function(GetProducts value)? getProducts,
+    TResult? Function(GetAddons value)? getAddons,
+    TResult? Function(SetSelectedAddonIds value)? setSelectedAddonIds,
+    TResult? Function(MarkOutOfStockProduct value)? markOutOfStockProduct,
+    TResult? Function(ChangeStatusProduct value)? changeStatusProduct,
+    TResult? Function(GetAProduct value)? getAProduct,
+  }) {
+    return setSelectedAddonIds?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Started value)? started,
+    TResult Function(GetCategoriesByVendor value)? getCategoriesByVendor,
+    TResult Function(ClearCategories value)? clearCategories,
+    TResult Function(StoreCategory value)? storeCategory,
+    TResult Function(GetProducts value)? getProducts,
+    TResult Function(GetAddons value)? getAddons,
+    TResult Function(SetSelectedAddonIds value)? setSelectedAddonIds,
+    TResult Function(MarkOutOfStockProduct value)? markOutOfStockProduct,
+    TResult Function(ChangeStatusProduct value)? changeStatusProduct,
+    TResult Function(GetAProduct value)? getAProduct,
+    required TResult orElse(),
+  }) {
+    if (setSelectedAddonIds != null) {
+      return setSelectedAddonIds(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class SetSelectedAddonIds implements CategoryEvent {
+  const factory SetSelectedAddonIds({required final List<int> ids}) =
+      _$SetSelectedAddonIdsImpl;
+
+  List<int> get ids;
+
+  /// Create a copy of CategoryEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$SetSelectedAddonIdsImplCopyWith<_$SetSelectedAddonIdsImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
@@ -1163,6 +1855,15 @@ class _$MarkOutOfStockProductImpl implements MarkOutOfStockProduct {
             bool? isAddon,
             int? addonProductHeadId)
         getProducts,
+    required TResult Function(
+            int? categoryId,
+            bool? isRecommended,
+            bool? isSpecialOffer,
+            bool? isMostBooked,
+            bool? isAddon,
+            int? addonProductHeadId)
+        getAddons,
+    required TResult Function(List<int> ids) setSelectedAddonIds,
     required TResult Function(int productHeadId) markOutOfStockProduct,
     required TResult Function(int productHeadId) changeStatusProduct,
     required TResult Function(int id) getAProduct,
@@ -1185,6 +1886,15 @@ class _$MarkOutOfStockProductImpl implements MarkOutOfStockProduct {
             bool? isAddon,
             int? addonProductHeadId)?
         getProducts,
+    TResult? Function(
+            int? categoryId,
+            bool? isRecommended,
+            bool? isSpecialOffer,
+            bool? isMostBooked,
+            bool? isAddon,
+            int? addonProductHeadId)?
+        getAddons,
+    TResult? Function(List<int> ids)? setSelectedAddonIds,
     TResult? Function(int productHeadId)? markOutOfStockProduct,
     TResult? Function(int productHeadId)? changeStatusProduct,
     TResult? Function(int id)? getAProduct,
@@ -1202,6 +1912,10 @@ class _$MarkOutOfStockProductImpl implements MarkOutOfStockProduct {
     TResult Function(int? categoryId, bool? isRecommended, bool? isSpecialOffer,
             bool? isMostBooked, bool? isAddon, int? addonProductHeadId)?
         getProducts,
+    TResult Function(int? categoryId, bool? isRecommended, bool? isSpecialOffer,
+            bool? isMostBooked, bool? isAddon, int? addonProductHeadId)?
+        getAddons,
+    TResult Function(List<int> ids)? setSelectedAddonIds,
     TResult Function(int productHeadId)? markOutOfStockProduct,
     TResult Function(int productHeadId)? changeStatusProduct,
     TResult Function(int id)? getAProduct,
@@ -1222,6 +1936,8 @@ class _$MarkOutOfStockProductImpl implements MarkOutOfStockProduct {
     required TResult Function(ClearCategories value) clearCategories,
     required TResult Function(StoreCategory value) storeCategory,
     required TResult Function(GetProducts value) getProducts,
+    required TResult Function(GetAddons value) getAddons,
+    required TResult Function(SetSelectedAddonIds value) setSelectedAddonIds,
     required TResult Function(MarkOutOfStockProduct value)
         markOutOfStockProduct,
     required TResult Function(ChangeStatusProduct value) changeStatusProduct,
@@ -1238,6 +1954,8 @@ class _$MarkOutOfStockProductImpl implements MarkOutOfStockProduct {
     TResult? Function(ClearCategories value)? clearCategories,
     TResult? Function(StoreCategory value)? storeCategory,
     TResult? Function(GetProducts value)? getProducts,
+    TResult? Function(GetAddons value)? getAddons,
+    TResult? Function(SetSelectedAddonIds value)? setSelectedAddonIds,
     TResult? Function(MarkOutOfStockProduct value)? markOutOfStockProduct,
     TResult? Function(ChangeStatusProduct value)? changeStatusProduct,
     TResult? Function(GetAProduct value)? getAProduct,
@@ -1253,6 +1971,8 @@ class _$MarkOutOfStockProductImpl implements MarkOutOfStockProduct {
     TResult Function(ClearCategories value)? clearCategories,
     TResult Function(StoreCategory value)? storeCategory,
     TResult Function(GetProducts value)? getProducts,
+    TResult Function(GetAddons value)? getAddons,
+    TResult Function(SetSelectedAddonIds value)? setSelectedAddonIds,
     TResult Function(MarkOutOfStockProduct value)? markOutOfStockProduct,
     TResult Function(ChangeStatusProduct value)? changeStatusProduct,
     TResult Function(GetAProduct value)? getAProduct,
@@ -1360,6 +2080,15 @@ class _$ChangeStatusProductImpl implements ChangeStatusProduct {
             bool? isAddon,
             int? addonProductHeadId)
         getProducts,
+    required TResult Function(
+            int? categoryId,
+            bool? isRecommended,
+            bool? isSpecialOffer,
+            bool? isMostBooked,
+            bool? isAddon,
+            int? addonProductHeadId)
+        getAddons,
+    required TResult Function(List<int> ids) setSelectedAddonIds,
     required TResult Function(int productHeadId) markOutOfStockProduct,
     required TResult Function(int productHeadId) changeStatusProduct,
     required TResult Function(int id) getAProduct,
@@ -1382,6 +2111,15 @@ class _$ChangeStatusProductImpl implements ChangeStatusProduct {
             bool? isAddon,
             int? addonProductHeadId)?
         getProducts,
+    TResult? Function(
+            int? categoryId,
+            bool? isRecommended,
+            bool? isSpecialOffer,
+            bool? isMostBooked,
+            bool? isAddon,
+            int? addonProductHeadId)?
+        getAddons,
+    TResult? Function(List<int> ids)? setSelectedAddonIds,
     TResult? Function(int productHeadId)? markOutOfStockProduct,
     TResult? Function(int productHeadId)? changeStatusProduct,
     TResult? Function(int id)? getAProduct,
@@ -1399,6 +2137,10 @@ class _$ChangeStatusProductImpl implements ChangeStatusProduct {
     TResult Function(int? categoryId, bool? isRecommended, bool? isSpecialOffer,
             bool? isMostBooked, bool? isAddon, int? addonProductHeadId)?
         getProducts,
+    TResult Function(int? categoryId, bool? isRecommended, bool? isSpecialOffer,
+            bool? isMostBooked, bool? isAddon, int? addonProductHeadId)?
+        getAddons,
+    TResult Function(List<int> ids)? setSelectedAddonIds,
     TResult Function(int productHeadId)? markOutOfStockProduct,
     TResult Function(int productHeadId)? changeStatusProduct,
     TResult Function(int id)? getAProduct,
@@ -1419,6 +2161,8 @@ class _$ChangeStatusProductImpl implements ChangeStatusProduct {
     required TResult Function(ClearCategories value) clearCategories,
     required TResult Function(StoreCategory value) storeCategory,
     required TResult Function(GetProducts value) getProducts,
+    required TResult Function(GetAddons value) getAddons,
+    required TResult Function(SetSelectedAddonIds value) setSelectedAddonIds,
     required TResult Function(MarkOutOfStockProduct value)
         markOutOfStockProduct,
     required TResult Function(ChangeStatusProduct value) changeStatusProduct,
@@ -1435,6 +2179,8 @@ class _$ChangeStatusProductImpl implements ChangeStatusProduct {
     TResult? Function(ClearCategories value)? clearCategories,
     TResult? Function(StoreCategory value)? storeCategory,
     TResult? Function(GetProducts value)? getProducts,
+    TResult? Function(GetAddons value)? getAddons,
+    TResult? Function(SetSelectedAddonIds value)? setSelectedAddonIds,
     TResult? Function(MarkOutOfStockProduct value)? markOutOfStockProduct,
     TResult? Function(ChangeStatusProduct value)? changeStatusProduct,
     TResult? Function(GetAProduct value)? getAProduct,
@@ -1450,6 +2196,8 @@ class _$ChangeStatusProductImpl implements ChangeStatusProduct {
     TResult Function(ClearCategories value)? clearCategories,
     TResult Function(StoreCategory value)? storeCategory,
     TResult Function(GetProducts value)? getProducts,
+    TResult Function(GetAddons value)? getAddons,
+    TResult Function(SetSelectedAddonIds value)? setSelectedAddonIds,
     TResult Function(MarkOutOfStockProduct value)? markOutOfStockProduct,
     TResult Function(ChangeStatusProduct value)? changeStatusProduct,
     TResult Function(GetAProduct value)? getAProduct,
@@ -1555,6 +2303,15 @@ class _$GetAProductImpl implements GetAProduct {
             bool? isAddon,
             int? addonProductHeadId)
         getProducts,
+    required TResult Function(
+            int? categoryId,
+            bool? isRecommended,
+            bool? isSpecialOffer,
+            bool? isMostBooked,
+            bool? isAddon,
+            int? addonProductHeadId)
+        getAddons,
+    required TResult Function(List<int> ids) setSelectedAddonIds,
     required TResult Function(int productHeadId) markOutOfStockProduct,
     required TResult Function(int productHeadId) changeStatusProduct,
     required TResult Function(int id) getAProduct,
@@ -1577,6 +2334,15 @@ class _$GetAProductImpl implements GetAProduct {
             bool? isAddon,
             int? addonProductHeadId)?
         getProducts,
+    TResult? Function(
+            int? categoryId,
+            bool? isRecommended,
+            bool? isSpecialOffer,
+            bool? isMostBooked,
+            bool? isAddon,
+            int? addonProductHeadId)?
+        getAddons,
+    TResult? Function(List<int> ids)? setSelectedAddonIds,
     TResult? Function(int productHeadId)? markOutOfStockProduct,
     TResult? Function(int productHeadId)? changeStatusProduct,
     TResult? Function(int id)? getAProduct,
@@ -1594,6 +2360,10 @@ class _$GetAProductImpl implements GetAProduct {
     TResult Function(int? categoryId, bool? isRecommended, bool? isSpecialOffer,
             bool? isMostBooked, bool? isAddon, int? addonProductHeadId)?
         getProducts,
+    TResult Function(int? categoryId, bool? isRecommended, bool? isSpecialOffer,
+            bool? isMostBooked, bool? isAddon, int? addonProductHeadId)?
+        getAddons,
+    TResult Function(List<int> ids)? setSelectedAddonIds,
     TResult Function(int productHeadId)? markOutOfStockProduct,
     TResult Function(int productHeadId)? changeStatusProduct,
     TResult Function(int id)? getAProduct,
@@ -1614,6 +2384,8 @@ class _$GetAProductImpl implements GetAProduct {
     required TResult Function(ClearCategories value) clearCategories,
     required TResult Function(StoreCategory value) storeCategory,
     required TResult Function(GetProducts value) getProducts,
+    required TResult Function(GetAddons value) getAddons,
+    required TResult Function(SetSelectedAddonIds value) setSelectedAddonIds,
     required TResult Function(MarkOutOfStockProduct value)
         markOutOfStockProduct,
     required TResult Function(ChangeStatusProduct value) changeStatusProduct,
@@ -1630,6 +2402,8 @@ class _$GetAProductImpl implements GetAProduct {
     TResult? Function(ClearCategories value)? clearCategories,
     TResult? Function(StoreCategory value)? storeCategory,
     TResult? Function(GetProducts value)? getProducts,
+    TResult? Function(GetAddons value)? getAddons,
+    TResult? Function(SetSelectedAddonIds value)? setSelectedAddonIds,
     TResult? Function(MarkOutOfStockProduct value)? markOutOfStockProduct,
     TResult? Function(ChangeStatusProduct value)? changeStatusProduct,
     TResult? Function(GetAProduct value)? getAProduct,
@@ -1645,6 +2419,8 @@ class _$GetAProductImpl implements GetAProduct {
     TResult Function(ClearCategories value)? clearCategories,
     TResult Function(StoreCategory value)? storeCategory,
     TResult Function(GetProducts value)? getProducts,
+    TResult Function(GetAddons value)? getAddons,
+    TResult Function(SetSelectedAddonIds value)? setSelectedAddonIds,
     TResult Function(MarkOutOfStockProduct value)? markOutOfStockProduct,
     TResult Function(ChangeStatusProduct value)? changeStatusProduct,
     TResult Function(GetAProduct value)? getAProduct,
@@ -1679,6 +2455,8 @@ mixin _$CategoryState {
       throw _privateConstructorUsedError;
   List<CategoryModel> get childCategories => throw _privateConstructorUsedError;
   List<ProductResponseModel> get products => throw _privateConstructorUsedError;
+  List<ProductResponseModel> get addons => throw _privateConstructorUsedError;
+  List<int> get selectedAddonIds => throw _privateConstructorUsedError;
   IsMarkingOutOfStock get isMarkingOutOfStock =>
       throw _privateConstructorUsedError;
   IsChangeStatusProduct get isChangeStatusProduct =>
@@ -1710,6 +2488,8 @@ abstract class $CategoryStateCopyWith<$Res> {
       List<CategoryModel> parentCategories,
       List<CategoryModel> childCategories,
       List<ProductResponseModel> products,
+      List<ProductResponseModel> addons,
+      List<int> selectedAddonIds,
       IsMarkingOutOfStock isMarkingOutOfStock,
       IsChangeStatusProduct isChangeStatusProduct,
       String? errorMessage,
@@ -1739,6 +2519,8 @@ class _$CategoryStateCopyWithImpl<$Res, $Val extends CategoryState>
     Object? parentCategories = null,
     Object? childCategories = null,
     Object? products = null,
+    Object? addons = null,
+    Object? selectedAddonIds = null,
     Object? isMarkingOutOfStock = null,
     Object? isChangeStatusProduct = null,
     Object? errorMessage = freezed,
@@ -1771,6 +2553,14 @@ class _$CategoryStateCopyWithImpl<$Res, $Val extends CategoryState>
           ? _value.products
           : products // ignore: cast_nullable_to_non_nullable
               as List<ProductResponseModel>,
+      addons: null == addons
+          ? _value.addons
+          : addons // ignore: cast_nullable_to_non_nullable
+              as List<ProductResponseModel>,
+      selectedAddonIds: null == selectedAddonIds
+          ? _value.selectedAddonIds
+          : selectedAddonIds // ignore: cast_nullable_to_non_nullable
+              as List<int>,
       isMarkingOutOfStock: null == isMarkingOutOfStock
           ? _value.isMarkingOutOfStock
           : isMarkingOutOfStock // ignore: cast_nullable_to_non_nullable
@@ -1814,6 +2604,8 @@ abstract class _$$CategoryStateImplCopyWith<$Res>
       List<CategoryModel> parentCategories,
       List<CategoryModel> childCategories,
       List<ProductResponseModel> products,
+      List<ProductResponseModel> addons,
+      List<int> selectedAddonIds,
       IsMarkingOutOfStock isMarkingOutOfStock,
       IsChangeStatusProduct isChangeStatusProduct,
       String? errorMessage,
@@ -1841,6 +2633,8 @@ class __$$CategoryStateImplCopyWithImpl<$Res>
     Object? parentCategories = null,
     Object? childCategories = null,
     Object? products = null,
+    Object? addons = null,
+    Object? selectedAddonIds = null,
     Object? isMarkingOutOfStock = null,
     Object? isChangeStatusProduct = null,
     Object? errorMessage = freezed,
@@ -1873,6 +2667,14 @@ class __$$CategoryStateImplCopyWithImpl<$Res>
           ? _value._products
           : products // ignore: cast_nullable_to_non_nullable
               as List<ProductResponseModel>,
+      addons: null == addons
+          ? _value._addons
+          : addons // ignore: cast_nullable_to_non_nullable
+              as List<ProductResponseModel>,
+      selectedAddonIds: null == selectedAddonIds
+          ? _value._selectedAddonIds
+          : selectedAddonIds // ignore: cast_nullable_to_non_nullable
+              as List<int>,
       isMarkingOutOfStock: null == isMarkingOutOfStock
           ? _value.isMarkingOutOfStock
           : isMarkingOutOfStock // ignore: cast_nullable_to_non_nullable
@@ -1911,6 +2713,8 @@ class _$CategoryStateImpl implements _CategoryState {
       required final List<CategoryModel> parentCategories,
       required final List<CategoryModel> childCategories,
       required final List<ProductResponseModel> products,
+      required final List<ProductResponseModel> addons,
+      required final List<int> selectedAddonIds,
       required this.isMarkingOutOfStock,
       required this.isChangeStatusProduct,
       this.errorMessage,
@@ -1920,7 +2724,9 @@ class _$CategoryStateImpl implements _CategoryState {
       : _categories = categories,
         _parentCategories = parentCategories,
         _childCategories = childCategories,
-        _products = products;
+        _products = products,
+        _addons = addons,
+        _selectedAddonIds = selectedAddonIds;
 
   @override
   final CategoryStatus categoryStatus;
@@ -1959,6 +2765,23 @@ class _$CategoryStateImpl implements _CategoryState {
     return EqualUnmodifiableListView(_products);
   }
 
+  final List<ProductResponseModel> _addons;
+  @override
+  List<ProductResponseModel> get addons {
+    if (_addons is EqualUnmodifiableListView) return _addons;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_addons);
+  }
+
+  final List<int> _selectedAddonIds;
+  @override
+  List<int> get selectedAddonIds {
+    if (_selectedAddonIds is EqualUnmodifiableListView)
+      return _selectedAddonIds;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_selectedAddonIds);
+  }
+
   @override
   final IsMarkingOutOfStock isMarkingOutOfStock;
   @override
@@ -1974,7 +2797,7 @@ class _$CategoryStateImpl implements _CategoryState {
 
   @override
   String toString() {
-    return 'CategoryState(categoryStatus: $categoryStatus, categoryStatusInner: $categoryStatusInner, categories: $categories, parentCategories: $parentCategories, childCategories: $childCategories, products: $products, isMarkingOutOfStock: $isMarkingOutOfStock, isChangeStatusProduct: $isChangeStatusProduct, errorMessage: $errorMessage, currentServiceCode: $currentServiceCode, selectedProduct: $selectedProduct, productDetailStatus: $productDetailStatus)';
+    return 'CategoryState(categoryStatus: $categoryStatus, categoryStatusInner: $categoryStatusInner, categories: $categories, parentCategories: $parentCategories, childCategories: $childCategories, products: $products, addons: $addons, selectedAddonIds: $selectedAddonIds, isMarkingOutOfStock: $isMarkingOutOfStock, isChangeStatusProduct: $isChangeStatusProduct, errorMessage: $errorMessage, currentServiceCode: $currentServiceCode, selectedProduct: $selectedProduct, productDetailStatus: $productDetailStatus)';
   }
 
   @override
@@ -1993,6 +2816,9 @@ class _$CategoryStateImpl implements _CategoryState {
             const DeepCollectionEquality()
                 .equals(other._childCategories, _childCategories) &&
             const DeepCollectionEquality().equals(other._products, _products) &&
+            const DeepCollectionEquality().equals(other._addons, _addons) &&
+            const DeepCollectionEquality()
+                .equals(other._selectedAddonIds, _selectedAddonIds) &&
             (identical(other.isMarkingOutOfStock, isMarkingOutOfStock) ||
                 other.isMarkingOutOfStock == isMarkingOutOfStock) &&
             (identical(other.isChangeStatusProduct, isChangeStatusProduct) ||
@@ -2016,6 +2842,8 @@ class _$CategoryStateImpl implements _CategoryState {
       const DeepCollectionEquality().hash(_parentCategories),
       const DeepCollectionEquality().hash(_childCategories),
       const DeepCollectionEquality().hash(_products),
+      const DeepCollectionEquality().hash(_addons),
+      const DeepCollectionEquality().hash(_selectedAddonIds),
       isMarkingOutOfStock,
       isChangeStatusProduct,
       errorMessage,
@@ -2040,6 +2868,8 @@ abstract class _CategoryState implements CategoryState {
           required final List<CategoryModel> parentCategories,
           required final List<CategoryModel> childCategories,
           required final List<ProductResponseModel> products,
+          required final List<ProductResponseModel> addons,
+          required final List<int> selectedAddonIds,
           required final IsMarkingOutOfStock isMarkingOutOfStock,
           required final IsChangeStatusProduct isChangeStatusProduct,
           final String? errorMessage,
@@ -2060,6 +2890,10 @@ abstract class _CategoryState implements CategoryState {
   List<CategoryModel> get childCategories;
   @override
   List<ProductResponseModel> get products;
+  @override
+  List<ProductResponseModel> get addons;
+  @override
+  List<int> get selectedAddonIds;
   @override
   IsMarkingOutOfStock get isMarkingOutOfStock;
   @override

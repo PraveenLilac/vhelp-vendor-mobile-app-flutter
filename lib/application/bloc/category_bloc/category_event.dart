@@ -19,6 +19,17 @@ class CategoryEvent with _$CategoryEvent {
     bool? isAddon,
     int? addonProductHeadId,
   }) = GetProducts;
+  const factory CategoryEvent.getAddons({
+    int? categoryId,
+    bool? isRecommended,
+    bool? isSpecialOffer,
+    bool? isMostBooked,
+    bool? isAddon,
+    int? addonProductHeadId,
+  }) = GetAddons;
+  const factory CategoryEvent.setSelectedAddonIds({
+    required List<int> ids,
+  }) = SetSelectedAddonIds;
   const factory CategoryEvent.markOutOfStockProduct({
     required int productHeadId,
   }) = MarkOutOfStockProduct;
@@ -27,6 +38,6 @@ class CategoryEvent with _$CategoryEvent {
     required int productHeadId,
   }) = ChangeStatusProduct;
   const factory CategoryEvent.getAProduct({
-  required int id,
-}) = GetAProduct;
+    required int id,
+  }) = GetAProduct;
 }

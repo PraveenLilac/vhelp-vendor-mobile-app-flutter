@@ -1,7 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:injectable/injectable.dart';
-import 'package:vhelp_vendor_mobile_app_flutter/application/core/serveice/location_serveice/location_model.dart';
 
 import 'package:vhelp_vendor_mobile_app_flutter/application/core/utils/enums.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/application/core/utils/logger.dart';
@@ -24,38 +23,47 @@ class CategoryBloc extends Bloc<CategoryEvent, CategoryState> {
     on<ClearCategories>(_onClearCategories);
     on<StoreCategory>(_onStoreCategory);
     on<GetProducts>(_onGetProducts);
+    on<GetAddons>(_onGetAddons);
+    on<SetSelectedAddonIds>(_onSetSelectedAddonIds);
     on<MarkOutOfStockProduct>(_onMarkOutOfStockProduct);
     on<ChangeStatusProduct>(_onChangeStatusProduct);
     on<GetAProduct>(_onGetAProduct);
-
   }
+  void _onSetSelectedAddonIds(
+    SetSelectedAddonIds event,
+    Emitter<CategoryState> emit,
+  ) {
+    emit(state.copyWith(selectedAddonIds: List<int>.from(event.ids)));
+  }
+
   Future<void> _onGetAProduct(
-  GetAProduct event,
-  Emitter<CategoryState> emit,
-) async {
-  emit(state.copyWith(
-    productDetailStatus: IsProductDetailStatus.loading,
-    errorMessage: null,
-  ));
+    GetAProduct event,
+    Emitter<CategoryState> emit,
+  ) async {
+    emit(state.copyWith(
+      productDetailStatus: IsProductDetailStatus.loading,
+      errorMessage: null,
+    ));
 
-  final result = await _categoryFacade.getAProduct(id: event.id);
+    final result = await _categoryFacade.getAProduct(id: event.id);
 
-  result.fold(
-    (failure) {
-      emit(state.copyWith(
-        productDetailStatus: IsProductDetailStatus.error,
-        errorMessage: failure.errorMsg,
-      ));
-      showCustomSnackBar(text: failure.errorMsg, isError: true);
-    },
-    (product) {
-      emit(state.copyWith(
-        selectedProduct: product,
-        productDetailStatus: IsProductDetailStatus.success,
-      ));
-    },
-  );
-}
+    result.fold(
+      (failure) {
+        emit(state.copyWith(
+          productDetailStatus: IsProductDetailStatus.error,
+          errorMessage: failure.errorMsg,
+        ));
+        showCustomSnackBar(text: failure.errorMsg, isError: true);
+      },
+      (product) {
+        emit(state.copyWith(
+          selectedProduct: product,
+          productDetailStatus: IsProductDetailStatus.success,
+        ));
+      },
+    );
+  }
+
   Future<void> _onChangeStatusProduct(
     ChangeStatusProduct event,
     Emitter<CategoryState> emit,
@@ -154,6 +162,41 @@ class CategoryBloc extends Bloc<CategoryEvent, CategoryState> {
         emit(state.copyWith(
           categoryStatusInner: CategoryStatusInner.success,
           products: productResponse,
+          errorMessage: null,
+        ));
+      },
+    );
+  }
+
+  Future<void> _onGetAddons(
+    GetAddons event,
+    Emitter<CategoryState> emit,
+  ) async {
+    emit(state.copyWith(categoryStatusInner: CategoryStatusInner.loading));
+
+    final result = await _categoryFacade.getProducts(
+      categoryId: event.categoryId,
+      isRecommended: event.isRecommended ?? false,
+      isSpecialOffer: event.isSpecialOffer ?? false,
+      isMostBooked: event.isMostBooked ?? false,
+      isAddon: event.isAddon ?? false,
+      addonProductHeadId: event.addonProductHeadId,
+    );
+
+    result.fold(
+      (failure) {
+        Logger.logError(
+            'CategoryBloc: Failed to get products - ${failure.errorMsg}');
+        showCustomSnackBar(text: failure.errorMsg, isError: true);
+        emit(state.copyWith(
+          categoryStatusInner: CategoryStatusInner.error,
+          errorMessage: failure.errorMsg,
+        ));
+      },
+      (productResponse) {
+        emit(state.copyWith(
+          categoryStatusInner: CategoryStatusInner.success,
+          addons: productResponse,
           errorMessage: null,
         ));
       },

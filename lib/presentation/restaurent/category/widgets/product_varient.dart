@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/application/bloc/category_bloc/category_bloc.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/application/core/route/app_route.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/colors.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/common/button/color_custom_button.dart';
-import 'package:vhelp_vendor_mobile_app_flutter/presentation/common/button/custom_button.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/common/button/toogle_custom_buttom.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/bottom_navbar/Widgets/custom_dropdown.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/category/widgets/add_on_page.dart';
 
 class ProductVariantUi {
@@ -13,7 +15,7 @@ class ProductVariantUi {
   bool isRecommended = false;
 }
 
-class ProductMainForm extends StatelessWidget {
+class ProductMainForm extends StatefulWidget {
   final TextEditingController productNameController;
   final TextEditingController descriptionController;
   final TextEditingController priceController;
@@ -25,6 +27,7 @@ class ProductMainForm extends StatelessWidget {
   final VoidCallback onNonVegSelected;
   final ValueChanged<bool> onRecommendedChanged;
   final ValueChanged<bool> onBestSellerChanged;
+  final ValueChanged<List<int>>? onAddonIdsChanged;
 
   const ProductMainForm({
     super.key,
@@ -39,33 +42,94 @@ class ProductMainForm extends StatelessWidget {
     required this.onNonVegSelected,
     required this.onRecommendedChanged,
     required this.onBestSellerChanged,
+    this.onAddonIdsChanged,
   });
 
   @override
+  State<ProductMainForm> createState() => _ProductMainFormState();
+}
+
+class _ProductMainFormState extends State<ProductMainForm> {
+  List<String> _selectedItems = [];
+  List<int> _selectedAddonIds = [];
+
+  @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.all(16),
-      decoration: BoxDecoration(
-          color: Colors.white, borderRadius: BorderRadius.circular(8)),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const ImageUploadSection(),
-          const SizedBox(height: 20),
-          _buildTextField('Product Name', productNameController),
-          const SizedBox(height: 16),
-          _buildTextField('Description', descriptionController, maxLines: 3),
-          const SizedBox(height: 20),
-          _buildFoodTypeSelector(),
-          const SizedBox(height: 20),
-          _buildTextField('Price', priceController, isPrice: true),
-          const SizedBox(height: 20),
-          _buildToggleOption('Best Seller', isBestSeller, onBestSellerChanged),
-          const SizedBox(height: 12),
-          _buildToggleOption(
-              'Recommended', isRecommended, onRecommendedChanged),
-        ],
-      ),
+    return BlocBuilder<CategoryBloc, CategoryState>(
+      builder: (context, state) {
+        // Extract addon names and map to ids from the state
+        final List<String> availableAddons = state.addons
+            .map((addon) => addon.name ?? '')
+            .where((name) => name.isNotEmpty)
+            .toList();
+        final Map<String, int> addonNameToId = {
+          for (final addon in state.addons)
+            if ((addon.name ?? '').isNotEmpty && addon.id != null)
+              addon.name!: addon.id!
+        };
+
+        return Container(
+          padding: EdgeInsets.all(16),
+          decoration: BoxDecoration(
+              color: Colors.white, borderRadius: BorderRadius.circular(8)),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const ImageUploadSection(),
+              const SizedBox(height: 20),
+              _buildTextField('Product Name', widget.productNameController),
+              const SizedBox(height: 16),
+              _buildTextField('Description', widget.descriptionController,
+                  maxLines: 3),
+              const SizedBox(height: 20),
+              _buildFoodTypeSelector(),
+              const SizedBox(height: 20),
+              _buildTextField('Price', widget.priceController, isPrice: true),
+              const SizedBox(height: 20),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('Add-Ons',
+                      style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w500,
+                          color: Colors.grey[700])),
+                  const SizedBox(height: 12),
+                  MultiSelectDropdown(
+                    items: availableAddons,
+                    selectedItems: _selectedItems,
+                    onSelectionChanged: (selectedList) {
+                      setState(() {
+                        _selectedItems = selectedList;
+                        _selectedAddonIds = selectedList
+                            .map((name) => addonNameToId[name])
+                            .whereType<int>()
+                            .toList();
+                        if (widget.onAddonIdsChanged != null) {
+                          widget.onAddonIdsChanged!(_selectedAddonIds);
+                        }
+                        // also store selected ids in CategoryBloc state
+                        context.read<CategoryBloc>().add(
+                              CategoryEvent.setSelectedAddonIds(
+                                ids: _selectedAddonIds,
+                              ),
+                            );
+                      });
+                    },
+                    hint: 'Select add-ons',
+                  ),
+                ],
+              ),
+              const SizedBox(height: 20),
+              _buildToggleOption('Best Seller', widget.isBestSeller,
+                  widget.onBestSellerChanged),
+              const SizedBox(height: 12),
+              _buildToggleOption('Recommended', widget.isRecommended,
+                  widget.onRecommendedChanged),
+            ],
+          ),
+        );
+      },
     );
   }
 
@@ -97,9 +161,11 @@ class ProductMainForm extends StatelessWidget {
   Widget _buildFoodTypeSelector() {
     return Row(
       children: [
-        _buildFoodTypeChip('Veg', isVeg, Colors.green, onVegSelected),
+        _buildFoodTypeChip(
+            'Veg', widget.isVeg, Colors.green, widget.onVegSelected),
         SizedBox(width: 12),
-        _buildFoodTypeChip('Non-Veg', isNonVeg, Colors.red, onNonVegSelected),
+        _buildFoodTypeChip(
+            'Non-Veg', widget.isNonVeg, Colors.red, widget.onNonVegSelected),
       ],
     );
   }

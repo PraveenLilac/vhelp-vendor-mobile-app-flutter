@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/application/bloc/category_bloc/category_bloc.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/home/category/product_varient_model.dart';
 
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/common/button/custom_button.dart';
@@ -20,6 +22,20 @@ class _ProductFormPageState extends State<ProductFormPage> {
   bool isNonVeg = false;
   bool isRecommended = false;
   bool isBestSeller = false;
+ @override
+  void initState() {
+    super.initState();
+    // Fetch products for provided category/flags
+    context.read<CategoryBloc>().add(
+      const CategoryEvent.getAddons(
+        categoryId: null,
+        isRecommended: false,
+        isSpecialOffer: false,
+        isMostBooked: false,
+        isAddon: true,
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
