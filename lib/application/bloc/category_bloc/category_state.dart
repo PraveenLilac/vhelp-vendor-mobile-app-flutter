@@ -13,6 +13,7 @@ class CategoryState with _$CategoryState {
     required List<int> selectedAddonIds,
     required IsMarkingOutOfStock isMarkingOutOfStock,
     required IsChangeStatusProduct isChangeStatusProduct,
+    required int? selectedCategoryId,
     String? errorMessage,
     String? currentServiceCode,
     ProductDetailResponseModel? selectedProduct,
@@ -20,6 +21,7 @@ class CategoryState with _$CategoryState {
   }) = _CategoryState;
 
   factory CategoryState.initial() => const CategoryState(
+        selectedCategoryId: null,
         isChangeStatusProduct: IsChangeStatusProduct.initial,
         categoryStatus: CategoryStatus.initial,
         isMarkingOutOfStock: IsMarkingOutOfStock.initial,

@@ -40,4 +40,11 @@ class CategoryEvent with _$CategoryEvent {
   const factory CategoryEvent.getAProduct({
     required int id,
   }) = GetAProduct;
+
+  const factory CategoryEvent.storeProduct({
+    required Map<String, dynamic> body,
+  }) = StoreProduct;
+  const factory CategoryEvent.selectedCategory({
+    required int id,
+  }) = SelectedCategory;
 }

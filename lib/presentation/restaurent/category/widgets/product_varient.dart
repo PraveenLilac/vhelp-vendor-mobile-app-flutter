@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
+import 'dart:io';
+import 'package:image_picker/image_picker.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/application/bloc/category_bloc/category_bloc.dart';
-import 'package:vhelp_vendor_mobile_app_flutter/application/core/route/app_route.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/colors.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/common/button/color_custom_button.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/common/button/toogle_custom_buttom.dart';
-import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/bottom_navbar/Widgets/custom_dropdown.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/category/widgets/add_on_page.dart';
 
 class ProductVariantUi {
@@ -13,6 +13,7 @@ class ProductVariantUi {
   final TextEditingController priceController = TextEditingController();
   bool isBestSeller = false;
   bool isRecommended = false;
+  XFile? image;
 }
 
 class ProductMainForm extends StatefulWidget {
@@ -28,6 +29,7 @@ class ProductMainForm extends StatefulWidget {
   final ValueChanged<bool> onRecommendedChanged;
   final ValueChanged<bool> onBestSellerChanged;
   final ValueChanged<List<int>>? onAddonIdsChanged;
+  final ValueChanged<XFile?>? onImageChanged;
 
   const ProductMainForm({
     super.key,
@@ -43,6 +45,7 @@ class ProductMainForm extends StatefulWidget {
     required this.onRecommendedChanged,
     required this.onBestSellerChanged,
     this.onAddonIdsChanged,
+    this.onImageChanged,
   });
 
   @override
@@ -52,16 +55,26 @@ class ProductMainForm extends StatefulWidget {
 class _ProductMainFormState extends State<ProductMainForm> {
   List<String> _selectedItems = [];
   List<int> _selectedAddonIds = [];
+  XFile? _productImage;
+
+  Future<void> _pickProductImage() async {
+    final ImagePicker picker = ImagePicker();
+    final XFile? picked = await picker.pickImage(source: ImageSource.gallery);
+    if (picked != null) {
+      setState(() {
+        _productImage = picked;
+      });
+      if (widget.onImageChanged != null) {
+        widget.onImageChanged!(picked);
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<CategoryBloc, CategoryState>(
       builder: (context, state) {
         // Extract addon names and map to ids from the state
-        final List<String> availableAddons = state.addons
-            .map((addon) => addon.name ?? '')
-            .where((name) => name.isNotEmpty)
-            .toList();
         final Map<String, int> addonNameToId = {
           for (final addon in state.addons)
             if ((addon.name ?? '').isNotEmpty && addon.id != null)
@@ -75,7 +88,24 @@ class _ProductMainFormState extends State<ProductMainForm> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const ImageUploadSection(),
+              ImageUploadSection(onPick: _pickProductImage),
+              if (_productImage != null) ...[
+                const SizedBox(height: 12),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(12),
+                  child: Image.file(
+                    File(_productImage!.path),
+                    height: 140,
+                    width: double.infinity,
+                    fit: BoxFit.cover,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  _productImage!.name,
+                  style: TextStyle(color: Colors.grey[700], fontSize: 12),
+                ),
+              ],
               const SizedBox(height: 20),
               _buildTextField('Product Name', widget.productNameController),
               const SizedBox(height: 16),
@@ -95,29 +125,73 @@ class _ProductMainFormState extends State<ProductMainForm> {
                           fontWeight: FontWeight.w500,
                           color: Colors.grey[700])),
                   const SizedBox(height: 12),
-                  MultiSelectDropdown(
-                    items: availableAddons,
-                    selectedItems: _selectedItems,
-                    onSelectionChanged: (selectedList) {
-                      setState(() {
-                        _selectedItems = selectedList;
-                        _selectedAddonIds = selectedList
-                            .map((name) => addonNameToId[name])
-                            .whereType<int>()
-                            .toList();
+                  CustomButtonColor(
+                    transparent: true,
+                    buttonText: 'Choose Add-Ons',
+                    height: 50,
+                    margin: const EdgeInsets.only(
+                        right: 0, left: 0, bottom: 10, top: 2),
+                    onPressed: () async {
+                      final List<String>? picked =
+                          await Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => const CategorizedAddOnPage(),
+                        ),
+                      );
+                      if (picked != null) {
+                        setState(() {
+                          _selectedItems = picked;
+                          _selectedAddonIds = picked
+                              .map((name) => addonNameToId[name])
+                              .whereType<int>()
+                              .toList();
+                        });
                         if (widget.onAddonIdsChanged != null) {
                           widget.onAddonIdsChanged!(_selectedAddonIds);
                         }
-                        // also store selected ids in CategoryBloc state
                         context.read<CategoryBloc>().add(
                               CategoryEvent.setSelectedAddonIds(
                                 ids: _selectedAddonIds,
                               ),
                             );
-                      });
+                      }
                     },
-                    hint: 'Select add-ons',
+                    width: double.infinity,
+                    radius: 12,
+                    fontSize: 14,
+                    buttonColor: AppColors.red,
                   ),
+                  if (_selectedItems.isNotEmpty) ...[
+                    const SizedBox(height: 8),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: _selectedItems.map((item) {
+                        return Chip(
+                          label: Text(item),
+                          deleteIcon: const Icon(Icons.close, size: 18),
+                          onDeleted: () {
+                            setState(() {
+                              _selectedItems.remove(item);
+                              _selectedAddonIds = _selectedItems
+                                  .map((name) => addonNameToId[name])
+                                  .whereType<int>()
+                                  .toList();
+                            });
+                            if (widget.onAddonIdsChanged != null) {
+                              widget.onAddonIdsChanged!(_selectedAddonIds);
+                            }
+                            context.read<CategoryBloc>().add(
+                                  CategoryEvent.setSelectedAddonIds(
+                                    ids: _selectedAddonIds,
+                                  ),
+                                );
+                          },
+                          backgroundColor: Colors.blue.shade100,
+                        );
+                      }).toList(),
+                    ),
+                  ],
                 ],
               ),
               const SizedBox(height: 20),
@@ -228,7 +302,8 @@ class _ProductMainFormState extends State<ProductMainForm> {
 }
 
 class ImageUploadSection extends StatelessWidget {
-  const ImageUploadSection({super.key});
+  final VoidCallback? onPick;
+  const ImageUploadSection({super.key, this.onPick});
 
   @override
   Widget build(BuildContext context) {
@@ -272,7 +347,7 @@ class ImageUploadSection extends StatelessWidget {
             SizedBox(
               width: 120,
               child: ElevatedButton(
-                onPressed: () {/* upload action */},
+                onPressed: onPick,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.grey[100],
                   shadowColor: Colors.transparent,
@@ -300,11 +375,35 @@ class ImageUploadSection extends StatelessWidget {
   }
 }
 
-class VariantCard extends StatelessWidget {
+class VariantCard extends StatefulWidget {
   final ProductVariantUi variant;
   final VoidCallback onDelete;
 
   const VariantCard({super.key, required this.variant, required this.onDelete});
+
+  @override
+  State<VariantCard> createState() => _VariantCardState();
+}
+
+class _VariantCardState extends State<VariantCard> {
+  XFile? _image;
+
+  @override
+  void initState() {
+    super.initState();
+    _image = widget.variant.image;
+  }
+
+  Future<void> _pickVariantImage() async {
+    final ImagePicker picker = ImagePicker();
+    final XFile? picked = await picker.pickImage(source: ImageSource.gallery);
+    if (picked != null) {
+      setState(() {
+        _image = picked;
+        widget.variant.image = picked;
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -322,20 +421,32 @@ class VariantCard extends StatelessWidget {
                     fontWeight: FontWeight.w500, color: Colors.grey[700])),
             IconButton(
                 icon: Icon(Icons.close, color: Colors.grey),
-                onPressed: onDelete),
+                onPressed: widget.onDelete),
           ]),
           const SizedBox(height: 16),
-          const ImageUploadSection(),
+          ImageUploadSection(onPick: _pickVariantImage),
+          if (_image != null) ...[
+            const SizedBox(height: 12),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: Image.file(
+                File(_image!.path),
+                height: 120,
+                width: double.infinity,
+                fit: BoxFit.cover,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              _image!.name,
+              style: TextStyle(color: Colors.grey[700], fontSize: 12),
+            ),
+          ],
           const SizedBox(height: 20),
-          _buildTextField('Variant Name', variant.nameController),
+          _buildTextField('Variant Name', widget.variant.nameController),
           const SizedBox(height: 16),
-          _buildTextField('Price', variant.priceController, isPrice: true),
-          // const SizedBox(height: 20),
-          // _buildToggleOption('Best Seller', variant.isBestSeller,
-          //     (v) => variant.isBestSeller = v),
-          // const SizedBox(height: 12),
-          // _buildToggleOption('Recommended', variant.isRecommended,
-          //     (v) => variant.isRecommended = v),
+          _buildTextField('Price', widget.variant.priceController,
+              isPrice: true),
         ],
       ),
     );
@@ -416,9 +527,7 @@ class SubmitButton extends StatelessWidget {
         buttonText: "Submit",
         height: 60,
         margin: const EdgeInsets.all(5),
-        onPressed: () {
-          CustomNavigator.navigate(CategorizedAddOnPage());
-        },
+        onPressed: onPressed,
         width: double.infinity,
         radius: 16,
         fontSize: 16,

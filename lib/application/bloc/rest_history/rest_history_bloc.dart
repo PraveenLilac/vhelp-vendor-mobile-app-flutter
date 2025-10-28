@@ -1,6 +1,9 @@
 import 'package:bloc/bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/core/history/history_model.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/domain/facade/i_homedata_facade.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/domain/core/di/injection.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/domain/models/vendor_order_response.dart';
 
 part 'rest_history_event.dart';
 part 'rest_history_state.dart';
@@ -17,19 +20,41 @@ class RestHistoryBloc extends Bloc<RestHistoryEvent, RestHistoryState> {
     LoadMaidHistoryData event,
     Emitter<RestHistoryState> emit,
   ) async {
-    emit(state.copyWith(loading: true));
+    emit(state.copyWith(loading: true, errorMessage: null));
 
-    await Future.delayed(const Duration(seconds: 1)); // Simulate API delay
+    final facade = sl<IHomedataFacade>();
 
-    emit(state.copyWith(
-      loading: false,
-      completedOrders: DummyMaidOrderData.completedOrders,
-      cancelledOrders: DummyMaidOrderData.cancelledOrders,
-      filteredCompletedOrders: DummyMaidOrderData.completedOrders,
-      filteredCancelledOrders: DummyMaidOrderData.cancelledOrders,
-      tabIndex: 0,
-      searchQuery: '',
-    ));
+    // Fetch completed and cancelled initially
+    final completedRes = await facade.getVendorMyOrders(status: 'completed');
+    final cancelledRes = await facade.getVendorMyOrders(status: 'cancelled');
+
+    completedRes.fold((failure) {
+      emit(state.copyWith(
+        loading: false,
+        errorMessage: failure.errorMsg,
+      ));
+    }, (completedList) {
+      cancelledRes.fold((failure) {
+        emit(state.copyWith(
+          loading: false,
+          errorMessage: failure.errorMsg,
+        ));
+      }, (cancelledList) {
+        final completedMapped = _mapVendorOrdersToMaid(completedList);
+        final cancelledMapped = _mapVendorOrdersToMaid(cancelledList);
+
+        emit(state.copyWith(
+          loading: false,
+          completedOrders: completedMapped,
+          cancelledOrders: cancelledMapped,
+          filteredCompletedOrders: completedMapped,
+          filteredCancelledOrders: cancelledMapped,
+          tabIndex: 0,
+          searchQuery: '',
+          errorMessage: null,
+        ));
+      });
+    });
   }
 
   void _onSearchOrders(
@@ -71,5 +96,21 @@ class RestHistoryBloc extends Bloc<RestHistoryEvent, RestHistoryState> {
     Emitter<RestHistoryState> emit,
   ) {
     emit(state.copyWith(tabIndex: event.index));
+  }
+
+  List<MaidOrderModel> _mapVendorOrdersToMaid(
+      List<VendorOrderListResponse> list) {
+    return list.map((o) {
+      final orderable = o.orderable;
+      return MaidOrderModel(
+        id: (o.id ?? 0).toString(),
+        orderNumber: o.orderNumber ?? '-',
+        customerName: orderable?.user?.name ?? '-',
+        address: orderable?.shippingAddress ?? '-',
+        totalAmount: double.tryParse(orderable?.orderTotal ?? '0') ?? 0,
+        status: (orderable?.status ?? '').toLowerCase(),
+        orderDate: orderable?.orderDate ?? o.createdAt ?? DateTime.now(),
+      );
+    }).toList();
   }
 }

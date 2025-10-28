@@ -1,19 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/application/bloc/category_bloc/category_bloc.dart';
+import 'package:vhelp_vendor_mobile_app_flutter/domain/category/models/category_inner_model.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/colors.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/common/button/color_custom_button.dart';
 
 class CategorizedAddOnPage extends StatefulWidget {
   final String itemName;
-  final Map<String, List<String>> categorizedAddOns;
 
   const CategorizedAddOnPage({
     Key? key,
     this.itemName = 'New Item',
-    this.categorizedAddOns = const {
-      'Cheese': ['Extra Cheese', 'Mozzarella', 'Parmesan', 'Cheddar'],
-      'Meat': ['Pepperoni', 'Bacon', 'Sausage', 'Chicken', 'Ham'],
-      'Vegetables': ['Mushrooms', 'Onions', 'Tomatoes', 'Olives'],
-    },
   }) : super(key: key);
 
   @override
@@ -21,25 +18,22 @@ class CategorizedAddOnPage extends StatefulWidget {
 }
 
 class _CategorizedAddOnPageState extends State<CategorizedAddOnPage> {
-  List<String> selectedAddOns = [];
-  TextEditingController searchController = TextEditingController();
+  final TextEditingController searchController = TextEditingController();
   bool showSearchBar = false;
-  List<String> filteredAddOns = [];
+  List<ProductResponseModel> filteredAddOns = [];
+  final Set<int> _selectedAddonIds = {};
 
   @override
   void initState() {
     super.initState();
-    searchController.addListener(_filterAddOns);
+    // listener removed; we call _filterAddOns from onChanged with current list
   }
 
-  void _filterAddOns() {
+  void _filterAddOns(List<ProductResponseModel> allAddOns) {
     final query = searchController.text.toLowerCase();
-    final allAddOns =
-        widget.categorizedAddOns.values.expand((e) => e).toSet().toList();
-
     setState(() {
       filteredAddOns = allAddOns
-          .where((addon) => addon.toLowerCase().contains(query))
+          .where((addon) => (addon.name ?? '').toLowerCase().contains(query))
           .toList();
     });
   }
@@ -50,26 +44,18 @@ class _CategorizedAddOnPageState extends State<CategorizedAddOnPage> {
     super.dispose();
   }
 
-  void _addCustomOrSelectedAddon(String addon) {
-    if (addon.trim().isEmpty) return;
-
-    if (!selectedAddOns.contains(addon.trim())) {
-      setState(() {
-        selectedAddOns.add(addon.trim());
-        searchController.clear();
-        showSearchBar = false;
-      });
-    }
-  }
-
-  void _removeAddon(String addon) {
+  void _toggleAddon(int id) {
     setState(() {
-      selectedAddOns.remove(addon);
+      if (_selectedAddonIds.contains(id)) {
+        _selectedAddonIds.remove(id);
+      } else {
+        _selectedAddonIds.add(id);
+      }
     });
   }
 
-  void _submitAddOns() {
-    if (selectedAddOns.isEmpty) {
+  void _submitAddOns(Map<int, String> idToName) {
+    if (_selectedAddonIds.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('Please add at least one add-on'),
@@ -83,7 +69,17 @@ class _CategorizedAddOnPageState extends State<CategorizedAddOnPage> {
       return;
     }
 
-    Navigator.pop(context, selectedAddOns);
+    // Save IDs to bloc state and return names for chip display
+    context.read<CategoryBloc>().add(
+          CategoryEvent.setSelectedAddonIds(ids: _selectedAddonIds.toList()),
+        );
+    Navigator.pop(
+      context,
+      _selectedAddonIds
+          .map((id) => idToName[id] ?? '')
+          .where((n) => n.isNotEmpty)
+          .toList(),
+    );
   }
 
   @override
@@ -107,30 +103,40 @@ class _CategorizedAddOnPageState extends State<CategorizedAddOnPage> {
         ),
         centerTitle: true,
       ),
-      body: Column(
-        children: [
-          Expanded(
-            child: SingleChildScrollView(
-              child: Padding(
-                padding: EdgeInsets.all(16),
-                child: Column(
-                  children: [
-                    if (showSearchBar) _buildSearchSection(),
-                    if (selectedAddOns.isNotEmpty && !showSearchBar)
-                      _buildSelectedAddOns(),
-                    if (!showSearchBar) _buildAddButton(),
-                  ],
+      body: BlocBuilder<CategoryBloc, CategoryState>(
+        builder: (context, state) {
+          final List<ProductResponseModel> allAddOns = state.addons;
+          final Map<int, String> idToName = {
+            for (final a in allAddOns)
+              if (a.id != null && (a.name ?? '').isNotEmpty) a.id!: a.name!
+          };
+
+          return Column(
+            children: [
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Padding(
+                    padding: EdgeInsets.all(16),
+                    child: Column(
+                      children: [
+                        if (showSearchBar) _buildSearchSectionUI(allAddOns),
+                        if (_selectedAddonIds.isNotEmpty && !showSearchBar)
+                          _buildSelectedAddOnsUI(idToName),
+                        if (!showSearchBar) _buildAddButton(),
+                      ],
+                    ),
+                  ),
                 ),
               ),
-            ),
-          ),
-          _buildBottomSection(),
-        ],
+              _buildBottomSectionUI(idToName),
+            ],
+          );
+        },
       ),
     );
   }
 
-  Widget _buildSearchSection() {
+  Widget _buildSearchSectionUI(List<ProductResponseModel> allAddOns) {
     return Container(
       padding: EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -205,6 +211,7 @@ class _CategorizedAddOnPageState extends State<CategorizedAddOnPage> {
               filled: true,
               fillColor: Colors.grey[50],
             ),
+            onChanged: (_) => _filterAddOns(allAddOns),
           ),
           if (searchController.text.isNotEmpty) ...[
             SizedBox(height: 12),
@@ -217,35 +224,16 @@ class _CategorizedAddOnPageState extends State<CategorizedAddOnPage> {
               ),
               child: ListView.builder(
                 shrinkWrap: true,
-                itemCount: filteredAddOns.length + 1,
+                itemCount: filteredAddOns.length,
                 itemBuilder: (context, index) {
-                  if (index == 0 && searchController.text.trim().isNotEmpty) {
-                    // Custom addon option
-                    return ListTile(
-                      dense: true,
-                      leading:
-                          Icon(Icons.add_circle_outline, color: Colors.teal),
-                      title: Text(
-                        'Add custom: "${searchController.text.trim()}"',
-                        style: TextStyle(fontSize: 14, color: Colors.teal),
-                      ),
-                      onTap: () =>
-                          _addCustomOrSelectedAddon(searchController.text),
-                    );
-                  }
-
-                  final addonIndex = index - 1;
-                  if (addonIndex < 0 || addonIndex >= filteredAddOns.length) {
-                    return SizedBox.shrink();
-                  }
-
-                  final addon = filteredAddOns[addonIndex];
-                  final isSelected = selectedAddOns.contains(addon);
+                  final addon = filteredAddOns[index];
+                  final isSelected =
+                      addon.id != null && _selectedAddonIds.contains(addon.id);
 
                   return ListTile(
                     dense: true,
                     title: Text(
-                      addon,
+                      addon.name ?? '-',
                       style: TextStyle(
                         fontSize: 14,
                         color: isSelected ? Colors.grey[500] : Colors.black,
@@ -256,9 +244,8 @@ class _CategorizedAddOnPageState extends State<CategorizedAddOnPage> {
                     trailing: isSelected
                         ? Icon(Icons.check, color: Colors.teal, size: 20)
                         : null,
-                    onTap: isSelected
-                        ? null
-                        : () => _addCustomOrSelectedAddon(addon),
+                    onTap:
+                        addon.id == null ? null : () => _toggleAddon(addon.id!),
                   );
                 },
               ),
@@ -271,18 +258,18 @@ class _CategorizedAddOnPageState extends State<CategorizedAddOnPage> {
     );
   }
 
-  Widget _buildSelectedAddOns() {
+  Widget _buildSelectedAddOnsUI(Map<int, String> idToName) {
     return Column(
       children: [
-        ...selectedAddOns
-            .map((addon) => _buildSelectedAddonCard(addon))
+        ..._selectedAddonIds
+            .map((id) => _buildSelectedAddonCard(id, idToName[id] ?? '-'))
             .toList(),
         SizedBox(height: 20),
       ],
     );
   }
 
-  Widget _buildSelectedAddonCard(String addon) {
+  Widget _buildSelectedAddonCard(int id, String name) {
     return Container(
       margin: EdgeInsets.only(bottom: 12),
       padding: EdgeInsets.all(16),
@@ -312,7 +299,7 @@ class _CategorizedAddOnPageState extends State<CategorizedAddOnPage> {
                 ),
                 SizedBox(height: 4),
                 Text(
-                  addon,
+                  name,
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w500,
@@ -323,7 +310,7 @@ class _CategorizedAddOnPageState extends State<CategorizedAddOnPage> {
             ),
           ),
           GestureDetector(
-            onTap: () => _removeAddon(addon),
+            onTap: () => _toggleAddon(id),
             child: Container(
               padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
               decoration: BoxDecoration(
@@ -350,13 +337,9 @@ class _CategorizedAddOnPageState extends State<CategorizedAddOnPage> {
       width: double.infinity,
       child: CustomButtonColor(
         onPressed: () {
-          if (isInSearchMode && searchController.text.isNotEmpty) {
-            _addCustomOrSelectedAddon(searchController.text);
-          } else {
-            setState(() {
-              showSearchBar = true;
-            });
-          }
+          setState(() {
+            showSearchBar = true;
+          });
         },
         margin: EdgeInsets.only(right: 50, left: 50),
         radius: 16,
@@ -369,7 +352,7 @@ class _CategorizedAddOnPageState extends State<CategorizedAddOnPage> {
     );
   }
 
-  Widget _buildBottomSection() {
+  Widget _buildBottomSectionUI(Map<int, String> idToName) {
     return Container(
       padding: EdgeInsets.all(16),
       child: SafeArea(
@@ -381,7 +364,7 @@ class _CategorizedAddOnPageState extends State<CategorizedAddOnPage> {
             buttonText: "Submit",
             height: 60,
             margin: const EdgeInsets.all(5),
-            onPressed: () {},
+            onPressed: () => _submitAddOns(idToName),
             width: double.infinity,
             radius: 16,
             fontSize: 16,

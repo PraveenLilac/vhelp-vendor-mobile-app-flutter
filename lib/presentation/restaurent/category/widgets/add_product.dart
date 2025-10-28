@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/application/bloc/category_bloc/category_bloc.dart';
-import 'package:vhelp_vendor_mobile_app_flutter/domain/home/category/product_varient_model.dart';
 
-import 'package:vhelp_vendor_mobile_app_flutter/presentation/common/button/custom_button.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/app_bar/app_bar.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/presentation/restaurent/category/widgets/product_varient.dart';
 
@@ -22,19 +20,20 @@ class _ProductFormPageState extends State<ProductFormPage> {
   bool isNonVeg = false;
   bool isRecommended = false;
   bool isBestSeller = false;
- @override
+  String? productImagePath;
+  @override
   void initState() {
     super.initState();
     // Fetch products for provided category/flags
     context.read<CategoryBloc>().add(
-      const CategoryEvent.getAddons(
-        categoryId: null,
-        isRecommended: false,
-        isSpecialOffer: false,
-        isMostBooked: false,
-        isAddon: true,
-      ),
-    );
+          const CategoryEvent.getAddons(
+            categoryId: null,
+            isRecommended: false,
+            isSpecialOffer: false,
+            isMostBooked: false,
+            isAddon: true,
+          ),
+        );
   }
 
   @override
@@ -67,6 +66,8 @@ class _ProductFormPageState extends State<ProductFormPage> {
               }),
               onRecommendedChanged: (v) => setState(() => isRecommended = v),
               onBestSellerChanged: (v) => setState(() => isBestSeller = v),
+              onImageChanged: (xfile) =>
+                  setState(() => productImagePath = xfile?.path),
             ),
             SizedBox(height: 16),
             ...variants.map((variant) => VariantCard(
@@ -90,29 +91,34 @@ class _ProductFormPageState extends State<ProductFormPage> {
   }
 
   void _submitProduct() {
-    final productData = {
-      'productName': productNameController.text,
+    final bloc = context.read<CategoryBloc>();
+    final selectedAddonIds = bloc.state.selectedAddonIds;
+
+    // Build request body per API spec
+    final Map<String, dynamic> body = {
+      'id': null,
+      'category_id': bloc.state.selectedCategoryId,
+      'sub_category_id': null,
+      'name': productNameController.text,
       'description': descriptionController.text,
-      'price': priceController.text,
-      'isVeg': isVeg,
-      'isBestSeller': isBestSeller,
-      'isRecommended': isRecommended,
+      'image': productImagePath,
+      'is_veg': isVeg,
+      'is_deal': isBestSeller,
+      'is_recommended': isRecommended,
+      'is_special_offer': false,
+      'is_most_booked': false,
+      'base_shop_price': double.tryParse(priceController.text) ?? 0.0,
       'variants': variants
           .map((v) => {
+                'id': null,
                 'name': v.nameController.text,
-                'price': v.priceController.text,
-                'isBestSeller': v.isBestSeller,
-                'isRecommended': v.isRecommended,
+                'shop_price': double.tryParse(v.priceController.text) ?? 0.0,
+                'image': v.image?.path,
               })
           .toList(),
+      'addons': selectedAddonIds,
     };
 
-    print('Product Data: $productData');
-
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-          content: Text('Product submitted successfully!'),
-          backgroundColor: Colors.teal),
-    );
+    bloc.add(CategoryEvent.storeProduct(body: body));
   }
 }

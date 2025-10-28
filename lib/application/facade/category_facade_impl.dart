@@ -164,133 +164,177 @@ class CategoryFacadeImpl implements ICategoryFacade {
       ));
     }
   }
+
   @override
-Future<Either<MainFailure, String>> markOutOfStockProduct({
-  required int productHeadId,
-}) async {
-  try {
-    final prefs = await sl<SharedPreferences>();
-    final token = prefs.getString('token');
-    final serviceCode = prefs.getString('slug');
+  Future<Either<MainFailure, String>> markOutOfStockProduct({
+    required int productHeadId,
+  }) async {
+    try {
+      final prefs = await sl<SharedPreferences>();
+      final token = prefs.getString('token');
+      final serviceCode = prefs.getString('slug');
 
-    final response = await _dioClient.post(
-      Urls.markOutOfStockProduct,
-      data: {
-        'product_head_id': productHeadId,
-      },
-      options: Options(
-        headers: {
-          'Authorization': 'Bearer $token',
-          'service-code': serviceCode,
+      final response = await _dioClient.post(
+        Urls.markOutOfStockProduct,
+        data: {
+          'product_head_id': productHeadId,
         },
-      ),
-    );
+        options: Options(
+          headers: {
+            'Authorization': 'Bearer $token',
+            'service-code': serviceCode,
+          },
+        ),
+      );
 
-    if (response.statusCode == 200) {
-      final jsonData = response.data as Map<String, dynamic>;
-      if (jsonData['errorcode'] == 0) {
-        final message = jsonData['errormessage'] ?? 'Product updated successfully';
-        return Right(message); // ✅ return success message
+      if (response.statusCode == 200) {
+        final jsonData = response.data as Map<String, dynamic>;
+        if (jsonData['errorcode'] == 0) {
+          final message =
+              jsonData['errormessage'] ?? 'Product updated successfully';
+          return Right(message);
+        } else {
+          return Left(MainFailure.serverFailure(
+            errorMsg: jsonData['errormessage'] ?? 'Unknown error',
+          ));
+        }
       } else {
         return Left(MainFailure.serverFailure(
-          errorMsg: jsonData['errormessage'] ?? 'Unknown error',
+          errorMsg: 'Server error: ${response.statusCode}',
         ));
       }
-    } else {
+    } catch (e) {
+      return Left(MainFailure.serverFailure(
+        errorMsg: 'Network error: ${e.toString()}',
+      ));
+    }
+  }
+
+  @override
+  Future<Either<MainFailure, String>> storeProduct({
+    required Map<String, dynamic> body,
+  }) async {
+    try {
+      final prefs = await sl<SharedPreferences>();
+      final token = prefs.getString('token');
+      final serviceCode = prefs.getString('slug');
+
+      final response = await _dioClient.post(
+        Urls.storeProduct,
+        data: body,
+        options: Options(
+          headers: {
+            'Authorization': 'Bearer $token',
+            'service-code': serviceCode,
+          },
+        ),
+      );
+
+      if (response.statusCode == 200) {
+        final data = response.data as Map<String, dynamic>;
+        if ((data['errorcode'] ?? 1) == 0) {
+          return Right(data['errormessage']?.toString() ?? 'Success');
+        }
+        return Left(MainFailure.serverFailure(
+          errorMsg:
+              data['errormessage']?.toString() ?? 'Failed to store product',
+        ));
+      }
       return Left(MainFailure.serverFailure(
         errorMsg: 'Server error: ${response.statusCode}',
       ));
-    }
-  } catch (e) {
-    return Left(MainFailure.serverFailure(
-      errorMsg: 'Network error: ${e.toString()}',
-    ));
-  }
-}
- @override
-Future<Either<MainFailure, String>> changeStatusProduct({
-  required int productHeadId,
-}) async {
-  try {
-    final prefs = await sl<SharedPreferences>();
-    final token = prefs.getString('token');
-    final serviceCode = prefs.getString('slug');
-
-    final response = await _dioClient.post(
-      Urls.changeStatusProduct,
-      data: {
-        'product_head_id': productHeadId,
-      },
-      options: Options(
-        headers: {
-          'Authorization': 'Bearer $token',
-          'service-code': serviceCode,
-        },
-      ),
-    );
-
-    if (response.statusCode == 200) {
-      final jsonData = response.data as Map<String, dynamic>;
-      if (jsonData['errorcode'] == 0) {
-        final message = jsonData['errormessage'] ?? 'Product updated successfully';
-        return Right(message); // ✅ return success message
-      } else {
-        return Left(MainFailure.serverFailure(
-          errorMsg: jsonData['errormessage'] ?? 'Unknown error',
-        ));
-      }
-    } else {
+    } catch (e) {
       return Left(MainFailure.serverFailure(
-        errorMsg: 'Server error: ${response.statusCode}',
+        errorMsg: 'Network error: ${e.toString()}',
       ));
     }
-  } catch (e) {
-    return Left(MainFailure.serverFailure(
-      errorMsg: 'Network error: ${e.toString()}',
-    ));
   }
-}
-@override
-Future<Either<MainFailure, ProductDetailResponseModel>> getAProduct({
-  required int id,
-}) async {
-  try {
-    final prefs = await sl<SharedPreferences>();
-    final token = prefs.getString('token');
-    final serviceCode = prefs.getString('slug');
 
-    final response = await _dioClient.get(
-      Urls.getAProduct,
-      queryParameters: {'id': id},
-      options: Options(
-        headers: {
-          'Authorization': 'Bearer $token',
-          'service-code': serviceCode,
+  @override
+  Future<Either<MainFailure, String>> changeStatusProduct({
+    required int productHeadId,
+  }) async {
+    try {
+      final prefs = await sl<SharedPreferences>();
+      final token = prefs.getString('token');
+      final serviceCode = prefs.getString('slug');
+
+      final response = await _dioClient.post(
+        Urls.changeStatusProduct,
+        data: {
+          'product_head_id': productHeadId,
         },
-      ),
-    );
+        options: Options(
+          headers: {
+            'Authorization': 'Bearer $token',
+            'service-code': serviceCode,
+          },
+        ),
+      );
 
-    if (response.statusCode == 200) {
-      final data = response.data as Map<String, dynamic>;
-      if (data['errorcode'] == 0) {
-        final productDetail =
-            ProductDetailResponseModel.fromJson(data['data']);
-        return Right(productDetail);
+      if (response.statusCode == 200) {
+        final jsonData = response.data as Map<String, dynamic>;
+        if (jsonData['errorcode'] == 0) {
+          final message =
+              jsonData['errormessage'] ?? 'Product updated successfully';
+          return Right(message);
+        } else {
+          return Left(MainFailure.serverFailure(
+            errorMsg: jsonData['errormessage'] ?? 'Unknown error',
+          ));
+        }
       } else {
         return Left(MainFailure.serverFailure(
-          errorMsg: data['errormessage'] ?? 'Unknown server error',
+          errorMsg: 'Server error: ${response.statusCode}',
         ));
       }
-    } else {
+    } catch (e) {
       return Left(MainFailure.serverFailure(
-        errorMsg: 'Server error: ${response.statusCode}',
+        errorMsg: 'Network error: ${e.toString()}',
       ));
     }
-  } catch (e) {
-    return Left(MainFailure.serverFailure(
-      errorMsg: 'Network error: ${e.toString()}',
-    ));
   }
-}
 
+  @override
+  Future<Either<MainFailure, ProductDetailResponseModel>> getAProduct({
+    required int id,
+  }) async {
+    try {
+      final prefs = await sl<SharedPreferences>();
+      final token = prefs.getString('token');
+      final serviceCode = prefs.getString('slug');
+
+      final response = await _dioClient.get(
+        Urls.getAProduct,
+        queryParameters: {'id': id},
+        options: Options(
+          headers: {
+            'Authorization': 'Bearer $token',
+            'service-code': serviceCode,
+          },
+        ),
+      );
+
+      if (response.statusCode == 200) {
+        final data = response.data as Map<String, dynamic>;
+        if (data['errorcode'] == 0) {
+          final productDetail =
+              ProductDetailResponseModel.fromJson(data['data']);
+          return Right(productDetail);
+        } else {
+          return Left(MainFailure.serverFailure(
+            errorMsg: data['errormessage'] ?? 'Unknown server error',
+          ));
+        }
+      } else {
+        return Left(MainFailure.serverFailure(
+          errorMsg: 'Server error: ${response.statusCode}',
+        ));
+      }
+    } catch (e) {
+      return Left(MainFailure.serverFailure(
+        errorMsg: 'Network error: ${e.toString()}',
+      ));
+    }
+  }
 }

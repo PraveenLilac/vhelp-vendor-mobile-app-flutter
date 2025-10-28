@@ -20,10 +20,15 @@ abstract class ICategoryFacade {
     bool isAddon,
     int? addonProductHeadId,
   });
-Future<Either<MainFailure?, String>> markOutOfStockProduct({required int productHeadId});
-Future<Either<MainFailure?, String>> changeStatusProduct({required int productHeadId});
-Future<Either<MainFailure, ProductDetailResponseModel>> getAProduct({
-  required int id,
-});
+  Future<Either<MainFailure?, String>> markOutOfStockProduct(
+      {required int productHeadId});
+  Future<Either<MainFailure?, String>> changeStatusProduct(
+      {required int productHeadId});
+  Future<Either<MainFailure, ProductDetailResponseModel>> getAProduct({
+    required int id,
+  });
 
+  Future<Either<MainFailure, String>> storeProduct({
+    required Map<String, dynamic> body,
+  });
 }

@@ -42,6 +42,8 @@ mixin _$CategoryEvent {
     required TResult Function(int productHeadId) markOutOfStockProduct,
     required TResult Function(int productHeadId) changeStatusProduct,
     required TResult Function(int id) getAProduct,
+    required TResult Function(Map<String, dynamic> body) storeProduct,
+    required TResult Function(int id) selectedCategory,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -70,6 +72,8 @@ mixin _$CategoryEvent {
     TResult? Function(int productHeadId)? markOutOfStockProduct,
     TResult? Function(int productHeadId)? changeStatusProduct,
     TResult? Function(int id)? getAProduct,
+    TResult? Function(Map<String, dynamic> body)? storeProduct,
+    TResult? Function(int id)? selectedCategory,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -88,6 +92,8 @@ mixin _$CategoryEvent {
     TResult Function(int productHeadId)? markOutOfStockProduct,
     TResult Function(int productHeadId)? changeStatusProduct,
     TResult Function(int id)? getAProduct,
+    TResult Function(Map<String, dynamic> body)? storeProduct,
+    TResult Function(int id)? selectedCategory,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -105,6 +111,8 @@ mixin _$CategoryEvent {
         markOutOfStockProduct,
     required TResult Function(ChangeStatusProduct value) changeStatusProduct,
     required TResult Function(GetAProduct value) getAProduct,
+    required TResult Function(StoreProduct value) storeProduct,
+    required TResult Function(SelectedCategory value) selectedCategory,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -119,6 +127,8 @@ mixin _$CategoryEvent {
     TResult? Function(MarkOutOfStockProduct value)? markOutOfStockProduct,
     TResult? Function(ChangeStatusProduct value)? changeStatusProduct,
     TResult? Function(GetAProduct value)? getAProduct,
+    TResult? Function(StoreProduct value)? storeProduct,
+    TResult? Function(SelectedCategory value)? selectedCategory,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -133,6 +143,8 @@ mixin _$CategoryEvent {
     TResult Function(MarkOutOfStockProduct value)? markOutOfStockProduct,
     TResult Function(ChangeStatusProduct value)? changeStatusProduct,
     TResult Function(GetAProduct value)? getAProduct,
+    TResult Function(StoreProduct value)? storeProduct,
+    TResult Function(SelectedCategory value)? selectedCategory,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -224,6 +236,8 @@ class _$StartedImpl implements _Started {
     required TResult Function(int productHeadId) markOutOfStockProduct,
     required TResult Function(int productHeadId) changeStatusProduct,
     required TResult Function(int id) getAProduct,
+    required TResult Function(Map<String, dynamic> body) storeProduct,
+    required TResult Function(int id) selectedCategory,
   }) {
     return started();
   }
@@ -255,6 +269,8 @@ class _$StartedImpl implements _Started {
     TResult? Function(int productHeadId)? markOutOfStockProduct,
     TResult? Function(int productHeadId)? changeStatusProduct,
     TResult? Function(int id)? getAProduct,
+    TResult? Function(Map<String, dynamic> body)? storeProduct,
+    TResult? Function(int id)? selectedCategory,
   }) {
     return started?.call();
   }
@@ -276,6 +292,8 @@ class _$StartedImpl implements _Started {
     TResult Function(int productHeadId)? markOutOfStockProduct,
     TResult Function(int productHeadId)? changeStatusProduct,
     TResult Function(int id)? getAProduct,
+    TResult Function(Map<String, dynamic> body)? storeProduct,
+    TResult Function(int id)? selectedCategory,
     required TResult orElse(),
   }) {
     if (started != null) {
@@ -299,6 +317,8 @@ class _$StartedImpl implements _Started {
         markOutOfStockProduct,
     required TResult Function(ChangeStatusProduct value) changeStatusProduct,
     required TResult Function(GetAProduct value) getAProduct,
+    required TResult Function(StoreProduct value) storeProduct,
+    required TResult Function(SelectedCategory value) selectedCategory,
   }) {
     return started(this);
   }
@@ -316,6 +336,8 @@ class _$StartedImpl implements _Started {
     TResult? Function(MarkOutOfStockProduct value)? markOutOfStockProduct,
     TResult? Function(ChangeStatusProduct value)? changeStatusProduct,
     TResult? Function(GetAProduct value)? getAProduct,
+    TResult? Function(StoreProduct value)? storeProduct,
+    TResult? Function(SelectedCategory value)? selectedCategory,
   }) {
     return started?.call(this);
   }
@@ -333,6 +355,8 @@ class _$StartedImpl implements _Started {
     TResult Function(MarkOutOfStockProduct value)? markOutOfStockProduct,
     TResult Function(ChangeStatusProduct value)? changeStatusProduct,
     TResult Function(GetAProduct value)? getAProduct,
+    TResult Function(StoreProduct value)? storeProduct,
+    TResult Function(SelectedCategory value)? selectedCategory,
     required TResult orElse(),
   }) {
     if (started != null) {
@@ -413,6 +437,8 @@ class _$GetCategoriesByVendorImpl implements GetCategoriesByVendor {
     required TResult Function(int productHeadId) markOutOfStockProduct,
     required TResult Function(int productHeadId) changeStatusProduct,
     required TResult Function(int id) getAProduct,
+    required TResult Function(Map<String, dynamic> body) storeProduct,
+    required TResult Function(int id) selectedCategory,
   }) {
     return getCategoriesByVendor();
   }
@@ -444,6 +470,8 @@ class _$GetCategoriesByVendorImpl implements GetCategoriesByVendor {
     TResult? Function(int productHeadId)? markOutOfStockProduct,
     TResult? Function(int productHeadId)? changeStatusProduct,
     TResult? Function(int id)? getAProduct,
+    TResult? Function(Map<String, dynamic> body)? storeProduct,
+    TResult? Function(int id)? selectedCategory,
   }) {
     return getCategoriesByVendor?.call();
   }
@@ -465,6 +493,8 @@ class _$GetCategoriesByVendorImpl implements GetCategoriesByVendor {
     TResult Function(int productHeadId)? markOutOfStockProduct,
     TResult Function(int productHeadId)? changeStatusProduct,
     TResult Function(int id)? getAProduct,
+    TResult Function(Map<String, dynamic> body)? storeProduct,
+    TResult Function(int id)? selectedCategory,
     required TResult orElse(),
   }) {
     if (getCategoriesByVendor != null) {
@@ -488,6 +518,8 @@ class _$GetCategoriesByVendorImpl implements GetCategoriesByVendor {
         markOutOfStockProduct,
     required TResult Function(ChangeStatusProduct value) changeStatusProduct,
     required TResult Function(GetAProduct value) getAProduct,
+    required TResult Function(StoreProduct value) storeProduct,
+    required TResult Function(SelectedCategory value) selectedCategory,
   }) {
     return getCategoriesByVendor(this);
   }
@@ -505,6 +537,8 @@ class _$GetCategoriesByVendorImpl implements GetCategoriesByVendor {
     TResult? Function(MarkOutOfStockProduct value)? markOutOfStockProduct,
     TResult? Function(ChangeStatusProduct value)? changeStatusProduct,
     TResult? Function(GetAProduct value)? getAProduct,
+    TResult? Function(StoreProduct value)? storeProduct,
+    TResult? Function(SelectedCategory value)? selectedCategory,
   }) {
     return getCategoriesByVendor?.call(this);
   }
@@ -522,6 +556,8 @@ class _$GetCategoriesByVendorImpl implements GetCategoriesByVendor {
     TResult Function(MarkOutOfStockProduct value)? markOutOfStockProduct,
     TResult Function(ChangeStatusProduct value)? changeStatusProduct,
     TResult Function(GetAProduct value)? getAProduct,
+    TResult Function(StoreProduct value)? storeProduct,
+    TResult Function(SelectedCategory value)? selectedCategory,
     required TResult orElse(),
   }) {
     if (getCategoriesByVendor != null) {
@@ -600,6 +636,8 @@ class _$ClearCategoriesImpl implements ClearCategories {
     required TResult Function(int productHeadId) markOutOfStockProduct,
     required TResult Function(int productHeadId) changeStatusProduct,
     required TResult Function(int id) getAProduct,
+    required TResult Function(Map<String, dynamic> body) storeProduct,
+    required TResult Function(int id) selectedCategory,
   }) {
     return clearCategories();
   }
@@ -631,6 +669,8 @@ class _$ClearCategoriesImpl implements ClearCategories {
     TResult? Function(int productHeadId)? markOutOfStockProduct,
     TResult? Function(int productHeadId)? changeStatusProduct,
     TResult? Function(int id)? getAProduct,
+    TResult? Function(Map<String, dynamic> body)? storeProduct,
+    TResult? Function(int id)? selectedCategory,
   }) {
     return clearCategories?.call();
   }
@@ -652,6 +692,8 @@ class _$ClearCategoriesImpl implements ClearCategories {
     TResult Function(int productHeadId)? markOutOfStockProduct,
     TResult Function(int productHeadId)? changeStatusProduct,
     TResult Function(int id)? getAProduct,
+    TResult Function(Map<String, dynamic> body)? storeProduct,
+    TResult Function(int id)? selectedCategory,
     required TResult orElse(),
   }) {
     if (clearCategories != null) {
@@ -675,6 +717,8 @@ class _$ClearCategoriesImpl implements ClearCategories {
         markOutOfStockProduct,
     required TResult Function(ChangeStatusProduct value) changeStatusProduct,
     required TResult Function(GetAProduct value) getAProduct,
+    required TResult Function(StoreProduct value) storeProduct,
+    required TResult Function(SelectedCategory value) selectedCategory,
   }) {
     return clearCategories(this);
   }
@@ -692,6 +736,8 @@ class _$ClearCategoriesImpl implements ClearCategories {
     TResult? Function(MarkOutOfStockProduct value)? markOutOfStockProduct,
     TResult? Function(ChangeStatusProduct value)? changeStatusProduct,
     TResult? Function(GetAProduct value)? getAProduct,
+    TResult? Function(StoreProduct value)? storeProduct,
+    TResult? Function(SelectedCategory value)? selectedCategory,
   }) {
     return clearCategories?.call(this);
   }
@@ -709,6 +755,8 @@ class _$ClearCategoriesImpl implements ClearCategories {
     TResult Function(MarkOutOfStockProduct value)? markOutOfStockProduct,
     TResult Function(ChangeStatusProduct value)? changeStatusProduct,
     TResult Function(GetAProduct value)? getAProduct,
+    TResult Function(StoreProduct value)? storeProduct,
+    TResult Function(SelectedCategory value)? selectedCategory,
     required TResult orElse(),
   }) {
     if (clearCategories != null) {
@@ -822,6 +870,8 @@ class _$StoreCategoryImpl implements StoreCategory {
     required TResult Function(int productHeadId) markOutOfStockProduct,
     required TResult Function(int productHeadId) changeStatusProduct,
     required TResult Function(int id) getAProduct,
+    required TResult Function(Map<String, dynamic> body) storeProduct,
+    required TResult Function(int id) selectedCategory,
   }) {
     return storeCategory(id, title);
   }
@@ -853,6 +903,8 @@ class _$StoreCategoryImpl implements StoreCategory {
     TResult? Function(int productHeadId)? markOutOfStockProduct,
     TResult? Function(int productHeadId)? changeStatusProduct,
     TResult? Function(int id)? getAProduct,
+    TResult? Function(Map<String, dynamic> body)? storeProduct,
+    TResult? Function(int id)? selectedCategory,
   }) {
     return storeCategory?.call(id, title);
   }
@@ -874,6 +926,8 @@ class _$StoreCategoryImpl implements StoreCategory {
     TResult Function(int productHeadId)? markOutOfStockProduct,
     TResult Function(int productHeadId)? changeStatusProduct,
     TResult Function(int id)? getAProduct,
+    TResult Function(Map<String, dynamic> body)? storeProduct,
+    TResult Function(int id)? selectedCategory,
     required TResult orElse(),
   }) {
     if (storeCategory != null) {
@@ -897,6 +951,8 @@ class _$StoreCategoryImpl implements StoreCategory {
         markOutOfStockProduct,
     required TResult Function(ChangeStatusProduct value) changeStatusProduct,
     required TResult Function(GetAProduct value) getAProduct,
+    required TResult Function(StoreProduct value) storeProduct,
+    required TResult Function(SelectedCategory value) selectedCategory,
   }) {
     return storeCategory(this);
   }
@@ -914,6 +970,8 @@ class _$StoreCategoryImpl implements StoreCategory {
     TResult? Function(MarkOutOfStockProduct value)? markOutOfStockProduct,
     TResult? Function(ChangeStatusProduct value)? changeStatusProduct,
     TResult? Function(GetAProduct value)? getAProduct,
+    TResult? Function(StoreProduct value)? storeProduct,
+    TResult? Function(SelectedCategory value)? selectedCategory,
   }) {
     return storeCategory?.call(this);
   }
@@ -931,6 +989,8 @@ class _$StoreCategoryImpl implements StoreCategory {
     TResult Function(MarkOutOfStockProduct value)? markOutOfStockProduct,
     TResult Function(ChangeStatusProduct value)? changeStatusProduct,
     TResult Function(GetAProduct value)? getAProduct,
+    TResult Function(StoreProduct value)? storeProduct,
+    TResult Function(SelectedCategory value)? selectedCategory,
     required TResult orElse(),
   }) {
     if (storeCategory != null) {
@@ -1104,6 +1164,8 @@ class _$GetProductsImpl implements GetProducts {
     required TResult Function(int productHeadId) markOutOfStockProduct,
     required TResult Function(int productHeadId) changeStatusProduct,
     required TResult Function(int id) getAProduct,
+    required TResult Function(Map<String, dynamic> body) storeProduct,
+    required TResult Function(int id) selectedCategory,
   }) {
     return getProducts(categoryId, isRecommended, isSpecialOffer, isMostBooked,
         isAddon, addonProductHeadId);
@@ -1136,6 +1198,8 @@ class _$GetProductsImpl implements GetProducts {
     TResult? Function(int productHeadId)? markOutOfStockProduct,
     TResult? Function(int productHeadId)? changeStatusProduct,
     TResult? Function(int id)? getAProduct,
+    TResult? Function(Map<String, dynamic> body)? storeProduct,
+    TResult? Function(int id)? selectedCategory,
   }) {
     return getProducts?.call(categoryId, isRecommended, isSpecialOffer,
         isMostBooked, isAddon, addonProductHeadId);
@@ -1158,6 +1222,8 @@ class _$GetProductsImpl implements GetProducts {
     TResult Function(int productHeadId)? markOutOfStockProduct,
     TResult Function(int productHeadId)? changeStatusProduct,
     TResult Function(int id)? getAProduct,
+    TResult Function(Map<String, dynamic> body)? storeProduct,
+    TResult Function(int id)? selectedCategory,
     required TResult orElse(),
   }) {
     if (getProducts != null) {
@@ -1182,6 +1248,8 @@ class _$GetProductsImpl implements GetProducts {
         markOutOfStockProduct,
     required TResult Function(ChangeStatusProduct value) changeStatusProduct,
     required TResult Function(GetAProduct value) getAProduct,
+    required TResult Function(StoreProduct value) storeProduct,
+    required TResult Function(SelectedCategory value) selectedCategory,
   }) {
     return getProducts(this);
   }
@@ -1199,6 +1267,8 @@ class _$GetProductsImpl implements GetProducts {
     TResult? Function(MarkOutOfStockProduct value)? markOutOfStockProduct,
     TResult? Function(ChangeStatusProduct value)? changeStatusProduct,
     TResult? Function(GetAProduct value)? getAProduct,
+    TResult? Function(StoreProduct value)? storeProduct,
+    TResult? Function(SelectedCategory value)? selectedCategory,
   }) {
     return getProducts?.call(this);
   }
@@ -1216,6 +1286,8 @@ class _$GetProductsImpl implements GetProducts {
     TResult Function(MarkOutOfStockProduct value)? markOutOfStockProduct,
     TResult Function(ChangeStatusProduct value)? changeStatusProduct,
     TResult Function(GetAProduct value)? getAProduct,
+    TResult Function(StoreProduct value)? storeProduct,
+    TResult Function(SelectedCategory value)? selectedCategory,
     required TResult orElse(),
   }) {
     if (getProducts != null) {
@@ -1398,6 +1470,8 @@ class _$GetAddonsImpl implements GetAddons {
     required TResult Function(int productHeadId) markOutOfStockProduct,
     required TResult Function(int productHeadId) changeStatusProduct,
     required TResult Function(int id) getAProduct,
+    required TResult Function(Map<String, dynamic> body) storeProduct,
+    required TResult Function(int id) selectedCategory,
   }) {
     return getAddons(categoryId, isRecommended, isSpecialOffer, isMostBooked,
         isAddon, addonProductHeadId);
@@ -1430,6 +1504,8 @@ class _$GetAddonsImpl implements GetAddons {
     TResult? Function(int productHeadId)? markOutOfStockProduct,
     TResult? Function(int productHeadId)? changeStatusProduct,
     TResult? Function(int id)? getAProduct,
+    TResult? Function(Map<String, dynamic> body)? storeProduct,
+    TResult? Function(int id)? selectedCategory,
   }) {
     return getAddons?.call(categoryId, isRecommended, isSpecialOffer,
         isMostBooked, isAddon, addonProductHeadId);
@@ -1452,6 +1528,8 @@ class _$GetAddonsImpl implements GetAddons {
     TResult Function(int productHeadId)? markOutOfStockProduct,
     TResult Function(int productHeadId)? changeStatusProduct,
     TResult Function(int id)? getAProduct,
+    TResult Function(Map<String, dynamic> body)? storeProduct,
+    TResult Function(int id)? selectedCategory,
     required TResult orElse(),
   }) {
     if (getAddons != null) {
@@ -1476,6 +1554,8 @@ class _$GetAddonsImpl implements GetAddons {
         markOutOfStockProduct,
     required TResult Function(ChangeStatusProduct value) changeStatusProduct,
     required TResult Function(GetAProduct value) getAProduct,
+    required TResult Function(StoreProduct value) storeProduct,
+    required TResult Function(SelectedCategory value) selectedCategory,
   }) {
     return getAddons(this);
   }
@@ -1493,6 +1573,8 @@ class _$GetAddonsImpl implements GetAddons {
     TResult? Function(MarkOutOfStockProduct value)? markOutOfStockProduct,
     TResult? Function(ChangeStatusProduct value)? changeStatusProduct,
     TResult? Function(GetAProduct value)? getAProduct,
+    TResult? Function(StoreProduct value)? storeProduct,
+    TResult? Function(SelectedCategory value)? selectedCategory,
   }) {
     return getAddons?.call(this);
   }
@@ -1510,6 +1592,8 @@ class _$GetAddonsImpl implements GetAddons {
     TResult Function(MarkOutOfStockProduct value)? markOutOfStockProduct,
     TResult Function(ChangeStatusProduct value)? changeStatusProduct,
     TResult Function(GetAProduct value)? getAProduct,
+    TResult Function(StoreProduct value)? storeProduct,
+    TResult Function(SelectedCategory value)? selectedCategory,
     required TResult orElse(),
   }) {
     if (getAddons != null) {
@@ -1641,6 +1725,8 @@ class _$SetSelectedAddonIdsImpl implements SetSelectedAddonIds {
     required TResult Function(int productHeadId) markOutOfStockProduct,
     required TResult Function(int productHeadId) changeStatusProduct,
     required TResult Function(int id) getAProduct,
+    required TResult Function(Map<String, dynamic> body) storeProduct,
+    required TResult Function(int id) selectedCategory,
   }) {
     return setSelectedAddonIds(ids);
   }
@@ -1672,6 +1758,8 @@ class _$SetSelectedAddonIdsImpl implements SetSelectedAddonIds {
     TResult? Function(int productHeadId)? markOutOfStockProduct,
     TResult? Function(int productHeadId)? changeStatusProduct,
     TResult? Function(int id)? getAProduct,
+    TResult? Function(Map<String, dynamic> body)? storeProduct,
+    TResult? Function(int id)? selectedCategory,
   }) {
     return setSelectedAddonIds?.call(ids);
   }
@@ -1693,6 +1781,8 @@ class _$SetSelectedAddonIdsImpl implements SetSelectedAddonIds {
     TResult Function(int productHeadId)? markOutOfStockProduct,
     TResult Function(int productHeadId)? changeStatusProduct,
     TResult Function(int id)? getAProduct,
+    TResult Function(Map<String, dynamic> body)? storeProduct,
+    TResult Function(int id)? selectedCategory,
     required TResult orElse(),
   }) {
     if (setSelectedAddonIds != null) {
@@ -1716,6 +1806,8 @@ class _$SetSelectedAddonIdsImpl implements SetSelectedAddonIds {
         markOutOfStockProduct,
     required TResult Function(ChangeStatusProduct value) changeStatusProduct,
     required TResult Function(GetAProduct value) getAProduct,
+    required TResult Function(StoreProduct value) storeProduct,
+    required TResult Function(SelectedCategory value) selectedCategory,
   }) {
     return setSelectedAddonIds(this);
   }
@@ -1733,6 +1825,8 @@ class _$SetSelectedAddonIdsImpl implements SetSelectedAddonIds {
     TResult? Function(MarkOutOfStockProduct value)? markOutOfStockProduct,
     TResult? Function(ChangeStatusProduct value)? changeStatusProduct,
     TResult? Function(GetAProduct value)? getAProduct,
+    TResult? Function(StoreProduct value)? storeProduct,
+    TResult? Function(SelectedCategory value)? selectedCategory,
   }) {
     return setSelectedAddonIds?.call(this);
   }
@@ -1750,6 +1844,8 @@ class _$SetSelectedAddonIdsImpl implements SetSelectedAddonIds {
     TResult Function(MarkOutOfStockProduct value)? markOutOfStockProduct,
     TResult Function(ChangeStatusProduct value)? changeStatusProduct,
     TResult Function(GetAProduct value)? getAProduct,
+    TResult Function(StoreProduct value)? storeProduct,
+    TResult Function(SelectedCategory value)? selectedCategory,
     required TResult orElse(),
   }) {
     if (setSelectedAddonIds != null) {
@@ -1867,6 +1963,8 @@ class _$MarkOutOfStockProductImpl implements MarkOutOfStockProduct {
     required TResult Function(int productHeadId) markOutOfStockProduct,
     required TResult Function(int productHeadId) changeStatusProduct,
     required TResult Function(int id) getAProduct,
+    required TResult Function(Map<String, dynamic> body) storeProduct,
+    required TResult Function(int id) selectedCategory,
   }) {
     return markOutOfStockProduct(productHeadId);
   }
@@ -1898,6 +1996,8 @@ class _$MarkOutOfStockProductImpl implements MarkOutOfStockProduct {
     TResult? Function(int productHeadId)? markOutOfStockProduct,
     TResult? Function(int productHeadId)? changeStatusProduct,
     TResult? Function(int id)? getAProduct,
+    TResult? Function(Map<String, dynamic> body)? storeProduct,
+    TResult? Function(int id)? selectedCategory,
   }) {
     return markOutOfStockProduct?.call(productHeadId);
   }
@@ -1919,6 +2019,8 @@ class _$MarkOutOfStockProductImpl implements MarkOutOfStockProduct {
     TResult Function(int productHeadId)? markOutOfStockProduct,
     TResult Function(int productHeadId)? changeStatusProduct,
     TResult Function(int id)? getAProduct,
+    TResult Function(Map<String, dynamic> body)? storeProduct,
+    TResult Function(int id)? selectedCategory,
     required TResult orElse(),
   }) {
     if (markOutOfStockProduct != null) {
@@ -1942,6 +2044,8 @@ class _$MarkOutOfStockProductImpl implements MarkOutOfStockProduct {
         markOutOfStockProduct,
     required TResult Function(ChangeStatusProduct value) changeStatusProduct,
     required TResult Function(GetAProduct value) getAProduct,
+    required TResult Function(StoreProduct value) storeProduct,
+    required TResult Function(SelectedCategory value) selectedCategory,
   }) {
     return markOutOfStockProduct(this);
   }
@@ -1959,6 +2063,8 @@ class _$MarkOutOfStockProductImpl implements MarkOutOfStockProduct {
     TResult? Function(MarkOutOfStockProduct value)? markOutOfStockProduct,
     TResult? Function(ChangeStatusProduct value)? changeStatusProduct,
     TResult? Function(GetAProduct value)? getAProduct,
+    TResult? Function(StoreProduct value)? storeProduct,
+    TResult? Function(SelectedCategory value)? selectedCategory,
   }) {
     return markOutOfStockProduct?.call(this);
   }
@@ -1976,6 +2082,8 @@ class _$MarkOutOfStockProductImpl implements MarkOutOfStockProduct {
     TResult Function(MarkOutOfStockProduct value)? markOutOfStockProduct,
     TResult Function(ChangeStatusProduct value)? changeStatusProduct,
     TResult Function(GetAProduct value)? getAProduct,
+    TResult Function(StoreProduct value)? storeProduct,
+    TResult Function(SelectedCategory value)? selectedCategory,
     required TResult orElse(),
   }) {
     if (markOutOfStockProduct != null) {
@@ -2092,6 +2200,8 @@ class _$ChangeStatusProductImpl implements ChangeStatusProduct {
     required TResult Function(int productHeadId) markOutOfStockProduct,
     required TResult Function(int productHeadId) changeStatusProduct,
     required TResult Function(int id) getAProduct,
+    required TResult Function(Map<String, dynamic> body) storeProduct,
+    required TResult Function(int id) selectedCategory,
   }) {
     return changeStatusProduct(productHeadId);
   }
@@ -2123,6 +2233,8 @@ class _$ChangeStatusProductImpl implements ChangeStatusProduct {
     TResult? Function(int productHeadId)? markOutOfStockProduct,
     TResult? Function(int productHeadId)? changeStatusProduct,
     TResult? Function(int id)? getAProduct,
+    TResult? Function(Map<String, dynamic> body)? storeProduct,
+    TResult? Function(int id)? selectedCategory,
   }) {
     return changeStatusProduct?.call(productHeadId);
   }
@@ -2144,6 +2256,8 @@ class _$ChangeStatusProductImpl implements ChangeStatusProduct {
     TResult Function(int productHeadId)? markOutOfStockProduct,
     TResult Function(int productHeadId)? changeStatusProduct,
     TResult Function(int id)? getAProduct,
+    TResult Function(Map<String, dynamic> body)? storeProduct,
+    TResult Function(int id)? selectedCategory,
     required TResult orElse(),
   }) {
     if (changeStatusProduct != null) {
@@ -2167,6 +2281,8 @@ class _$ChangeStatusProductImpl implements ChangeStatusProduct {
         markOutOfStockProduct,
     required TResult Function(ChangeStatusProduct value) changeStatusProduct,
     required TResult Function(GetAProduct value) getAProduct,
+    required TResult Function(StoreProduct value) storeProduct,
+    required TResult Function(SelectedCategory value) selectedCategory,
   }) {
     return changeStatusProduct(this);
   }
@@ -2184,6 +2300,8 @@ class _$ChangeStatusProductImpl implements ChangeStatusProduct {
     TResult? Function(MarkOutOfStockProduct value)? markOutOfStockProduct,
     TResult? Function(ChangeStatusProduct value)? changeStatusProduct,
     TResult? Function(GetAProduct value)? getAProduct,
+    TResult? Function(StoreProduct value)? storeProduct,
+    TResult? Function(SelectedCategory value)? selectedCategory,
   }) {
     return changeStatusProduct?.call(this);
   }
@@ -2201,6 +2319,8 @@ class _$ChangeStatusProductImpl implements ChangeStatusProduct {
     TResult Function(MarkOutOfStockProduct value)? markOutOfStockProduct,
     TResult Function(ChangeStatusProduct value)? changeStatusProduct,
     TResult Function(GetAProduct value)? getAProduct,
+    TResult Function(StoreProduct value)? storeProduct,
+    TResult Function(SelectedCategory value)? selectedCategory,
     required TResult orElse(),
   }) {
     if (changeStatusProduct != null) {
@@ -2315,6 +2435,8 @@ class _$GetAProductImpl implements GetAProduct {
     required TResult Function(int productHeadId) markOutOfStockProduct,
     required TResult Function(int productHeadId) changeStatusProduct,
     required TResult Function(int id) getAProduct,
+    required TResult Function(Map<String, dynamic> body) storeProduct,
+    required TResult Function(int id) selectedCategory,
   }) {
     return getAProduct(id);
   }
@@ -2346,6 +2468,8 @@ class _$GetAProductImpl implements GetAProduct {
     TResult? Function(int productHeadId)? markOutOfStockProduct,
     TResult? Function(int productHeadId)? changeStatusProduct,
     TResult? Function(int id)? getAProduct,
+    TResult? Function(Map<String, dynamic> body)? storeProduct,
+    TResult? Function(int id)? selectedCategory,
   }) {
     return getAProduct?.call(id);
   }
@@ -2367,6 +2491,8 @@ class _$GetAProductImpl implements GetAProduct {
     TResult Function(int productHeadId)? markOutOfStockProduct,
     TResult Function(int productHeadId)? changeStatusProduct,
     TResult Function(int id)? getAProduct,
+    TResult Function(Map<String, dynamic> body)? storeProduct,
+    TResult Function(int id)? selectedCategory,
     required TResult orElse(),
   }) {
     if (getAProduct != null) {
@@ -2390,6 +2516,8 @@ class _$GetAProductImpl implements GetAProduct {
         markOutOfStockProduct,
     required TResult Function(ChangeStatusProduct value) changeStatusProduct,
     required TResult Function(GetAProduct value) getAProduct,
+    required TResult Function(StoreProduct value) storeProduct,
+    required TResult Function(SelectedCategory value) selectedCategory,
   }) {
     return getAProduct(this);
   }
@@ -2407,6 +2535,8 @@ class _$GetAProductImpl implements GetAProduct {
     TResult? Function(MarkOutOfStockProduct value)? markOutOfStockProduct,
     TResult? Function(ChangeStatusProduct value)? changeStatusProduct,
     TResult? Function(GetAProduct value)? getAProduct,
+    TResult? Function(StoreProduct value)? storeProduct,
+    TResult? Function(SelectedCategory value)? selectedCategory,
   }) {
     return getAProduct?.call(this);
   }
@@ -2424,6 +2554,8 @@ class _$GetAProductImpl implements GetAProduct {
     TResult Function(MarkOutOfStockProduct value)? markOutOfStockProduct,
     TResult Function(ChangeStatusProduct value)? changeStatusProduct,
     TResult Function(GetAProduct value)? getAProduct,
+    TResult Function(StoreProduct value)? storeProduct,
+    TResult Function(SelectedCategory value)? selectedCategory,
     required TResult orElse(),
   }) {
     if (getAProduct != null) {
@@ -2446,6 +2578,484 @@ abstract class GetAProduct implements CategoryEvent {
 }
 
 /// @nodoc
+abstract class _$$StoreProductImplCopyWith<$Res> {
+  factory _$$StoreProductImplCopyWith(
+          _$StoreProductImpl value, $Res Function(_$StoreProductImpl) then) =
+      __$$StoreProductImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({Map<String, dynamic> body});
+}
+
+/// @nodoc
+class __$$StoreProductImplCopyWithImpl<$Res>
+    extends _$CategoryEventCopyWithImpl<$Res, _$StoreProductImpl>
+    implements _$$StoreProductImplCopyWith<$Res> {
+  __$$StoreProductImplCopyWithImpl(
+      _$StoreProductImpl _value, $Res Function(_$StoreProductImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of CategoryEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? body = null,
+  }) {
+    return _then(_$StoreProductImpl(
+      body: null == body
+          ? _value._body
+          : body // ignore: cast_nullable_to_non_nullable
+              as Map<String, dynamic>,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$StoreProductImpl implements StoreProduct {
+  const _$StoreProductImpl({required final Map<String, dynamic> body})
+      : _body = body;
+
+  final Map<String, dynamic> _body;
+  @override
+  Map<String, dynamic> get body {
+    if (_body is EqualUnmodifiableMapView) return _body;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableMapView(_body);
+  }
+
+  @override
+  String toString() {
+    return 'CategoryEvent.storeProduct(body: $body)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$StoreProductImpl &&
+            const DeepCollectionEquality().equals(other._body, _body));
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, const DeepCollectionEquality().hash(_body));
+
+  /// Create a copy of CategoryEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$StoreProductImplCopyWith<_$StoreProductImpl> get copyWith =>
+      __$$StoreProductImplCopyWithImpl<_$StoreProductImpl>(this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() started,
+    required TResult Function() getCategoriesByVendor,
+    required TResult Function() clearCategories,
+    required TResult Function(int? id, String title) storeCategory,
+    required TResult Function(
+            int? categoryId,
+            bool? isRecommended,
+            bool? isSpecialOffer,
+            bool? isMostBooked,
+            bool? isAddon,
+            int? addonProductHeadId)
+        getProducts,
+    required TResult Function(
+            int? categoryId,
+            bool? isRecommended,
+            bool? isSpecialOffer,
+            bool? isMostBooked,
+            bool? isAddon,
+            int? addonProductHeadId)
+        getAddons,
+    required TResult Function(List<int> ids) setSelectedAddonIds,
+    required TResult Function(int productHeadId) markOutOfStockProduct,
+    required TResult Function(int productHeadId) changeStatusProduct,
+    required TResult Function(int id) getAProduct,
+    required TResult Function(Map<String, dynamic> body) storeProduct,
+    required TResult Function(int id) selectedCategory,
+  }) {
+    return storeProduct(body);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? started,
+    TResult? Function()? getCategoriesByVendor,
+    TResult? Function()? clearCategories,
+    TResult? Function(int? id, String title)? storeCategory,
+    TResult? Function(
+            int? categoryId,
+            bool? isRecommended,
+            bool? isSpecialOffer,
+            bool? isMostBooked,
+            bool? isAddon,
+            int? addonProductHeadId)?
+        getProducts,
+    TResult? Function(
+            int? categoryId,
+            bool? isRecommended,
+            bool? isSpecialOffer,
+            bool? isMostBooked,
+            bool? isAddon,
+            int? addonProductHeadId)?
+        getAddons,
+    TResult? Function(List<int> ids)? setSelectedAddonIds,
+    TResult? Function(int productHeadId)? markOutOfStockProduct,
+    TResult? Function(int productHeadId)? changeStatusProduct,
+    TResult? Function(int id)? getAProduct,
+    TResult? Function(Map<String, dynamic> body)? storeProduct,
+    TResult? Function(int id)? selectedCategory,
+  }) {
+    return storeProduct?.call(body);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? started,
+    TResult Function()? getCategoriesByVendor,
+    TResult Function()? clearCategories,
+    TResult Function(int? id, String title)? storeCategory,
+    TResult Function(int? categoryId, bool? isRecommended, bool? isSpecialOffer,
+            bool? isMostBooked, bool? isAddon, int? addonProductHeadId)?
+        getProducts,
+    TResult Function(int? categoryId, bool? isRecommended, bool? isSpecialOffer,
+            bool? isMostBooked, bool? isAddon, int? addonProductHeadId)?
+        getAddons,
+    TResult Function(List<int> ids)? setSelectedAddonIds,
+    TResult Function(int productHeadId)? markOutOfStockProduct,
+    TResult Function(int productHeadId)? changeStatusProduct,
+    TResult Function(int id)? getAProduct,
+    TResult Function(Map<String, dynamic> body)? storeProduct,
+    TResult Function(int id)? selectedCategory,
+    required TResult orElse(),
+  }) {
+    if (storeProduct != null) {
+      return storeProduct(body);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Started value) started,
+    required TResult Function(GetCategoriesByVendor value)
+        getCategoriesByVendor,
+    required TResult Function(ClearCategories value) clearCategories,
+    required TResult Function(StoreCategory value) storeCategory,
+    required TResult Function(GetProducts value) getProducts,
+    required TResult Function(GetAddons value) getAddons,
+    required TResult Function(SetSelectedAddonIds value) setSelectedAddonIds,
+    required TResult Function(MarkOutOfStockProduct value)
+        markOutOfStockProduct,
+    required TResult Function(ChangeStatusProduct value) changeStatusProduct,
+    required TResult Function(GetAProduct value) getAProduct,
+    required TResult Function(StoreProduct value) storeProduct,
+    required TResult Function(SelectedCategory value) selectedCategory,
+  }) {
+    return storeProduct(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Started value)? started,
+    TResult? Function(GetCategoriesByVendor value)? getCategoriesByVendor,
+    TResult? Function(ClearCategories value)? clearCategories,
+    TResult? Function(StoreCategory value)? storeCategory,
+    TResult? Function(GetProducts value)? getProducts,
+    TResult? Function(GetAddons value)? getAddons,
+    TResult? Function(SetSelectedAddonIds value)? setSelectedAddonIds,
+    TResult? Function(MarkOutOfStockProduct value)? markOutOfStockProduct,
+    TResult? Function(ChangeStatusProduct value)? changeStatusProduct,
+    TResult? Function(GetAProduct value)? getAProduct,
+    TResult? Function(StoreProduct value)? storeProduct,
+    TResult? Function(SelectedCategory value)? selectedCategory,
+  }) {
+    return storeProduct?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Started value)? started,
+    TResult Function(GetCategoriesByVendor value)? getCategoriesByVendor,
+    TResult Function(ClearCategories value)? clearCategories,
+    TResult Function(StoreCategory value)? storeCategory,
+    TResult Function(GetProducts value)? getProducts,
+    TResult Function(GetAddons value)? getAddons,
+    TResult Function(SetSelectedAddonIds value)? setSelectedAddonIds,
+    TResult Function(MarkOutOfStockProduct value)? markOutOfStockProduct,
+    TResult Function(ChangeStatusProduct value)? changeStatusProduct,
+    TResult Function(GetAProduct value)? getAProduct,
+    TResult Function(StoreProduct value)? storeProduct,
+    TResult Function(SelectedCategory value)? selectedCategory,
+    required TResult orElse(),
+  }) {
+    if (storeProduct != null) {
+      return storeProduct(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class StoreProduct implements CategoryEvent {
+  const factory StoreProduct({required final Map<String, dynamic> body}) =
+      _$StoreProductImpl;
+
+  Map<String, dynamic> get body;
+
+  /// Create a copy of CategoryEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$StoreProductImplCopyWith<_$StoreProductImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$SelectedCategoryImplCopyWith<$Res> {
+  factory _$$SelectedCategoryImplCopyWith(_$SelectedCategoryImpl value,
+          $Res Function(_$SelectedCategoryImpl) then) =
+      __$$SelectedCategoryImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({int id});
+}
+
+/// @nodoc
+class __$$SelectedCategoryImplCopyWithImpl<$Res>
+    extends _$CategoryEventCopyWithImpl<$Res, _$SelectedCategoryImpl>
+    implements _$$SelectedCategoryImplCopyWith<$Res> {
+  __$$SelectedCategoryImplCopyWithImpl(_$SelectedCategoryImpl _value,
+      $Res Function(_$SelectedCategoryImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of CategoryEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+  }) {
+    return _then(_$SelectedCategoryImpl(
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as int,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$SelectedCategoryImpl implements SelectedCategory {
+  const _$SelectedCategoryImpl({required this.id});
+
+  @override
+  final int id;
+
+  @override
+  String toString() {
+    return 'CategoryEvent.selectedCategory(id: $id)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$SelectedCategoryImpl &&
+            (identical(other.id, id) || other.id == id));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, id);
+
+  /// Create a copy of CategoryEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$SelectedCategoryImplCopyWith<_$SelectedCategoryImpl> get copyWith =>
+      __$$SelectedCategoryImplCopyWithImpl<_$SelectedCategoryImpl>(
+          this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() started,
+    required TResult Function() getCategoriesByVendor,
+    required TResult Function() clearCategories,
+    required TResult Function(int? id, String title) storeCategory,
+    required TResult Function(
+            int? categoryId,
+            bool? isRecommended,
+            bool? isSpecialOffer,
+            bool? isMostBooked,
+            bool? isAddon,
+            int? addonProductHeadId)
+        getProducts,
+    required TResult Function(
+            int? categoryId,
+            bool? isRecommended,
+            bool? isSpecialOffer,
+            bool? isMostBooked,
+            bool? isAddon,
+            int? addonProductHeadId)
+        getAddons,
+    required TResult Function(List<int> ids) setSelectedAddonIds,
+    required TResult Function(int productHeadId) markOutOfStockProduct,
+    required TResult Function(int productHeadId) changeStatusProduct,
+    required TResult Function(int id) getAProduct,
+    required TResult Function(Map<String, dynamic> body) storeProduct,
+    required TResult Function(int id) selectedCategory,
+  }) {
+    return selectedCategory(id);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? started,
+    TResult? Function()? getCategoriesByVendor,
+    TResult? Function()? clearCategories,
+    TResult? Function(int? id, String title)? storeCategory,
+    TResult? Function(
+            int? categoryId,
+            bool? isRecommended,
+            bool? isSpecialOffer,
+            bool? isMostBooked,
+            bool? isAddon,
+            int? addonProductHeadId)?
+        getProducts,
+    TResult? Function(
+            int? categoryId,
+            bool? isRecommended,
+            bool? isSpecialOffer,
+            bool? isMostBooked,
+            bool? isAddon,
+            int? addonProductHeadId)?
+        getAddons,
+    TResult? Function(List<int> ids)? setSelectedAddonIds,
+    TResult? Function(int productHeadId)? markOutOfStockProduct,
+    TResult? Function(int productHeadId)? changeStatusProduct,
+    TResult? Function(int id)? getAProduct,
+    TResult? Function(Map<String, dynamic> body)? storeProduct,
+    TResult? Function(int id)? selectedCategory,
+  }) {
+    return selectedCategory?.call(id);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? started,
+    TResult Function()? getCategoriesByVendor,
+    TResult Function()? clearCategories,
+    TResult Function(int? id, String title)? storeCategory,
+    TResult Function(int? categoryId, bool? isRecommended, bool? isSpecialOffer,
+            bool? isMostBooked, bool? isAddon, int? addonProductHeadId)?
+        getProducts,
+    TResult Function(int? categoryId, bool? isRecommended, bool? isSpecialOffer,
+            bool? isMostBooked, bool? isAddon, int? addonProductHeadId)?
+        getAddons,
+    TResult Function(List<int> ids)? setSelectedAddonIds,
+    TResult Function(int productHeadId)? markOutOfStockProduct,
+    TResult Function(int productHeadId)? changeStatusProduct,
+    TResult Function(int id)? getAProduct,
+    TResult Function(Map<String, dynamic> body)? storeProduct,
+    TResult Function(int id)? selectedCategory,
+    required TResult orElse(),
+  }) {
+    if (selectedCategory != null) {
+      return selectedCategory(id);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Started value) started,
+    required TResult Function(GetCategoriesByVendor value)
+        getCategoriesByVendor,
+    required TResult Function(ClearCategories value) clearCategories,
+    required TResult Function(StoreCategory value) storeCategory,
+    required TResult Function(GetProducts value) getProducts,
+    required TResult Function(GetAddons value) getAddons,
+    required TResult Function(SetSelectedAddonIds value) setSelectedAddonIds,
+    required TResult Function(MarkOutOfStockProduct value)
+        markOutOfStockProduct,
+    required TResult Function(ChangeStatusProduct value) changeStatusProduct,
+    required TResult Function(GetAProduct value) getAProduct,
+    required TResult Function(StoreProduct value) storeProduct,
+    required TResult Function(SelectedCategory value) selectedCategory,
+  }) {
+    return selectedCategory(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Started value)? started,
+    TResult? Function(GetCategoriesByVendor value)? getCategoriesByVendor,
+    TResult? Function(ClearCategories value)? clearCategories,
+    TResult? Function(StoreCategory value)? storeCategory,
+    TResult? Function(GetProducts value)? getProducts,
+    TResult? Function(GetAddons value)? getAddons,
+    TResult? Function(SetSelectedAddonIds value)? setSelectedAddonIds,
+    TResult? Function(MarkOutOfStockProduct value)? markOutOfStockProduct,
+    TResult? Function(ChangeStatusProduct value)? changeStatusProduct,
+    TResult? Function(GetAProduct value)? getAProduct,
+    TResult? Function(StoreProduct value)? storeProduct,
+    TResult? Function(SelectedCategory value)? selectedCategory,
+  }) {
+    return selectedCategory?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Started value)? started,
+    TResult Function(GetCategoriesByVendor value)? getCategoriesByVendor,
+    TResult Function(ClearCategories value)? clearCategories,
+    TResult Function(StoreCategory value)? storeCategory,
+    TResult Function(GetProducts value)? getProducts,
+    TResult Function(GetAddons value)? getAddons,
+    TResult Function(SetSelectedAddonIds value)? setSelectedAddonIds,
+    TResult Function(MarkOutOfStockProduct value)? markOutOfStockProduct,
+    TResult Function(ChangeStatusProduct value)? changeStatusProduct,
+    TResult Function(GetAProduct value)? getAProduct,
+    TResult Function(StoreProduct value)? storeProduct,
+    TResult Function(SelectedCategory value)? selectedCategory,
+    required TResult orElse(),
+  }) {
+    if (selectedCategory != null) {
+      return selectedCategory(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class SelectedCategory implements CategoryEvent {
+  const factory SelectedCategory({required final int id}) =
+      _$SelectedCategoryImpl;
+
+  int get id;
+
+  /// Create a copy of CategoryEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$SelectedCategoryImplCopyWith<_$SelectedCategoryImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
 mixin _$CategoryState {
   CategoryStatus get categoryStatus => throw _privateConstructorUsedError;
   CategoryStatusInner get categoryStatusInner =>
@@ -2461,6 +3071,7 @@ mixin _$CategoryState {
       throw _privateConstructorUsedError;
   IsChangeStatusProduct get isChangeStatusProduct =>
       throw _privateConstructorUsedError;
+  int? get selectedCategoryId => throw _privateConstructorUsedError;
   String? get errorMessage => throw _privateConstructorUsedError;
   String? get currentServiceCode => throw _privateConstructorUsedError;
   ProductDetailResponseModel? get selectedProduct =>
@@ -2492,6 +3103,7 @@ abstract class $CategoryStateCopyWith<$Res> {
       List<int> selectedAddonIds,
       IsMarkingOutOfStock isMarkingOutOfStock,
       IsChangeStatusProduct isChangeStatusProduct,
+      int? selectedCategoryId,
       String? errorMessage,
       String? currentServiceCode,
       ProductDetailResponseModel? selectedProduct,
@@ -2523,6 +3135,7 @@ class _$CategoryStateCopyWithImpl<$Res, $Val extends CategoryState>
     Object? selectedAddonIds = null,
     Object? isMarkingOutOfStock = null,
     Object? isChangeStatusProduct = null,
+    Object? selectedCategoryId = freezed,
     Object? errorMessage = freezed,
     Object? currentServiceCode = freezed,
     Object? selectedProduct = freezed,
@@ -2569,6 +3182,10 @@ class _$CategoryStateCopyWithImpl<$Res, $Val extends CategoryState>
           ? _value.isChangeStatusProduct
           : isChangeStatusProduct // ignore: cast_nullable_to_non_nullable
               as IsChangeStatusProduct,
+      selectedCategoryId: freezed == selectedCategoryId
+          ? _value.selectedCategoryId
+          : selectedCategoryId // ignore: cast_nullable_to_non_nullable
+              as int?,
       errorMessage: freezed == errorMessage
           ? _value.errorMessage
           : errorMessage // ignore: cast_nullable_to_non_nullable
@@ -2608,6 +3225,7 @@ abstract class _$$CategoryStateImplCopyWith<$Res>
       List<int> selectedAddonIds,
       IsMarkingOutOfStock isMarkingOutOfStock,
       IsChangeStatusProduct isChangeStatusProduct,
+      int? selectedCategoryId,
       String? errorMessage,
       String? currentServiceCode,
       ProductDetailResponseModel? selectedProduct,
@@ -2637,6 +3255,7 @@ class __$$CategoryStateImplCopyWithImpl<$Res>
     Object? selectedAddonIds = null,
     Object? isMarkingOutOfStock = null,
     Object? isChangeStatusProduct = null,
+    Object? selectedCategoryId = freezed,
     Object? errorMessage = freezed,
     Object? currentServiceCode = freezed,
     Object? selectedProduct = freezed,
@@ -2683,6 +3302,10 @@ class __$$CategoryStateImplCopyWithImpl<$Res>
           ? _value.isChangeStatusProduct
           : isChangeStatusProduct // ignore: cast_nullable_to_non_nullable
               as IsChangeStatusProduct,
+      selectedCategoryId: freezed == selectedCategoryId
+          ? _value.selectedCategoryId
+          : selectedCategoryId // ignore: cast_nullable_to_non_nullable
+              as int?,
       errorMessage: freezed == errorMessage
           ? _value.errorMessage
           : errorMessage // ignore: cast_nullable_to_non_nullable
@@ -2717,6 +3340,7 @@ class _$CategoryStateImpl implements _CategoryState {
       required final List<int> selectedAddonIds,
       required this.isMarkingOutOfStock,
       required this.isChangeStatusProduct,
+      required this.selectedCategoryId,
       this.errorMessage,
       this.currentServiceCode,
       this.selectedProduct,
@@ -2787,6 +3411,8 @@ class _$CategoryStateImpl implements _CategoryState {
   @override
   final IsChangeStatusProduct isChangeStatusProduct;
   @override
+  final int? selectedCategoryId;
+  @override
   final String? errorMessage;
   @override
   final String? currentServiceCode;
@@ -2797,7 +3423,7 @@ class _$CategoryStateImpl implements _CategoryState {
 
   @override
   String toString() {
-    return 'CategoryState(categoryStatus: $categoryStatus, categoryStatusInner: $categoryStatusInner, categories: $categories, parentCategories: $parentCategories, childCategories: $childCategories, products: $products, addons: $addons, selectedAddonIds: $selectedAddonIds, isMarkingOutOfStock: $isMarkingOutOfStock, isChangeStatusProduct: $isChangeStatusProduct, errorMessage: $errorMessage, currentServiceCode: $currentServiceCode, selectedProduct: $selectedProduct, productDetailStatus: $productDetailStatus)';
+    return 'CategoryState(categoryStatus: $categoryStatus, categoryStatusInner: $categoryStatusInner, categories: $categories, parentCategories: $parentCategories, childCategories: $childCategories, products: $products, addons: $addons, selectedAddonIds: $selectedAddonIds, isMarkingOutOfStock: $isMarkingOutOfStock, isChangeStatusProduct: $isChangeStatusProduct, selectedCategoryId: $selectedCategoryId, errorMessage: $errorMessage, currentServiceCode: $currentServiceCode, selectedProduct: $selectedProduct, productDetailStatus: $productDetailStatus)';
   }
 
   @override
@@ -2823,6 +3449,8 @@ class _$CategoryStateImpl implements _CategoryState {
                 other.isMarkingOutOfStock == isMarkingOutOfStock) &&
             (identical(other.isChangeStatusProduct, isChangeStatusProduct) ||
                 other.isChangeStatusProduct == isChangeStatusProduct) &&
+            (identical(other.selectedCategoryId, selectedCategoryId) ||
+                other.selectedCategoryId == selectedCategoryId) &&
             (identical(other.errorMessage, errorMessage) ||
                 other.errorMessage == errorMessage) &&
             (identical(other.currentServiceCode, currentServiceCode) ||
@@ -2846,6 +3474,7 @@ class _$CategoryStateImpl implements _CategoryState {
       const DeepCollectionEquality().hash(_selectedAddonIds),
       isMarkingOutOfStock,
       isChangeStatusProduct,
+      selectedCategoryId,
       errorMessage,
       currentServiceCode,
       selectedProduct,
@@ -2872,6 +3501,7 @@ abstract class _CategoryState implements CategoryState {
           required final List<int> selectedAddonIds,
           required final IsMarkingOutOfStock isMarkingOutOfStock,
           required final IsChangeStatusProduct isChangeStatusProduct,
+          required final int? selectedCategoryId,
           final String? errorMessage,
           final String? currentServiceCode,
           final ProductDetailResponseModel? selectedProduct,
@@ -2898,6 +3528,8 @@ abstract class _CategoryState implements CategoryState {
   IsMarkingOutOfStock get isMarkingOutOfStock;
   @override
   IsChangeStatusProduct get isChangeStatusProduct;
+  @override
+  int? get selectedCategoryId;
   @override
   String? get errorMessage;
   @override

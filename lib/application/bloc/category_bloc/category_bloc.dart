@@ -28,7 +28,17 @@ class CategoryBloc extends Bloc<CategoryEvent, CategoryState> {
     on<MarkOutOfStockProduct>(_onMarkOutOfStockProduct);
     on<ChangeStatusProduct>(_onChangeStatusProduct);
     on<GetAProduct>(_onGetAProduct);
+    on<StoreProduct>(_onStoreProduct);
+    on<SelectedCategory>(_onSelectedCategory);
   }
+
+  void _onSelectedCategory(
+    SelectedCategory event,
+    Emitter<CategoryState> emit,
+  ) {
+    emit(state.copyWith(selectedCategoryId: event.id));
+  }
+
   void _onSetSelectedAddonIds(
     SetSelectedAddonIds event,
     Emitter<CategoryState> emit,
@@ -59,6 +69,31 @@ class CategoryBloc extends Bloc<CategoryEvent, CategoryState> {
         emit(state.copyWith(
           selectedProduct: product,
           productDetailStatus: IsProductDetailStatus.success,
+        ));
+      },
+    );
+  }
+
+  Future<void> _onStoreProduct(
+    StoreProduct event,
+    Emitter<CategoryState> emit,
+  ) async {
+    emit(state.copyWith(categoryStatusInner: CategoryStatusInner.loading));
+    final result = await _categoryFacade.storeProduct(body: event.body);
+    result.fold(
+      (failure) {
+        showCustomSnackBar(
+            text: failure.errorMsg ?? 'Something went wrong', isError: true);
+        emit(state.copyWith(
+          categoryStatusInner: CategoryStatusInner.error,
+          errorMessage: failure.errorMsg,
+        ));
+      },
+      (message) {
+        showCustomSnackBar(text: message);
+        emit(state.copyWith(
+          categoryStatusInner: CategoryStatusInner.success,
+          errorMessage: null,
         ));
       },
     );

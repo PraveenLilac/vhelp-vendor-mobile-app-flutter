@@ -57,6 +57,11 @@ class _RestaurantItemListScreenState extends State<RestaurantItemListScreen> {
             isAddon: widget.isAddon,
           ),
         );
+    context.read<CategoryBloc>().add(
+          SelectedCategory(
+            id: int.tryParse(widget.catId ?? '') ?? 0,
+          ),
+        );
   }
 
   @override
