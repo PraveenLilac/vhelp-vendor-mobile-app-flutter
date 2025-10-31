@@ -3,7 +3,6 @@ import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:vhelp_vendor_mobile_app_flutter/application/core/utils/logger.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/core/di/injection.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/home/models/delivery_partner_model.dart';
 import 'package:vhelp_vendor_mobile_app_flutter/domain/models/order_counts.dart';
@@ -37,7 +36,7 @@ class HomedataFacadeImpl implements IHomedataFacade {
       );
 
       if (response.statusCode == 200) {
-        await sl<SharedPreferences>().setString('slug', serviceCode ?? '');
+        await sl<SharedPreferences>().setString('slug', serviceCode);
         final notificationResponse =
             VendorOrderNotificationResponseModel.fromJson(response.data);
 
@@ -76,14 +75,7 @@ class HomedataFacadeImpl implements IHomedataFacade {
 
       if (response.statusCode == 200) {
         final orderCounts = OrderCounts.fromJson(response.data);
-
-        if (orderCounts != null) {
           return Right(orderCounts);
-        } else {
-          return Left(MainFailure.serverFailure(
-            errorMsg: orderCounts.errormessage ?? '',
-          ));
-        }
       } else {
         return Left(MainFailure.serverFailure(
           errorMsg: 'Server error: ${response.statusCode}',
@@ -246,6 +238,47 @@ class HomedataFacadeImpl implements IHomedataFacade {
         return Left(MainFailure.serverFailure(
             errorMsg: 'Server error: ${response.statusCode}'));
       }
+    } catch (e) {
+      return Left(MainFailure.serverFailure(errorMsg: e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<MainFailure, String>> assignDeliveryPartnerToOrder({
+    required String orderNumber,
+    required int deliveryPartnerId,
+  }) async {
+    try {
+      final prefs = await sl<SharedPreferences>();
+      final token = prefs.getString('token');
+      final serviceCode = prefs.getString('slug');
+
+      final response = await _dioClient.post(
+        Urls.assignDeliveryPartnerToOrder,
+        data: {
+          'order_number': orderNumber,
+          'delivery_partner_id': deliveryPartnerId,
+        },
+        options: Options(
+          headers: {
+            'Authorization': 'Bearer $token',
+            'service-code': serviceCode ?? '',
+          },
+        ),
+      );
+
+      if (response.statusCode == 200) {
+        final data = response.data as Map<String, dynamic>;
+        final errorCode = data['errorcode'] ?? 1;
+        final message = data['errormessage']?.toString() ?? 'Unknown error';
+        if (errorCode == 0) {
+          return Right(message);
+        }
+        return Left(MainFailure.serverFailure(errorMsg: message));
+      }
+
+      return Left(MainFailure.serverFailure(
+          errorMsg: 'Server error: ${response.statusCode}'));
     } catch (e) {
       return Left(MainFailure.serverFailure(errorMsg: e.toString()));
     }

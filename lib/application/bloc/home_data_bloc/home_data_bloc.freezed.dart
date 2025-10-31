@@ -28,6 +28,8 @@ mixin _$HomeDataEvent {
     required TResult Function(String orderNumber, String workEndTime)
         finishVendorOrder,
     required TResult Function() getDeliveryPartners,
+    required TResult Function(String orderNumber, int deliveryPartnerId)
+        assignDeliveryPartner,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -42,6 +44,8 @@ mixin _$HomeDataEvent {
     TResult? Function(String orderNumber, String workEndTime)?
         finishVendorOrder,
     TResult? Function()? getDeliveryPartners,
+    TResult? Function(String orderNumber, int deliveryPartnerId)?
+        assignDeliveryPartner,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -54,6 +58,8 @@ mixin _$HomeDataEvent {
     TResult Function(String status)? getVendorMyOrders,
     TResult Function(String orderNumber, String workEndTime)? finishVendorOrder,
     TResult Function()? getDeliveryPartners,
+    TResult Function(String orderNumber, int deliveryPartnerId)?
+        assignDeliveryPartner,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -68,6 +74,8 @@ mixin _$HomeDataEvent {
     required TResult Function(GetVendorMyOrders value) getVendorMyOrders,
     required TResult Function(FinishVendorOrder value) finishVendorOrder,
     required TResult Function(GetDeliveryPartners value) getDeliveryPartners,
+    required TResult Function(AssignDeliveryPartner value)
+        assignDeliveryPartner,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -80,6 +88,7 @@ mixin _$HomeDataEvent {
     TResult? Function(GetVendorMyOrders value)? getVendorMyOrders,
     TResult? Function(FinishVendorOrder value)? finishVendorOrder,
     TResult? Function(GetDeliveryPartners value)? getDeliveryPartners,
+    TResult? Function(AssignDeliveryPartner value)? assignDeliveryPartner,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -92,6 +101,7 @@ mixin _$HomeDataEvent {
     TResult Function(GetVendorMyOrders value)? getVendorMyOrders,
     TResult Function(FinishVendorOrder value)? finishVendorOrder,
     TResult Function(GetDeliveryPartners value)? getDeliveryPartners,
+    TResult Function(AssignDeliveryPartner value)? assignDeliveryPartner,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -169,6 +179,8 @@ class _$StartedImpl implements _Started {
     required TResult Function(String orderNumber, String workEndTime)
         finishVendorOrder,
     required TResult Function() getDeliveryPartners,
+    required TResult Function(String orderNumber, int deliveryPartnerId)
+        assignDeliveryPartner,
   }) {
     return started();
   }
@@ -186,6 +198,8 @@ class _$StartedImpl implements _Started {
     TResult? Function(String orderNumber, String workEndTime)?
         finishVendorOrder,
     TResult? Function()? getDeliveryPartners,
+    TResult? Function(String orderNumber, int deliveryPartnerId)?
+        assignDeliveryPartner,
   }) {
     return started?.call();
   }
@@ -201,6 +215,8 @@ class _$StartedImpl implements _Started {
     TResult Function(String status)? getVendorMyOrders,
     TResult Function(String orderNumber, String workEndTime)? finishVendorOrder,
     TResult Function()? getDeliveryPartners,
+    TResult Function(String orderNumber, int deliveryPartnerId)?
+        assignDeliveryPartner,
     required TResult orElse(),
   }) {
     if (started != null) {
@@ -221,6 +237,8 @@ class _$StartedImpl implements _Started {
     required TResult Function(GetVendorMyOrders value) getVendorMyOrders,
     required TResult Function(FinishVendorOrder value) finishVendorOrder,
     required TResult Function(GetDeliveryPartners value) getDeliveryPartners,
+    required TResult Function(AssignDeliveryPartner value)
+        assignDeliveryPartner,
   }) {
     return started(this);
   }
@@ -236,6 +254,7 @@ class _$StartedImpl implements _Started {
     TResult? Function(GetVendorMyOrders value)? getVendorMyOrders,
     TResult? Function(FinishVendorOrder value)? finishVendorOrder,
     TResult? Function(GetDeliveryPartners value)? getDeliveryPartners,
+    TResult? Function(AssignDeliveryPartner value)? assignDeliveryPartner,
   }) {
     return started?.call(this);
   }
@@ -251,6 +270,7 @@ class _$StartedImpl implements _Started {
     TResult Function(GetVendorMyOrders value)? getVendorMyOrders,
     TResult Function(FinishVendorOrder value)? finishVendorOrder,
     TResult Function(GetDeliveryPartners value)? getDeliveryPartners,
+    TResult Function(AssignDeliveryPartner value)? assignDeliveryPartner,
     required TResult orElse(),
   }) {
     if (started != null) {
@@ -346,6 +366,8 @@ class _$GetVendorNotificationsImpl implements GetVendorNotifications {
     required TResult Function(String orderNumber, String workEndTime)
         finishVendorOrder,
     required TResult Function() getDeliveryPartners,
+    required TResult Function(String orderNumber, int deliveryPartnerId)
+        assignDeliveryPartner,
   }) {
     return getVendorNotifications(serviceCode);
   }
@@ -363,6 +385,8 @@ class _$GetVendorNotificationsImpl implements GetVendorNotifications {
     TResult? Function(String orderNumber, String workEndTime)?
         finishVendorOrder,
     TResult? Function()? getDeliveryPartners,
+    TResult? Function(String orderNumber, int deliveryPartnerId)?
+        assignDeliveryPartner,
   }) {
     return getVendorNotifications?.call(serviceCode);
   }
@@ -378,6 +402,8 @@ class _$GetVendorNotificationsImpl implements GetVendorNotifications {
     TResult Function(String status)? getVendorMyOrders,
     TResult Function(String orderNumber, String workEndTime)? finishVendorOrder,
     TResult Function()? getDeliveryPartners,
+    TResult Function(String orderNumber, int deliveryPartnerId)?
+        assignDeliveryPartner,
     required TResult orElse(),
   }) {
     if (getVendorNotifications != null) {
@@ -398,6 +424,8 @@ class _$GetVendorNotificationsImpl implements GetVendorNotifications {
     required TResult Function(GetVendorMyOrders value) getVendorMyOrders,
     required TResult Function(FinishVendorOrder value) finishVendorOrder,
     required TResult Function(GetDeliveryPartners value) getDeliveryPartners,
+    required TResult Function(AssignDeliveryPartner value)
+        assignDeliveryPartner,
   }) {
     return getVendorNotifications(this);
   }
@@ -413,6 +441,7 @@ class _$GetVendorNotificationsImpl implements GetVendorNotifications {
     TResult? Function(GetVendorMyOrders value)? getVendorMyOrders,
     TResult? Function(FinishVendorOrder value)? finishVendorOrder,
     TResult? Function(GetDeliveryPartners value)? getDeliveryPartners,
+    TResult? Function(AssignDeliveryPartner value)? assignDeliveryPartner,
   }) {
     return getVendorNotifications?.call(this);
   }
@@ -428,6 +457,7 @@ class _$GetVendorNotificationsImpl implements GetVendorNotifications {
     TResult Function(GetVendorMyOrders value)? getVendorMyOrders,
     TResult Function(FinishVendorOrder value)? finishVendorOrder,
     TResult Function(GetDeliveryPartners value)? getDeliveryPartners,
+    TResult Function(AssignDeliveryPartner value)? assignDeliveryPartner,
     required TResult orElse(),
   }) {
     if (getVendorNotifications != null) {
@@ -530,6 +560,8 @@ class _$GetOrderCountsImpl implements GetOrderCounts {
     required TResult Function(String orderNumber, String workEndTime)
         finishVendorOrder,
     required TResult Function() getDeliveryPartners,
+    required TResult Function(String orderNumber, int deliveryPartnerId)
+        assignDeliveryPartner,
   }) {
     return getOrderCounts(serviceCode);
   }
@@ -547,6 +579,8 @@ class _$GetOrderCountsImpl implements GetOrderCounts {
     TResult? Function(String orderNumber, String workEndTime)?
         finishVendorOrder,
     TResult? Function()? getDeliveryPartners,
+    TResult? Function(String orderNumber, int deliveryPartnerId)?
+        assignDeliveryPartner,
   }) {
     return getOrderCounts?.call(serviceCode);
   }
@@ -562,6 +596,8 @@ class _$GetOrderCountsImpl implements GetOrderCounts {
     TResult Function(String status)? getVendorMyOrders,
     TResult Function(String orderNumber, String workEndTime)? finishVendorOrder,
     TResult Function()? getDeliveryPartners,
+    TResult Function(String orderNumber, int deliveryPartnerId)?
+        assignDeliveryPartner,
     required TResult orElse(),
   }) {
     if (getOrderCounts != null) {
@@ -582,6 +618,8 @@ class _$GetOrderCountsImpl implements GetOrderCounts {
     required TResult Function(GetVendorMyOrders value) getVendorMyOrders,
     required TResult Function(FinishVendorOrder value) finishVendorOrder,
     required TResult Function(GetDeliveryPartners value) getDeliveryPartners,
+    required TResult Function(AssignDeliveryPartner value)
+        assignDeliveryPartner,
   }) {
     return getOrderCounts(this);
   }
@@ -597,6 +635,7 @@ class _$GetOrderCountsImpl implements GetOrderCounts {
     TResult? Function(GetVendorMyOrders value)? getVendorMyOrders,
     TResult? Function(FinishVendorOrder value)? finishVendorOrder,
     TResult? Function(GetDeliveryPartners value)? getDeliveryPartners,
+    TResult? Function(AssignDeliveryPartner value)? assignDeliveryPartner,
   }) {
     return getOrderCounts?.call(this);
   }
@@ -612,6 +651,7 @@ class _$GetOrderCountsImpl implements GetOrderCounts {
     TResult Function(GetVendorMyOrders value)? getVendorMyOrders,
     TResult Function(FinishVendorOrder value)? finishVendorOrder,
     TResult Function(GetDeliveryPartners value)? getDeliveryPartners,
+    TResult Function(AssignDeliveryPartner value)? assignDeliveryPartner,
     required TResult orElse(),
   }) {
     if (getOrderCounts != null) {
@@ -736,6 +776,8 @@ class _$VendorAcceptOrRejectOrderImpl implements VendorAcceptOrRejectOrder {
     required TResult Function(String orderNumber, String workEndTime)
         finishVendorOrder,
     required TResult Function() getDeliveryPartners,
+    required TResult Function(String orderNumber, int deliveryPartnerId)
+        assignDeliveryPartner,
   }) {
     return vendorAcceptOrRejectOrder(orderNotificationId, orderId, action);
   }
@@ -753,6 +795,8 @@ class _$VendorAcceptOrRejectOrderImpl implements VendorAcceptOrRejectOrder {
     TResult? Function(String orderNumber, String workEndTime)?
         finishVendorOrder,
     TResult? Function()? getDeliveryPartners,
+    TResult? Function(String orderNumber, int deliveryPartnerId)?
+        assignDeliveryPartner,
   }) {
     return vendorAcceptOrRejectOrder?.call(
         orderNotificationId, orderId, action);
@@ -769,6 +813,8 @@ class _$VendorAcceptOrRejectOrderImpl implements VendorAcceptOrRejectOrder {
     TResult Function(String status)? getVendorMyOrders,
     TResult Function(String orderNumber, String workEndTime)? finishVendorOrder,
     TResult Function()? getDeliveryPartners,
+    TResult Function(String orderNumber, int deliveryPartnerId)?
+        assignDeliveryPartner,
     required TResult orElse(),
   }) {
     if (vendorAcceptOrRejectOrder != null) {
@@ -789,6 +835,8 @@ class _$VendorAcceptOrRejectOrderImpl implements VendorAcceptOrRejectOrder {
     required TResult Function(GetVendorMyOrders value) getVendorMyOrders,
     required TResult Function(FinishVendorOrder value) finishVendorOrder,
     required TResult Function(GetDeliveryPartners value) getDeliveryPartners,
+    required TResult Function(AssignDeliveryPartner value)
+        assignDeliveryPartner,
   }) {
     return vendorAcceptOrRejectOrder(this);
   }
@@ -804,6 +852,7 @@ class _$VendorAcceptOrRejectOrderImpl implements VendorAcceptOrRejectOrder {
     TResult? Function(GetVendorMyOrders value)? getVendorMyOrders,
     TResult? Function(FinishVendorOrder value)? finishVendorOrder,
     TResult? Function(GetDeliveryPartners value)? getDeliveryPartners,
+    TResult? Function(AssignDeliveryPartner value)? assignDeliveryPartner,
   }) {
     return vendorAcceptOrRejectOrder?.call(this);
   }
@@ -819,6 +868,7 @@ class _$VendorAcceptOrRejectOrderImpl implements VendorAcceptOrRejectOrder {
     TResult Function(GetVendorMyOrders value)? getVendorMyOrders,
     TResult Function(FinishVendorOrder value)? finishVendorOrder,
     TResult Function(GetDeliveryPartners value)? getDeliveryPartners,
+    TResult Function(AssignDeliveryPartner value)? assignDeliveryPartner,
     required TResult orElse(),
   }) {
     if (vendorAcceptOrRejectOrder != null) {
@@ -924,6 +974,8 @@ class _$GetVendorMyOrdersImpl implements GetVendorMyOrders {
     required TResult Function(String orderNumber, String workEndTime)
         finishVendorOrder,
     required TResult Function() getDeliveryPartners,
+    required TResult Function(String orderNumber, int deliveryPartnerId)
+        assignDeliveryPartner,
   }) {
     return getVendorMyOrders(status);
   }
@@ -941,6 +993,8 @@ class _$GetVendorMyOrdersImpl implements GetVendorMyOrders {
     TResult? Function(String orderNumber, String workEndTime)?
         finishVendorOrder,
     TResult? Function()? getDeliveryPartners,
+    TResult? Function(String orderNumber, int deliveryPartnerId)?
+        assignDeliveryPartner,
   }) {
     return getVendorMyOrders?.call(status);
   }
@@ -956,6 +1010,8 @@ class _$GetVendorMyOrdersImpl implements GetVendorMyOrders {
     TResult Function(String status)? getVendorMyOrders,
     TResult Function(String orderNumber, String workEndTime)? finishVendorOrder,
     TResult Function()? getDeliveryPartners,
+    TResult Function(String orderNumber, int deliveryPartnerId)?
+        assignDeliveryPartner,
     required TResult orElse(),
   }) {
     if (getVendorMyOrders != null) {
@@ -976,6 +1032,8 @@ class _$GetVendorMyOrdersImpl implements GetVendorMyOrders {
     required TResult Function(GetVendorMyOrders value) getVendorMyOrders,
     required TResult Function(FinishVendorOrder value) finishVendorOrder,
     required TResult Function(GetDeliveryPartners value) getDeliveryPartners,
+    required TResult Function(AssignDeliveryPartner value)
+        assignDeliveryPartner,
   }) {
     return getVendorMyOrders(this);
   }
@@ -991,6 +1049,7 @@ class _$GetVendorMyOrdersImpl implements GetVendorMyOrders {
     TResult? Function(GetVendorMyOrders value)? getVendorMyOrders,
     TResult? Function(FinishVendorOrder value)? finishVendorOrder,
     TResult? Function(GetDeliveryPartners value)? getDeliveryPartners,
+    TResult? Function(AssignDeliveryPartner value)? assignDeliveryPartner,
   }) {
     return getVendorMyOrders?.call(this);
   }
@@ -1006,6 +1065,7 @@ class _$GetVendorMyOrdersImpl implements GetVendorMyOrders {
     TResult Function(GetVendorMyOrders value)? getVendorMyOrders,
     TResult Function(FinishVendorOrder value)? finishVendorOrder,
     TResult Function(GetDeliveryPartners value)? getDeliveryPartners,
+    TResult Function(AssignDeliveryPartner value)? assignDeliveryPartner,
     required TResult orElse(),
   }) {
     if (getVendorMyOrders != null) {
@@ -1118,6 +1178,8 @@ class _$FinishVendorOrderImpl implements FinishVendorOrder {
     required TResult Function(String orderNumber, String workEndTime)
         finishVendorOrder,
     required TResult Function() getDeliveryPartners,
+    required TResult Function(String orderNumber, int deliveryPartnerId)
+        assignDeliveryPartner,
   }) {
     return finishVendorOrder(orderNumber, workEndTime);
   }
@@ -1135,6 +1197,8 @@ class _$FinishVendorOrderImpl implements FinishVendorOrder {
     TResult? Function(String orderNumber, String workEndTime)?
         finishVendorOrder,
     TResult? Function()? getDeliveryPartners,
+    TResult? Function(String orderNumber, int deliveryPartnerId)?
+        assignDeliveryPartner,
   }) {
     return finishVendorOrder?.call(orderNumber, workEndTime);
   }
@@ -1150,6 +1214,8 @@ class _$FinishVendorOrderImpl implements FinishVendorOrder {
     TResult Function(String status)? getVendorMyOrders,
     TResult Function(String orderNumber, String workEndTime)? finishVendorOrder,
     TResult Function()? getDeliveryPartners,
+    TResult Function(String orderNumber, int deliveryPartnerId)?
+        assignDeliveryPartner,
     required TResult orElse(),
   }) {
     if (finishVendorOrder != null) {
@@ -1170,6 +1236,8 @@ class _$FinishVendorOrderImpl implements FinishVendorOrder {
     required TResult Function(GetVendorMyOrders value) getVendorMyOrders,
     required TResult Function(FinishVendorOrder value) finishVendorOrder,
     required TResult Function(GetDeliveryPartners value) getDeliveryPartners,
+    required TResult Function(AssignDeliveryPartner value)
+        assignDeliveryPartner,
   }) {
     return finishVendorOrder(this);
   }
@@ -1185,6 +1253,7 @@ class _$FinishVendorOrderImpl implements FinishVendorOrder {
     TResult? Function(GetVendorMyOrders value)? getVendorMyOrders,
     TResult? Function(FinishVendorOrder value)? finishVendorOrder,
     TResult? Function(GetDeliveryPartners value)? getDeliveryPartners,
+    TResult? Function(AssignDeliveryPartner value)? assignDeliveryPartner,
   }) {
     return finishVendorOrder?.call(this);
   }
@@ -1200,6 +1269,7 @@ class _$FinishVendorOrderImpl implements FinishVendorOrder {
     TResult Function(GetVendorMyOrders value)? getVendorMyOrders,
     TResult Function(FinishVendorOrder value)? finishVendorOrder,
     TResult Function(GetDeliveryPartners value)? getDeliveryPartners,
+    TResult Function(AssignDeliveryPartner value)? assignDeliveryPartner,
     required TResult orElse(),
   }) {
     if (finishVendorOrder != null) {
@@ -1276,6 +1346,8 @@ class _$GetDeliveryPartnersImpl implements GetDeliveryPartners {
     required TResult Function(String orderNumber, String workEndTime)
         finishVendorOrder,
     required TResult Function() getDeliveryPartners,
+    required TResult Function(String orderNumber, int deliveryPartnerId)
+        assignDeliveryPartner,
   }) {
     return getDeliveryPartners();
   }
@@ -1293,6 +1365,8 @@ class _$GetDeliveryPartnersImpl implements GetDeliveryPartners {
     TResult? Function(String orderNumber, String workEndTime)?
         finishVendorOrder,
     TResult? Function()? getDeliveryPartners,
+    TResult? Function(String orderNumber, int deliveryPartnerId)?
+        assignDeliveryPartner,
   }) {
     return getDeliveryPartners?.call();
   }
@@ -1308,6 +1382,8 @@ class _$GetDeliveryPartnersImpl implements GetDeliveryPartners {
     TResult Function(String status)? getVendorMyOrders,
     TResult Function(String orderNumber, String workEndTime)? finishVendorOrder,
     TResult Function()? getDeliveryPartners,
+    TResult Function(String orderNumber, int deliveryPartnerId)?
+        assignDeliveryPartner,
     required TResult orElse(),
   }) {
     if (getDeliveryPartners != null) {
@@ -1328,6 +1404,8 @@ class _$GetDeliveryPartnersImpl implements GetDeliveryPartners {
     required TResult Function(GetVendorMyOrders value) getVendorMyOrders,
     required TResult Function(FinishVendorOrder value) finishVendorOrder,
     required TResult Function(GetDeliveryPartners value) getDeliveryPartners,
+    required TResult Function(AssignDeliveryPartner value)
+        assignDeliveryPartner,
   }) {
     return getDeliveryPartners(this);
   }
@@ -1343,6 +1421,7 @@ class _$GetDeliveryPartnersImpl implements GetDeliveryPartners {
     TResult? Function(GetVendorMyOrders value)? getVendorMyOrders,
     TResult? Function(FinishVendorOrder value)? finishVendorOrder,
     TResult? Function(GetDeliveryPartners value)? getDeliveryPartners,
+    TResult? Function(AssignDeliveryPartner value)? assignDeliveryPartner,
   }) {
     return getDeliveryPartners?.call(this);
   }
@@ -1358,6 +1437,7 @@ class _$GetDeliveryPartnersImpl implements GetDeliveryPartners {
     TResult Function(GetVendorMyOrders value)? getVendorMyOrders,
     TResult Function(FinishVendorOrder value)? finishVendorOrder,
     TResult Function(GetDeliveryPartners value)? getDeliveryPartners,
+    TResult Function(AssignDeliveryPartner value)? assignDeliveryPartner,
     required TResult orElse(),
   }) {
     if (getDeliveryPartners != null) {
@@ -1369,6 +1449,213 @@ class _$GetDeliveryPartnersImpl implements GetDeliveryPartners {
 
 abstract class GetDeliveryPartners implements HomeDataEvent {
   const factory GetDeliveryPartners() = _$GetDeliveryPartnersImpl;
+}
+
+/// @nodoc
+abstract class _$$AssignDeliveryPartnerImplCopyWith<$Res> {
+  factory _$$AssignDeliveryPartnerImplCopyWith(
+          _$AssignDeliveryPartnerImpl value,
+          $Res Function(_$AssignDeliveryPartnerImpl) then) =
+      __$$AssignDeliveryPartnerImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({String orderNumber, int deliveryPartnerId});
+}
+
+/// @nodoc
+class __$$AssignDeliveryPartnerImplCopyWithImpl<$Res>
+    extends _$HomeDataEventCopyWithImpl<$Res, _$AssignDeliveryPartnerImpl>
+    implements _$$AssignDeliveryPartnerImplCopyWith<$Res> {
+  __$$AssignDeliveryPartnerImplCopyWithImpl(_$AssignDeliveryPartnerImpl _value,
+      $Res Function(_$AssignDeliveryPartnerImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of HomeDataEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? orderNumber = null,
+    Object? deliveryPartnerId = null,
+  }) {
+    return _then(_$AssignDeliveryPartnerImpl(
+      orderNumber: null == orderNumber
+          ? _value.orderNumber
+          : orderNumber // ignore: cast_nullable_to_non_nullable
+              as String,
+      deliveryPartnerId: null == deliveryPartnerId
+          ? _value.deliveryPartnerId
+          : deliveryPartnerId // ignore: cast_nullable_to_non_nullable
+              as int,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$AssignDeliveryPartnerImpl implements AssignDeliveryPartner {
+  const _$AssignDeliveryPartnerImpl(
+      {required this.orderNumber, required this.deliveryPartnerId});
+
+  @override
+  final String orderNumber;
+  @override
+  final int deliveryPartnerId;
+
+  @override
+  String toString() {
+    return 'HomeDataEvent.assignDeliveryPartner(orderNumber: $orderNumber, deliveryPartnerId: $deliveryPartnerId)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$AssignDeliveryPartnerImpl &&
+            (identical(other.orderNumber, orderNumber) ||
+                other.orderNumber == orderNumber) &&
+            (identical(other.deliveryPartnerId, deliveryPartnerId) ||
+                other.deliveryPartnerId == deliveryPartnerId));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, orderNumber, deliveryPartnerId);
+
+  /// Create a copy of HomeDataEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$AssignDeliveryPartnerImplCopyWith<_$AssignDeliveryPartnerImpl>
+      get copyWith => __$$AssignDeliveryPartnerImplCopyWithImpl<
+          _$AssignDeliveryPartnerImpl>(this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() started,
+    required TResult Function(String serviceCode) getVendorNotifications,
+    required TResult Function(String serviceCode) getOrderCounts,
+    required TResult Function(
+            String orderNotificationId, String orderId, String action)
+        vendorAcceptOrRejectOrder,
+    required TResult Function(String status) getVendorMyOrders,
+    required TResult Function(String orderNumber, String workEndTime)
+        finishVendorOrder,
+    required TResult Function() getDeliveryPartners,
+    required TResult Function(String orderNumber, int deliveryPartnerId)
+        assignDeliveryPartner,
+  }) {
+    return assignDeliveryPartner(orderNumber, deliveryPartnerId);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? started,
+    TResult? Function(String serviceCode)? getVendorNotifications,
+    TResult? Function(String serviceCode)? getOrderCounts,
+    TResult? Function(
+            String orderNotificationId, String orderId, String action)?
+        vendorAcceptOrRejectOrder,
+    TResult? Function(String status)? getVendorMyOrders,
+    TResult? Function(String orderNumber, String workEndTime)?
+        finishVendorOrder,
+    TResult? Function()? getDeliveryPartners,
+    TResult? Function(String orderNumber, int deliveryPartnerId)?
+        assignDeliveryPartner,
+  }) {
+    return assignDeliveryPartner?.call(orderNumber, deliveryPartnerId);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? started,
+    TResult Function(String serviceCode)? getVendorNotifications,
+    TResult Function(String serviceCode)? getOrderCounts,
+    TResult Function(String orderNotificationId, String orderId, String action)?
+        vendorAcceptOrRejectOrder,
+    TResult Function(String status)? getVendorMyOrders,
+    TResult Function(String orderNumber, String workEndTime)? finishVendorOrder,
+    TResult Function()? getDeliveryPartners,
+    TResult Function(String orderNumber, int deliveryPartnerId)?
+        assignDeliveryPartner,
+    required TResult orElse(),
+  }) {
+    if (assignDeliveryPartner != null) {
+      return assignDeliveryPartner(orderNumber, deliveryPartnerId);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Started value) started,
+    required TResult Function(GetVendorNotifications value)
+        getVendorNotifications,
+    required TResult Function(GetOrderCounts value) getOrderCounts,
+    required TResult Function(VendorAcceptOrRejectOrder value)
+        vendorAcceptOrRejectOrder,
+    required TResult Function(GetVendorMyOrders value) getVendorMyOrders,
+    required TResult Function(FinishVendorOrder value) finishVendorOrder,
+    required TResult Function(GetDeliveryPartners value) getDeliveryPartners,
+    required TResult Function(AssignDeliveryPartner value)
+        assignDeliveryPartner,
+  }) {
+    return assignDeliveryPartner(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Started value)? started,
+    TResult? Function(GetVendorNotifications value)? getVendorNotifications,
+    TResult? Function(GetOrderCounts value)? getOrderCounts,
+    TResult? Function(VendorAcceptOrRejectOrder value)?
+        vendorAcceptOrRejectOrder,
+    TResult? Function(GetVendorMyOrders value)? getVendorMyOrders,
+    TResult? Function(FinishVendorOrder value)? finishVendorOrder,
+    TResult? Function(GetDeliveryPartners value)? getDeliveryPartners,
+    TResult? Function(AssignDeliveryPartner value)? assignDeliveryPartner,
+  }) {
+    return assignDeliveryPartner?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Started value)? started,
+    TResult Function(GetVendorNotifications value)? getVendorNotifications,
+    TResult Function(GetOrderCounts value)? getOrderCounts,
+    TResult Function(VendorAcceptOrRejectOrder value)?
+        vendorAcceptOrRejectOrder,
+    TResult Function(GetVendorMyOrders value)? getVendorMyOrders,
+    TResult Function(FinishVendorOrder value)? finishVendorOrder,
+    TResult Function(GetDeliveryPartners value)? getDeliveryPartners,
+    TResult Function(AssignDeliveryPartner value)? assignDeliveryPartner,
+    required TResult orElse(),
+  }) {
+    if (assignDeliveryPartner != null) {
+      return assignDeliveryPartner(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class AssignDeliveryPartner implements HomeDataEvent {
+  const factory AssignDeliveryPartner(
+      {required final String orderNumber,
+      required final int deliveryPartnerId}) = _$AssignDeliveryPartnerImpl;
+
+  String get orderNumber;
+  int get deliveryPartnerId;
+
+  /// Create a copy of HomeDataEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$AssignDeliveryPartnerImplCopyWith<_$AssignDeliveryPartnerImpl>
+      get copyWith => throw _privateConstructorUsedError;
 }
 
 /// @nodoc

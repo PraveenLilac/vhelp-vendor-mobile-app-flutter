@@ -25,4 +25,8 @@ class HomeDataEvent with _$HomeDataEvent {
    
   }) = FinishVendorOrder;
   const factory HomeDataEvent.getDeliveryPartners() = GetDeliveryPartners;
+  const factory HomeDataEvent.assignDeliveryPartner({
+    required String orderNumber,
+    required int deliveryPartnerId,
+  }) = AssignDeliveryPartner;
 }

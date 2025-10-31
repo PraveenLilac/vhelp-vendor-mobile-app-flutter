@@ -8,7 +8,9 @@ import 'package:vhelp_vendor_mobile_app_flutter/domain/home/models/delivery_part
 import 'package:vhelp_vendor_mobile_app_flutter/domain/utils/colors.dart';
 
 class AssignDeliveryPartnerPage extends StatefulWidget {
-  const AssignDeliveryPartnerPage({Key? key}) : super(key: key);
+  final String orderNumber;
+  const AssignDeliveryPartnerPage({Key? key, required this.orderNumber})
+      : super(key: key);
 
   @override
   State<AssignDeliveryPartnerPage> createState() =>
@@ -153,12 +155,14 @@ class _AssignDeliveryPartnerPageState extends State<AssignDeliveryPartnerPage> {
                   BlocBuilder<HomeDataBloc, HomeDataState>(
                     builder: (context, state) {
                       // Loading state
-                      if (state.deliveryPartnerStatus == DeliveryPartnerStatus.loading) {
+                      if (state.deliveryPartnerStatus ==
+                          DeliveryPartnerStatus.loading) {
                         return _buildShimmerLoading();
                       }
 
                       // Error state
-                      if (state.deliveryPartnerStatus == DeliveryPartnerStatus.error) {
+                      if (state.deliveryPartnerStatus ==
+                          DeliveryPartnerStatus.error) {
                         return Container(
                           color: Colors.white,
                           padding: const EdgeInsets.all(32),
@@ -182,7 +186,8 @@ class _AssignDeliveryPartnerPageState extends State<AssignDeliveryPartnerPage> {
                                 ElevatedButton(
                                   onPressed: () {
                                     context.read<HomeDataBloc>().add(
-                                          const HomeDataEvent.getDeliveryPartners(),
+                                          const HomeDataEvent
+                                              .getDeliveryPartners(),
                                         );
                                   },
                                   child: const Text('Retry'),
@@ -195,7 +200,7 @@ class _AssignDeliveryPartnerPageState extends State<AssignDeliveryPartnerPage> {
 
                       // Success state with data
                       final deliveryPartners = state.deliveryPartners;
-                      
+
                       if (deliveryPartners.isEmpty) {
                         return Container(
                           color: Colors.white,
@@ -232,13 +237,17 @@ class _AssignDeliveryPartnerPageState extends State<AssignDeliveryPartnerPage> {
                       }
 
                       // Sort and filter partners by type
-                      final collabPartners = deliveryPartners.where(
-                        (partner) => partner.deliveryPartnerType == 'Collab delivery partners'
-                      ).toList();
-                      
-                      final vendorPartners = deliveryPartners.where(
-                        (partner) => partner.deliveryPartnerType == 'Vendor delivery partners'
-                      ).toList();
+                      final collabPartners = deliveryPartners
+                          .where((partner) =>
+                              partner.deliveryPartnerType ==
+                              'Collab delivery partners')
+                          .toList();
+
+                      final vendorPartners = deliveryPartners
+                          .where((partner) =>
+                              partner.deliveryPartnerType ==
+                              'Vendor delivery partners')
+                          .toList();
 
                       return Column(
                         children: [
@@ -247,7 +256,8 @@ class _AssignDeliveryPartnerPageState extends State<AssignDeliveryPartnerPage> {
                             Container(
                               width: double.infinity,
                               color: Colors.grey[100],
-                              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 16, vertical: 12),
                               child: const Text(
                                 "Collab Delivery Partners",
                                 style: TextStyle(
@@ -257,7 +267,8 @@ class _AssignDeliveryPartnerPageState extends State<AssignDeliveryPartnerPage> {
                                 ),
                               ),
                             ),
-                            _buildPartnersList(collabPartners, showTitle: false),
+                            _buildPartnersList(collabPartners,
+                                showTitle: false),
                           ],
 
                           // Vendor delivery partners section (second)
@@ -265,7 +276,8 @@ class _AssignDeliveryPartnerPageState extends State<AssignDeliveryPartnerPage> {
                             Container(
                               width: double.infinity,
                               color: Colors.grey[100],
-                              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 16, vertical: 12),
                               child: const Text(
                                 "Vendor Delivery Partners",
                                 style: TextStyle(
@@ -275,7 +287,8 @@ class _AssignDeliveryPartnerPageState extends State<AssignDeliveryPartnerPage> {
                                 ),
                               ),
                             ),
-                            _buildPartnersList(vendorPartners, showTitle: false),
+                            _buildPartnersList(vendorPartners,
+                                showTitle: false),
                           ],
                         ],
                       );
@@ -297,6 +310,15 @@ class _AssignDeliveryPartnerPageState extends State<AssignDeliveryPartnerPage> {
             child: ElevatedButton(
               onPressed: selectedPartners.isNotEmpty
                   ? () {
+                      final firstId = int.tryParse(selectedPartners.first);
+                      if (firstId != null) {
+                        context.read<HomeDataBloc>().add(
+                              HomeDataEvent.assignDeliveryPartner(
+                                orderNumber: widget.orderNumber,
+                                deliveryPartnerId: firstId,
+                              ),
+                            );
+                      }
                       Navigator.pop(context);
                     }
                   : null,
@@ -375,9 +397,10 @@ class _AssignDeliveryPartnerPageState extends State<AssignDeliveryPartnerPage> {
             CircleAvatar(
               radius: 20,
               backgroundColor: AppColors.lightGreen,
-              backgroundImage: partner.imageUrl != null && partner.imageUrl!.isNotEmpty
-                  ? NetworkImage(partner.imageUrl!)
-                  : null,
+              backgroundImage:
+                  partner.imageUrl != null && partner.imageUrl!.isNotEmpty
+                      ? NetworkImage(partner.imageUrl!)
+                      : null,
               child: partner.imageUrl == null || partner.imageUrl!.isEmpty
                   ? Text(
                       partner.name?.isNotEmpty == true
@@ -473,7 +496,7 @@ class _AssignDeliveryPartnerPageState extends State<AssignDeliveryPartnerPage> {
     // Map API status to display status
     final availableStatus = partner.availableStatus?.toLowerCase();
     final status = partner.status?.toLowerCase();
-    
+
     if (availableStatus == 'available' && status == 'active') {
       return 'Available';
     } else if (availableStatus == 'busy') {

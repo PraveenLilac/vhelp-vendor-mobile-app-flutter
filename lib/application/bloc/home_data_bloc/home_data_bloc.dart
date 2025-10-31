@@ -24,6 +24,7 @@ class HomeDataBloc extends Bloc<HomeDataEvent, HomeDataState> {
     on<GetVendorMyOrders>(_onGetVendorMyOrders);
     on<FinishVendorOrder>(_onFinishVendorOrder);
      on<GetDeliveryPartners>(_onGetDeliveryPartners);
+     on<AssignDeliveryPartner>(_onAssignDeliveryPartner);
   }
 
   Future<void> _onGetOrderCounts(
@@ -65,7 +66,7 @@ class HomeDataBloc extends Bloc<HomeDataEvent, HomeDataState> {
       )),
       (response) => emit(state.copyWith(
         status: HomeDataStatus.success,
-        vendorNotifications: response.data ?? [],
+        vendorNotifications: response.data,
       )),
     );
   }
@@ -152,6 +153,25 @@ class HomeDataBloc extends Bloc<HomeDataEvent, HomeDataState> {
       deliveryPartnerStatus: DeliveryPartnerStatus.success,
       deliveryPartners: partners,
     )),
+  );
+}
+
+  Future<void> _onAssignDeliveryPartner(
+    AssignDeliveryPartner event,
+    Emitter<HomeDataState> emit,
+  ) async {
+    final result = await _homedataFacade.assignDeliveryPartnerToOrder(
+      orderNumber: event.orderNumber,
+      deliveryPartnerId: event.deliveryPartnerId,
+    );
+
+    result.fold(
+      (failure) {
+        // no specific state; handled by UI if needed
+      },
+      (message) {
+        // no specific state; handled by UI if needed
+      },
   );
 }
 }

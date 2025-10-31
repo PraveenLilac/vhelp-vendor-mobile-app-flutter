@@ -43,16 +43,16 @@ class RestHistoryBloc extends Bloc<RestHistoryEvent, RestHistoryState> {
         final completedMapped = _mapVendorOrdersToMaid(completedList);
         final cancelledMapped = _mapVendorOrdersToMaid(cancelledList);
 
-        emit(state.copyWith(
-          loading: false,
+    emit(state.copyWith(
+      loading: false,
           completedOrders: completedMapped,
           cancelledOrders: cancelledMapped,
           filteredCompletedOrders: completedMapped,
           filteredCancelledOrders: cancelledMapped,
-          tabIndex: 0,
-          searchQuery: '',
+      tabIndex: 0,
+      searchQuery: '',
           errorMessage: null,
-        ));
+    ));
       });
     });
   }

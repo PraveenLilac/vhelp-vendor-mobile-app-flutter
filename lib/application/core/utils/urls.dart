@@ -30,12 +30,13 @@ class Urls {
   static const vendorAcceptOrder = 'v2/vendor-accept-order';
   static const vendorMyOrders = 'v2/vendor-my-orders';
   static const vendorFinishOrder = 'v2/vendor-finish-order';
+  static const assignDeliveryPartnerToOrder = 'assign-delivery-partner-to-order';
   static const getDeliveryPartners = 'get-delivery-partners';
   static const getCategoriesByVendor = 'get-categories-by-vendor';
-  static const storeCategory = 'store-category';
-  static const getProducts = 'get-products';
-  static const markOutOfStockProduct = 'mark-out-of-stock-product';
-  static const changeStatusProduct = 'change-product-status';
-  static const getAProduct = 'get-a-product';
+    static const storeCategory = 'store-category';
+     static const getProducts = 'get-products';
+   static const markOutOfStockProduct = 'mark-out-of-stock-product';
+   static const changeStatusProduct = 'change-product-status';
+   static const getAProduct = 'get-a-product';
   static const storeProduct = 'store-product';
 }

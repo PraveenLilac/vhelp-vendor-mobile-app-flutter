@@ -28,4 +28,8 @@ abstract class IHomedataFacade {
     required String workEndTime,
   });
    Future<Either<MainFailure, List<DeliveryPartnerModel>>> getDeliveryPartners();
+  Future<Either<MainFailure, String>> assignDeliveryPartnerToOrder({
+    required String orderNumber,
+    required int deliveryPartnerId,
+  });
 }

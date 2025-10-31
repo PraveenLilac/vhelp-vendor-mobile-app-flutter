@@ -194,7 +194,9 @@ class _ReadyCardState extends State<ReadyCard> {
                     width: double.infinity,
                     child: ElevatedButton(
                       onPressed: () {
-                        CustomNavigator.navigate(AssignDeliveryPartnerPage());
+                        final orderNum = order.orderNumber ?? '';
+                        CustomNavigator.navigate(
+                            AssignDeliveryPartnerPage(orderNumber: orderNum));
                       },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppColors.anotherGreen,
